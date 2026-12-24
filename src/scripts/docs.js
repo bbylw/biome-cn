@@ -20,7 +20,7 @@ const store = {
 
 /* ---------- 主题 ---------- */
 const THEME_KEY = 'biome-cn:theme';
-const THEME_COLOR = { dark: '#070910', light: '#f5f7fc' };
+const THEME_COLOR = { dark: '#0b0714', light: '#f8f5f0' };
 
 safe(() => {
   const themeBtns = () => document.querySelectorAll('[data-theme-toggle]');

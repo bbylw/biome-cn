@@ -15,8 +15,8 @@ export { SITE };
 /** 代码高亮：浅/深双主题，具体配色由 CSS 变量与 data-theme 联动 */
 const shikiConfig = {
   themes: {
-    light: 'vitesse-light',
-    dark: 'vitesse-dark',
+    light: 'github-light-default',
+    dark: 'github-dark-default',
   },
   wrap: false,
   transformers: [docsShikiTransformer()],
