@@ -1,17 +1,11 @@
 // 交互回归：主题、标签页、复制、搜索、抽屉、TOC、无 JS 退化
-import { createRequire } from 'node:module';
-
-const require = createRequire('C:/Users/bbylw/.pwl/noop.js');
-const { chromium } = require('playwright-core');
-const BASE = process.env.SHOT_BASE || 'http://127.0.0.1:' + (process.env.PORT || 8199);
+import { launch, chromium, BASE } from './env.mjs';
 
 const fail = [];
 const ok = [];
 const check = (name, cond, extra = '') => (cond ? ok : fail).push(`${name}${extra ? ' :: ' + extra : ''}`);
 
-const browser = await chromium.launch({
-  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-});
+const browser = await launch();
 
 /* ---------- 1. 交互（真实动效环境） ---------- */
 const ctx = await browser.newContext({
@@ -186,7 +180,8 @@ const njText = await np.locator('body').innerText();
 check('无 JS 仍含五种包管理器命令', ['npm i -D', 'pnpm add -D', 'bunx --bun', 'deno run -A', 'yarn exec'].every(k => njText.includes(k)));
 check('无 JS 仍有正文与代码', njText.includes('biome.json') && njText.length > 1500, `${njText.length} 字`);
 const njVis = await np.locator('.tabs__panel:not([hidden])').count();
-check('无 JS 时所有面板展开', njVis === 15, String(njVis));
+const njHidden = await np.locator('.tabs__panel[hidden]').count();
+check('无 JS 时所有面板展开', njVis > 0 && njHidden === 0, `${njVis} 个可见 / ${njHidden} 个隐藏`);
 
 await browser.close();
 console.log('通过：\n  ' + ok.join('\n  '));

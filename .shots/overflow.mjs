@@ -1,13 +1,10 @@
 // 找出移动宽度下造成横向溢出的元素
-import { createRequire } from 'node:module';
-const require = createRequire('C:/Users/bbylw/.pwl/noop.js');
-const { chromium } = require('playwright-core');
-const BASE = process.env.SHOT_BASE || 'http://127.0.0.1:' + (process.env.PORT || 8199);
+import { launch, BASE } from './env.mjs';
 
 const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/guides/formatter/', '/installation/quick-start/', '/linter/domains/', '/reference/cli/', '/reference/configuration/', '/guides/assist/', '/internals/people-and-credits/', '/recipes/gritql-plugins/', '/nope/'];
 const W = Number(process.env.W || 390);
 
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const browser = await launch();
 const ctx = await browser.newContext({ viewport: { width: W, height: 844 }, reducedMotion: 'reduce' });
 for (const p of PAGES) {
   const page = await ctx.newPage();
@@ -25,7 +22,7 @@ for (const p of PAGES) {
         let a = el.parentElement, scrollable = false;
         while (a) {
           const s = getComputedStyle(a);
-          if (/(auto|scroll)/.test(s.overflowX)) { scrollable = true; break; }
+          if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) { scrollable = true; break; }
           a = a.parentElement;
         }
         if (!scrollable) bad.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ').join('.')} right=${Math.round(r.right)} left=${Math.round(r.left)}`);

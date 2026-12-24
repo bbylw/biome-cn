@@ -1,10 +1,8 @@
-import { createRequire } from 'node:module';
-const require = createRequire('C:/Users/bbylw/.pwl/noop.js');
-const { chromium } = require('playwright-core');
+import { launch, BASE } from './env.mjs';
 
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto('http://127.0.0.1:8199/installation/quick-start/', { waitUntil: 'networkidle' });
+await page.goto(BASE + '/installation/quick-start/', { waitUntil: 'networkidle' });
 const snap = async (tag) => {
   const s = await page.evaluate(() => {
     const groups = [...document.querySelectorAll('[data-tabs]')].map(g => ({

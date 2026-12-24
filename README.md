@@ -185,3 +185,22 @@ npx @biomejs/biome ci ./src
 [biome-philosophy]: https://biomejs.dev/zh-cn/internals/philosophy/
 [language-support]: https://biomejs.dev/zh-cn/introduction/language-support/
 [getting-started]: https://biomejs.dev/zh-cn/installation/quick-start/
+
+---
+
+## 本站实现与设计语言
+
+- **设计语言「Eclipse / 日蚀金环」**：亮色使用暖象牙纸面与墨紫文字，暗色使用暮紫夜空。主色紫、辅色品红、点缀金环；首屏与终端共用固定的深空舞台令牌，三条通道分别编码为紫（格式化）、琥珀（Lint）、湖青（Assist）。所有可翻转颜色均为 CSS 变量，由 `html[data-theme]` 一处切换，`theme-color`、`favicon` 与 `og` 模板同步跟随。
+- **代码高亮**：使用 Shiki 的 `github-light-default` / `github-dark-default` 双主题，`astro.config.mjs` 与构建期 `src/lib/highlight.mjs` 同源。
+- **工程约定**：上游文档经 `pipeline/` 生成到 `src/content/docs/`；`pnpm check` 做类型检查，`pipeline/check.mjs` 校验译文；`scripts/gen-og.mjs` 由 `public/og.html` 渲染 `public/og.png`。
+- **验收脚本**：跨平台运行，依赖 `devDependencies` 中的 `playwright-core`，默认使用系统 Chromium/Chrome，可用 `CHROME_PATH` 指定浏览器；`SHOT_BASE` 或 `PORT` 可覆盖预览地址与端口。
+
+```bash
+node .shots/serve.mjs &      # 静态服务 dist/
+node .shots/audit.mjs        # 断链、锚点、元信息、行文约束、体积
+node .shots/preflight.mjs    # 亮/暗定量检查：CTA、对比度、hero、布局族
+node .shots/verify.mjs       # 主题、标签页、复制、搜索、抽屉、无 JS 回归
+node .shots/overflow.mjs     # 横向溢出定位
+node .shots/shot.mjs         # 亮暗 × 桌面/中屏/移动截图矩阵
+node scripts/gen-og.mjs      # 由 public/og.html 渲染 og.png
+```

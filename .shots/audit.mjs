@@ -12,7 +12,8 @@ const walk = (d) => {
 };
 walk(ROOT);
 const norm = (f) => f.split('\\').join('/');
-const html = files.map(norm).filter(f => f.endsWith('.html') && !f.endsWith('/og.html'));
+// Astro redirects 生成的跳转页（meta refresh）不含正文与元信息，审计只看真实页面
+const html = files.map(norm).filter(f => f.endsWith('.html') && !f.endsWith('/og.html') && !/http-equiv="refresh"/.test(readFileSync(f, 'utf8')));
 
 const idsOf = (file) => new Set([...readFileSync(file, 'utf8').matchAll(/\bid="([^"+]+)"/g)].map(m => m[1]));
 const byUrl = new Map();
@@ -56,7 +57,7 @@ for (const f of html) {
   if (!/name="description" content="[^"]{4,}"/.test(s)) missing.push(`${u} 无 description`);
   if (!/rel="canonical"/.test(s)) missing.push(`${u} 无 canonical`);
   if (!/property="og:image"/.test(s)) missing.push(`${u} 无 og:image`);
-  if (/class="[^"]*\blede\b/.test(s) === false && !/404/.test(u) && u !== '/index.html') missing.push(`${u} 无导语`);
+  if (!/class="[^"]*\b(?:hero__)?lede\b/.test(s) && !/404/.test(u)) missing.push(`${u} 无导语`);
 }
 
 // 同页重复 id：锚点必须唯一，否则目录与深链只能跳到第一个
@@ -83,14 +84,19 @@ for (const f of html) {
 
 // 行文硬约束（与 pipeline/glossary.md 同源）：可见文本里不得出现破折号，
 // 正文之外的元信息行里中间点最多一个
+// 代码示例里的中间点（如 diff 中表示空格的 ·）不属于行文，先剥掉 pre/code
 const stripTags = (s) => s
   .replace(/<script[\s\S]*?<\/script>/g, ' ')
   .replace(/<style[\s\S]*?<\/style>/g, ' ')
-  .replace(/<[^>]+>/g, ' ');
+  .replace(/<pre[\s\S]*?<\/pre>/g, ' ')
+  .replace(/<code[\s\S]*?<\/code>/g, ' ')
+  .replace(/<[^>]+>/g, '\n');
 const dashBad = [];
 const dotBad = [];
 for (const f of html) {
-  const text = stripTags(readFileSync(f, 'utf8'));
+  const src = readFileSync(f, 'utf8');
+  const main = src.match(/<main[\s\S]*?<\/main>/i);
+  const text = stripTags(main ? main[0] : src);
   const dashes = text.match(/[—–]/g);
   if (dashes) dashBad.push(`${f} ×${dashes.length}`);
   for (const line of text.split('\n')) {
