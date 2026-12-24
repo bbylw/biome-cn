@@ -1,7 +1,7 @@
 ---
 /**
  * 首页核心视觉「一个引擎，三条输出」。
- * 深空玻璃面板：源文件芯片 → 共享引擎 → 三条可点击通道。
+ * 深空玻璃面板：源文件芯片经共享引擎分发到三条可点击通道。
  * 全部用 HTML/CSS 绘制，随主题与容器缩放；通道链接直达对应文档。
  */
 import Brand from './Brand.astro';
@@ -42,7 +42,6 @@ const LANES = [
           <span class={`core-lane__bar core-lane__bar--${l.key}`} aria-hidden="true"></span>
           <span class="core-lane__main"><b>{l.name}</b><em>{l.note}</em></span>
           <code>$ {l.cmd}</code>
-          <span class="ph ph-arrow-right" aria-hidden="true"></span>
         </a>
       ))}
     </div>

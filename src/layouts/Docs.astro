@@ -40,7 +40,7 @@ const jsonLd = [
     description,
     url,
     inLanguage: 'zh-CN',
-    isPartOf: { '@type': 'WebSite', name: 'Biome 中文站', url: `${SITE}/` },
+    isPartOf: { '@type': 'WebSite', name: 'Biome 文档', url: `${SITE}/` },
     about: { '@type': 'SoftwareApplication', name: 'Biome', applicationCategory: 'DeveloperApplication' },
   },
 ];
@@ -84,13 +84,13 @@ const jsonLd = [
         </div>
 
         <nav class="pager" aria-label="相邻文档">
-          {prev && <a href={routeOf(prev)}><span class="k">← 上一篇</span><span class="t">{titles[prev]}</span></a>}
-          {next && <a class="next" href={routeOf(next)}><span class="k">下一篇 →</span><span class="t">{titles[next]}</span></a>}
+          {prev && <a href={routeOf(prev)}><span class="k">上一篇</span><span class="t">{titles[prev]}</span></a>}
+          {next && <a class="next" href={routeOf(next)}><span class="k">下一篇</span><span class="t">{titles[next]}</span></a>}
         </nav>
 
         <div class="docfoot">
-          <a href={upstream} rel="noopener">查看英文原文</a>
-          <a href="https://github.com/biomejs/website" rel="noopener">译文来源：biomejs/website</a>
+          <a href={upstream} rel="noopener">查看官方原文</a>
+          <a href="https://github.com/biomejs/website" rel="noopener">上游文档：biomejs/website</a>
           <a href="/installation/quick-start/">回到快速开始</a>
         </div>
       </article>

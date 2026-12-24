@@ -111,7 +111,7 @@ const DOC_INDEX = GROUPS.map(g => ({
               <span class="dot" aria-hidden="true"></span>
               <b>Biome 2.6.12</b>
               <i aria-hidden="true"></i>
-              <span>官方文档中文同步</span>
+              <span>官方文档同步</span>
               <em>10+ 种语言支持</em>
             </p>
             <h1 class="hero__title">整个 Web 工具链，<br /><span class="grad">装进一条命令</span></h1>
@@ -133,8 +133,8 @@ const DOC_INDEX = GROUPS.map(g => ({
             </div>
 
             <div class="hero__cta">
-              <a class="btn btn--light btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
-              <a class="btn btn--glass" href="https://biomejs.dev/playground/" rel="noopener">在 Playground 试用 <span class="ph ph-arrow-up-right" aria-hidden="true"></span></a>
+              <a class="btn btn--light" href="/installation/quick-start/">阅读快速开始</a>
+              <a class="btn btn--glass" href="https://biomejs.dev/playground/" rel="noopener">在 Playground 试用</a>
             </div>
             <ul class="hero__meta" aria-label="项目要点">
               <li>Rust 编写</li>
@@ -169,7 +169,7 @@ const DOC_INDEX = GROUPS.map(g => ({
             <div class="gauge__cell" data-reveal style={`--reveal-i:${i}`}>
               <dt class="gauge__n"><b>{g.n}</b><span>{g.l}</span></dt>
               <span class="gauge__viz" aria-hidden="true">{g.viz.map(h => <i style={`--h:${h}`}></i>)}</span>
-              <dd class="gauge__d">{g.d}<br /><a class="gauge__src" href={g.href}>{g.src}<span class="ph ph-arrow-up-right" aria-hidden="true"></span></a></dd>
+              <dd class="gauge__d">{g.d}<br /><a class="gauge__src" href={g.href}>{g.src}</a></dd>
             </div>
           ))}
         </dl>
@@ -204,7 +204,7 @@ const DOC_INDEX = GROUPS.map(g => ({
               </dl>
               <div class="lane__run">
                 <div class="cmd">{l.cmd}</div>
-                <a class="lane__go" href={l.href}>{l.link}<span aria-hidden="true">→</span></a>
+                <a class="lane__go" href={l.href}>{l.link}</a>
               </div>
             </li>
           ))}
@@ -228,7 +228,7 @@ const DOC_INDEX = GROUPS.map(g => ({
                 <li><span><span class="k">{s.k}</span><code>{s.c}</code></span></li>
               ))}
             </ol>
-            <p class="run__note">想看完整的配置项与退出码？<a href="/installation/quick-start/">读快速开始 →</a></p>
+            <p class="run__note">想看完整的配置项与退出码？<a href="/installation/quick-start/">读快速开始</a></p>
           </div>
           <Term />
         </div>
@@ -277,7 +277,7 @@ const DOC_INDEX = GROUPS.map(g => ({
             <p class="kicker">Migrate</p>
             <h2 class="sec-h">一次换掉五个工具</h2>
             <p class="sec-p">从 ESLint、Prettier 与 import 排序插件迁到 Biome，多数项目只需改一条命令，配置与编辑器设置随后对齐。</p>
-            <a class="btn btn--primary btn--arrow" href="/installation/migrate-from-other-tools/">看迁移步骤</a>
+            <a class="btn btn--primary" href="/installation/migrate-from-other-tools/">看迁移步骤</a>
           </div>
           <div class="swap">
             {SWAP.map(([from, to, lane]) => (
@@ -296,7 +296,7 @@ const DOC_INDEX = GROUPS.map(g => ({
         <div class="sec-head sec-head--split">
           <div>
             <p class="kicker">Handbook</p>
-            <h2 class="sec-h" id="docs-h">{TOTAL_DOCS} 篇中文文档</h2>
+            <h2 class="sec-h" id="docs-h">{TOTAL_DOCS} 篇文档</h2>
           </div>
           <p class="sec-p">覆盖简介、安装、配置、使用指南、参考文档、配方与项目内部机制。逐条规则的详情页仍以上游英文站为准，站内说明规则分组与领域。</p>
         </div>
@@ -306,7 +306,7 @@ const DOC_INDEX = GROUPS.map(g => ({
               <span class="n">{String(i + 1).padStart(2, '0')}</span>
               <span class="k">{d.k}</span>
               <span class="d">{d.p}</span>
-              <span class="c"><b>{d.n}</b><span class="go" aria-hidden="true"><span class="ph ph-arrow-up-right"></span></span></span>
+              <span class="c"><b>{d.n}</b></span>
             </a>
           ))}
         </div>
@@ -334,7 +334,7 @@ const DOC_INDEX = GROUPS.map(g => ({
             </div>
           </div>
           <div class="hero__cta">
-            <a class="btn btn--light btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
+            <a class="btn btn--light" href="/installation/quick-start/">阅读快速开始</a>
             <a class="btn btn--glass" href="/installation/migrate-from-other-tools/">从 ESLint 与 Prettier 迁移</a>
           </div>
         </div>

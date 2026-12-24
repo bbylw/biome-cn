@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Biome 中文文档与主页（社区中文站）",
+  "description": "Biome 文档与主页",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

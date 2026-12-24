@@ -23,7 +23,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Biome 工具链的中文文档与入门指南：一条命令完成格式化、Lint 与辅助操作，正文译自官方文档。',
+  description = 'Biome 工具链文档与入门指南：一条命令完成格式化、Lint 与辅助操作。',
   path = '/',
   ogType = 'website',
   noindex = false,
@@ -38,8 +38,8 @@ const isHome = current === '/';
 const siteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Biome 中文站',
-  alternateName: 'Biome 中文文档',
+  name: 'Biome 文档',
+  alternateName: 'Biome',
   url: `${SITE}/`,
   inLanguage: 'zh-CN',
   description,
@@ -85,13 +85,13 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     <meta property="og:image" content={`${SITE}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${title} · Biome 中文站`} />
+    <meta property="og:image:alt" content={`${title} · Biome`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${SITE}/og.png`} />
-    <link rel="alternate" type="application/rss+xml" title="Biome 中文站更新" href="/rss.xml" />
-    <link rel="search" type="application/opensearchdescription+xml" title="Biome 中文站" href="/opensearch.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Biome 文档更新" href="/rss.xml" />
+    <link rel="search" type="application/opensearchdescription+xml" title="Biome 文档" href="/opensearch.xml" />
     <link rel="preload" as="font" type="font/woff2" href={spaceGroteskLatin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={ibmPlexLatin} crossorigin />
     <script type="application/ld+json" is:inline set:html={jsonLdHtml} />
@@ -130,7 +130,6 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
         <a class="brand" href="/" aria-label="Biome 首页">
           <Brand size={19} />
           <span class="brand__word">Biome</span>
-          <span class="brand__sub">中文站</span>
         </a>
         <nav class="mast__nav" aria-label="主导航">
           {NAV.map(i => <a class="mast__link" href={i.href} aria-current={current.startsWith(i.href.replace(/\/$/, '')) ? 'page' : undefined}>{i.label}</a>)}
@@ -180,7 +179,6 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
             <a class="brand" href="/">
               <Brand size={20} />
               <span class="brand__word">Biome</span>
-              <span class="brand__sub">中文站</span>
             </a>
             <p class="footer__note">用 Rust 编写的 Web 工具链：格式化、Lint 与辅助操作共享同一引擎，不装 Node.js 也能运行。</p>
           </div>
@@ -216,9 +214,9 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
           </div>
         </div>
         <div class="footer__bar">
-          <span>© {YEAR} Biome 中文站 · 社区中文站，与 Biome 团队无隶属关系。</span>
-          <span>正文译自 <a href="https://github.com/biomejs/website" rel="noopener">biomejs/website</a>，按 MIT 与 Apache-2.0 许可使用。</span>
-          <span>译文基于 Biome 2.6.12 的官方文档。</span>
+          <span>© {YEAR} Biome · 社区维护，与 Biome 团队无隶属关系。</span>
+          <span>内容源自 <a href="https://github.com/biomejs/website" rel="noopener">biomejs/website</a>，按 MIT 与 Apache-2.0 许可使用。</span>
+          <span>内容基于 Biome 2.6.12 的官方文档。</span>
         </div>
       </div>
       <div class="footer__big" aria-hidden="true">BIOME</div>
