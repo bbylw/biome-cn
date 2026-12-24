@@ -20,7 +20,7 @@ const store = {
 
 /* ---------- 主题 ---------- */
 const THEME_KEY = 'biome-cn:theme';
-const THEME_COLOR = { dark: '#0d0c10', light: '#f4f4f5' };
+const THEME_COLOR = { dark: '#070910', light: '#f5f7fc' };
 
 safe(() => {
   const themeBtns = () => document.querySelectorAll('[data-theme-toggle]');
@@ -455,6 +455,8 @@ safe(() => {
   // 点结果先收起弹层：同页锚点跳转不会重载页面，否则遮罩会留在原地
   out.addEventListener('click', (e) => { if (e.target.closest('a')) hide(); });
   dlg.addEventListener('click', (e) => { if (!e.target.closest('a') && !e.target.closest('input')) hide(); });
+  // 点击遮罩（::before 落在 .find 上）收起弹层
+  dlg.parentElement?.addEventListener('click', (e) => { if (e.target === dlg.parentElement) hide(); });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hide();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

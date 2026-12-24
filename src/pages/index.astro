@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Brand from '../components/Brand.astro';
 import Pipeline from '../components/Pipeline.astro';
 import Term from '../components/Term.astro';
 import Code from '../components/mdx/Code.astro';
 import { GROUPS } from '../lib/nav.mjs';
 
-/** 三步上手：标签用「动词 + 宾语」，不用 Stage 1 / Step 2 这类空壳编号 */
+/** 三步上手：「动词 + 宾语」，命令与快速开始文档保持一致 */
 const STEPS = [
   { k: '安装', c: 'npm i -D -E @biomejs/biome' },
   { k: '初始化', c: 'npx @biomejs/biome init' },
@@ -25,38 +24,46 @@ jobs:
           version: 2.6.12
       - run: biome ci .`;
 
-/**
- * 刻度带：全站唯一的四格读数。
- * 原先首屏数据带与末尾事实带各排一次同样的四个数，同一组数字在一页里出现两遍。
- * 合成为一条骑在版面横向实线上的刻度带：四枚短刻度是尺身标记，数字挂在刻度下方。
- */
-const GAUGE = [
-  { n: '97%', l: 'Prettier 兼容', d: '格式化输出与 Prettier 的一致度', href: 'https://algora.io/challenges/prettier', src: '兼容度来源' },
-  { n: '903', l: 'Lint 规则', d: '来自 ESLint、typescript-eslint 与其他生态', href: 'https://biomejs.dev/linter/rules/', src: '查看规则' },
-  { n: '13', l: 'Assist 操作', d: '整理导入、排序对象键与联合类型成员', href: '/guides/assist/', src: '看 Assist' },
-  { n: '0', l: 'Node 依赖', d: '独立可执行文件，不装 Node.js 也能跑', href: '/installation/install-biome/#standalone-executable', src: '独立安装' },
+/** 首屏安装命令：与文档里的包管理器写法一致 */
+const PM = [
+  { id: 'npm', cmd: 'npm i -D -E @biomejs/biome' },
+  { id: 'pnpm', cmd: 'pnpm add -D -E @biomejs/biome' },
+  { id: 'bun', cmd: 'bun add -D -E @biomejs/biome' },
+  { id: 'yarn', cmd: 'yarn add -D -E @biomejs/biome' },
+  { id: 'deno', cmd: 'deno add -D npm:@biomejs/biome' },
 ];
 
-/**
- * 三条通道。in / out 是这一层的「进料」与「产出」，
- * 页面上按规格表逐行排开：行首一格刻度表示次序，行内是吃进、产出与命令。
- */
+/** 跑马灯：站内可用的核心命令与能力 */
+const TICKS = [
+  'biome format', 'biome lint', 'biome assist', 'biome check', 'biome ci', 'biome init',
+  'biome migrate', 'GritQL 插件', 'JavaScript 插件 API', 'Language Server', '903 条 Lint 规则', '13 项辅助操作',
+];
+
+/** 读数带：四枚真实数字，每格配一组微型柱形做量感 */
+const GAUGE = [
+  { n: '97%', l: 'Prettier 兼容', d: '格式化输出与 Prettier 的一致度', href: 'https://algora.io/challenges/prettier', src: '兼容度来源', viz: [42, 68, 55, 90, 74, 100] },
+  { n: '903', l: 'Lint 规则', d: '来自 ESLint、typescript-eslint 与其他生态', href: 'https://biomejs.dev/linter/rules/', src: '查看规则', viz: [44, 58, 82, 46, 72, 100] },
+  { n: '13', l: 'Assist 操作', d: '整理导入、排序对象键与联合类型成员', href: '/guides/assist/', src: '看 Assist', viz: [34, 48, 64, 40, 76, 100] },
+  { n: '0', l: 'Node 依赖', d: '独立可执行文件，不装 Node.js 也能跑', href: '/installation/install-biome/#standalone-executable', src: '独立安装', viz: [8, 12, 6, 10, 5, 3] },
+];
+
+/** 三条通道：吃进 / 产出 / 命令 */
 const LANES = [
   {
-    k: 'fmt', name: '格式化', cmd: 'biome format --write', href: '/guides/formatter/', link: '看格式化文档',
+    k: 'fmt', no: '01', tag: 'biome format', name: '格式化', cmd: 'biome format --write', href: '/guides/formatter/', link: '看格式化文档',
     in: 'JavaScript、TypeScript、JSX、JSON、CSS、GraphQL、HTML、Markdown',
-    body: '输出一致风格，默认与 Prettier 高度兼容。',
+    body: '输出一致风格，默认与 Prettier 高度兼容，97% 的格式化结果一致。',
     out: '风格统一的源文件',
   },
   {
-    k: 'lint', name: 'Lint', cmd: 'biome lint --write', href: '/guides/linter/', link: '看 Linter 文档',
-    in: 'ESLint、typescript-eslint 与其他来源的规则',
+    k: 'lint', no: '02', tag: 'biome lint', name: 'Lint', cmd: 'biome lint --write', href: '/guides/linter/', link: '看 Linter 文档',
+    in: 'ESLint、typescript-eslint 与其他来源的 903 条规则',
     body: '诊断信息带上下文，并区分安全修复与不安全修复。',
     out: '带修复建议的诊断',
   },
   {
-    k: 'assist', name: 'Assist 辅助操作', cmd: 'biome check --write', href: '/guides/assist/', link: '看 Assist 文档',
-    in: '整理导入、排序对象键与属性、联合类型与枚举成员排序',
+    k: 'assist', no: '03', tag: 'biome assist', name: 'Assist 辅助操作', cmd: 'biome check --write', href: '/guides/assist/', link: '看 Assist 文档',
+    in: '整理导入、排序对象键与属性、联合类型与枚举成员排序等 13 项操作',
     body: '这一类操作始终提供可用的代码修复。',
     out: '已排序的导入与键',
   },
@@ -77,7 +84,7 @@ const SWAP: [string, string, string][] = [
   ['husky + lint-staged 的手写脚本', 'biome ci 与 Git Hooks 集成', 'assist'],
 ];
 
-/** 文档入口：篇数与入口都由侧栏 IA 推导，避免与真实页面数脱节 */
+/** 文档入口：篇数与入口都由侧栏 IA 推导 */
 const ENTRY: Record<string, { href: string; k: string; p: string }> = {
   简介: { href: '/introduction/why-biome/', k: '为什么选择 Biome', p: '设计取舍、与其他工具的对比，以及语言与功能支持范围。' },
   安装: { href: '/installation/quick-start/', k: '安装与迁移', p: '包管理器与独立安装、从 ESLint 和 Prettier 迁移、升级到新版本。' },
@@ -98,46 +105,71 @@ const DOC_INDEX = GROUPS.map(g => ({
   <main id="main" class="home">
     <section class="home__hero">
       <div class="wrap">
-        <div class="hero__body">
-          <div class="hero__say">
-            <p class="hero__kicker"><Brand size={13} /><span>Biome 中文文档</span><em>v2.6.12</em></p>
-            <h1 class="hero__title">一条命令，<em>跑完</em>格式化与 Lint</h1>
-            <p class="hero__lede">Rust 编写的高性能 Web 工具链，把格式化、Lint 与整理导入收敛到一套共享基座。不装 Node.js 也能运行。</p>
-            <div class="term term--bare hero__install">
-              <div class="term__bar">
-                <span class="term__cmd"><b>$</b> npm install --save-dev --save-exact @biomejs/biome</span>
-                <button type="button" class="term__copy" data-term-copy="npm install --save-dev --save-exact @biomejs/biome" aria-label="复制安装命令" title="复制安装命令">
+        <div class="hero__stage">
+          <div class="hero__copy">
+            <p class="hero__badge">
+              <span class="dot" aria-hidden="true"></span>
+              <b>Biome 2.6.12</b>
+              <i aria-hidden="true"></i>
+              <span>官方文档中文同步</span>
+              <em>10+ 种语言支持</em>
+            </p>
+            <h1 class="hero__title">整个 Web 工具链，<br /><span class="grad">装进一条命令</span></h1>
+            <p class="hero__lede">Biome 用 Rust 写成一个共享引擎：格式化、Lint 与代码整理同源同速，配置一次到处生效，不装 Node.js 也能运行。</p>
+
+            <div class="install" data-install>
+              <div class="install__tabs" role="tablist" aria-label="选择包管理器">
+                {PM.map((p, i) => (
+                  <button type="button" class="install__tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pm={p.id} data-cmd={p.cmd}>{p.id}</button>
+                ))}
+              </div>
+              <div class="install__bar">
+                <span class="install__prompt" aria-hidden="true">$</span>
+                <code class="install__cmd" data-install-cmd>{PM[0].cmd}</code>
+                <button type="button" class="install__copy" data-install-copy aria-label="复制安装命令" title="复制安装命令">
                   <span class="ph ph-copy" aria-hidden="true"></span>
                 </button>
               </div>
             </div>
+
             <div class="hero__cta">
-              <a class="btn btn--primary btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
-              <a class="btn btn--ghost" href="https://biomejs.dev/playground/" rel="noopener">在 Playground 试用</a>
+              <a class="btn btn--light btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
+              <a class="btn btn--glass" href="https://biomejs.dev/playground/" rel="noopener">在 Playground 试用 <span class="ph ph-arrow-up-right" aria-hidden="true"></span></a>
             </div>
-            <p class="install__hint mono">pnpm / bun / deno / yarn 写法见<a href="/installation/quick-start/">快速开始</a></p>
+            <ul class="hero__meta" aria-label="项目要点">
+              <li>Rust 编写</li>
+              <li>MIT / Apache-2.0</li>
+              <li>不依赖 Node.js</li>
+              <li>单一可执行文件</li>
+            </ul>
           </div>
-          <figure class="hero__art sheet">
-            <figcaption class="sheet__head"><span>FIG. 01 / 工具链断面图</span><span>ARCHITECTURE</span></figcaption>
+
+          <div class="hero__art">
             <Pipeline />
-            <div class="sheet__foot mono">
-              <span>图名 / 工具链断面</span>
-              <span>比例 / NTS</span>
-              <span>版本 / v2.6.12</span>
-            </div>
-          </figure>
+          </div>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            {[0, 1].map(() => (
+              <ul class="ticker__list">
+                {TICKS.map(t => <li><code>{t}</code></li>)}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="gauge-band" aria-labelledby="gauge-h">
+    <section class="band" aria-labelledby="gauge-h">
       <div class="wrap">
         <h2 class="sr-only" id="gauge-h">关键读数</h2>
         <dl class="gauge">
           {GAUGE.map((g, i) => (
             <div class="gauge__cell" data-reveal style={`--reveal-i:${i}`}>
               <dt class="gauge__n"><b>{g.n}</b><span>{g.l}</span></dt>
-              <dd class="gauge__d">{g.d}<a class="gauge__src" href={g.href}>{g.src}</a></dd>
+              <span class="gauge__viz" aria-hidden="true">{g.viz.map(h => <i style={`--h:${h}`}></i>)}</span>
+              <dd class="gauge__d">{g.d}<br /><a class="gauge__src" href={g.href}>{g.src}<span class="ph ph-arrow-up-right" aria-hidden="true"></span></a></dd>
             </div>
           ))}
         </dl>
@@ -146,11 +178,20 @@ const DOC_INDEX = GROUPS.map(g => ({
 
     <section class="band" aria-labelledby="lanes-h">
       <div class="wrap">
-        <h2 class="sec-h" id="lanes-h">三条通道，同一个解析器</h2>
-        <p class="sec-p">过去这些能力分散在不同工具里，各自解析、各自报错。Biome 把它们合到一套基座上，配置、输出与缓存行为因此保持一致。</p>
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="kicker">One engine, three lanes</p>
+            <h2 class="sec-h" id="lanes-h">三条通道，共用同一个引擎</h2>
+          </div>
+          <p class="sec-p">过去这些能力分散在不同工具里，各自解析、各自报错。Biome 把它们合到一套基座上，配置、输出与缓存行为因此保持一致。</p>
+        </div>
         <ol class="lanes">
           {LANES.map((l, i) => (
             <li class={`lane lane--${l.k}`} data-reveal style={`--reveal-i:${i}`}>
+              <div class="lane__top">
+                <span class="lane__no">{l.no}</span>
+                <span class="lane__tag">{l.tag}</span>
+              </div>
               <div class="lane__name">
                 <h3>{l.name}</h3>
                 <p class="lane__body">{l.body}</p>
@@ -163,7 +204,7 @@ const DOC_INDEX = GROUPS.map(g => ({
               </dl>
               <div class="lane__run">
                 <div class="cmd">{l.cmd}</div>
-                <a class="lane__go" href={l.href}>{l.link}<span aria-hidden="true"> →</span></a>
+                <a class="lane__go" href={l.href}>{l.link}<span aria-hidden="true">→</span></a>
               </div>
             </li>
           ))}
@@ -173,14 +214,22 @@ const DOC_INDEX = GROUPS.map(g => ({
 
     <section class="band" aria-labelledby="run-h">
       <div class="wrap">
-        <h2 class="sec-h" id="run-h">装上就跑，输出看得懂</h2>
-        <p class="sec-p">三步进入项目：安装并锁定版本、生成配置、跑检查。下面是 Biome 2.6.12 对一个含问题文件执行 <code>biome check</code> 的真实输出。</p>
-        <div class="run" data-reveal>
-          <ol class="run__steps">
-            {STEPS.map(s => (
-              <li><span class="k">{s.k}</span><code>{s.c}</code></li>
-            ))}
-          </ol>
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="kicker">Zero to check</p>
+            <h2 class="sec-h" id="run-h">装上就跑，输出看得懂</h2>
+          </div>
+          <p class="sec-p">三步进入项目：安装并锁定版本、生成配置、跑检查。下面是 Biome 2.6.12 对一个含问题文件执行 <code>biome check</code> 的真实输出。</p>
+        </div>
+        <div class="run">
+          <div>
+            <ol class="run__steps">
+              {STEPS.map(s => (
+                <li><span><span class="k">{s.k}</span><code>{s.c}</code></span></li>
+              ))}
+            </ol>
+            <p class="run__note">想看完整的配置项与退出码？<a href="/installation/quick-start/">读快速开始 →</a></p>
+          </div>
           <Term />
         </div>
       </div>
@@ -188,12 +237,17 @@ const DOC_INDEX = GROUPS.map(g => ({
 
     <section class="band" aria-labelledby="editors-h">
       <div class="wrap">
-        <h2 class="sec-h" id="editors-h">在你现在的编辑器里工作</h2>
-        <p class="sec-p">Biome 从设计之初就面向编辑器：写代码时即时格式化并指出不规范之处，通过 Language Server 协议与编辑器通信。</p>
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="kicker">Everywhere you write code</p>
+            <h2 class="sec-h" id="editors-h">在你现在的编辑器里工作</h2>
+          </div>
+          <p class="sec-p">Biome 从设计之初就面向编辑器：写代码时即时格式化并指出不规范之处，通过 Language Server 协议与编辑器通信。</p>
+        </div>
         <div class="editors">
           <ul class="tiles">
-            {EDITORS.map(e => (
-              <li>
+            {EDITORS.map((e, i) => (
+              <li data-reveal style={`--reveal-i:${i % 2}`}>
                 <a class="tile" href={e.href}>
                   <span class={`ph ${e.icon}`} aria-hidden="true"></span>
                   <b>{e.name}</b>
@@ -203,7 +257,7 @@ const DOC_INDEX = GROUPS.map(g => ({
               </li>
             ))}
           </ul>
-          <div class="ci">
+          <div class="ci" data-reveal style="--reveal-i:1">
             <h3 class="sub-h">CI 里用 <code>biome ci</code></h3>
             <p class="sec-p">与 <code>biome check</code> 行为一致，但为 CI 环境优化，不做写入。</p>
             <Code lang="yaml" title=".github/workflows/ci.yml" code={CI_YML} />
@@ -213,42 +267,86 @@ const DOC_INDEX = GROUPS.map(g => ({
     </section>
 
     <section class="band band--tight">
-      <div class="wrap">
+      <div class="wrap manifesto">
         <blockquote class="quote" data-reveal>
-          <p>我们告诉你的不只是哪里错了，还包括错在哪一行、为什么、以及怎么修。</p>
+          <p>我们告诉你的不只是哪里错了，还包括错在哪一行、为什么、以及<em>怎么修</em>。</p>
           <cite>译自 Biome 官方对诊断信息的设计说明</cite>
         </blockquote>
-        <div class="swap" data-reveal>
-          {SWAP.map(([from, to, lane]) => (
-            <div class="swap__row"><span>{from}</span><i aria-hidden="true">→</i><code class={`cmd--${lane}`}><b class="dot" aria-hidden="true"></b>{to}</code></div>
-          ))}
-          <a class="btn btn--ghost btn--sm" href="/installation/migrate-from-other-tools/">看迁移步骤</a>
+        <div class="swap-wrap" data-reveal>
+          <div class="swap-intro">
+            <p class="kicker">Migrate</p>
+            <h2 class="sec-h">一次换掉五个工具</h2>
+            <p class="sec-p">从 ESLint、Prettier 与 import 排序插件迁到 Biome，多数项目只需改一条命令，配置与编辑器设置随后对齐。</p>
+            <a class="btn btn--primary btn--arrow" href="/installation/migrate-from-other-tools/">看迁移步骤</a>
+          </div>
+          <div class="swap">
+            {SWAP.map(([from, to, lane]) => (
+              <div class="swap__row">
+                <span>{from}</span><i aria-hidden="true">→</i>
+                <code class={`cmd--${lane}`}><b class="dot" aria-hidden="true"></b>{to}</code>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="docs-h">
       <div class="wrap">
-        <h2 class="sec-h" id="docs-h">{TOTAL_DOCS} 篇中文文档</h2>
-        <p class="sec-p">覆盖简介、安装、配置、使用指南、参考文档、配方与项目内部机制。逐条规则的详情页仍以上游英文站为准，站内说明规则分组与领域。</p>
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="kicker">Handbook</p>
+            <h2 class="sec-h" id="docs-h">{TOTAL_DOCS} 篇中文文档</h2>
+          </div>
+          <p class="sec-p">覆盖简介、安装、配置、使用指南、参考文档、配方与项目内部机制。逐条规则的详情页仍以上游英文站为准，站内说明规则分组与领域。</p>
+        </div>
         <div class="index__grid">
           {DOC_INDEX.map((d, i) => (
-            <a href={d.href} data-reveal style={`--reveal-i:${i % 3}`}>
+            <a href={d.href} data-reveal style={`--reveal-i:${i % 4}`}>
               <span class="n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="b">
-                <span class="k">{d.k}</span>
-                <span class="d">{d.p}</span>
-              </span>
-              <span class="c">{d.n}<span class="go" aria-hidden="true"> →</span></span>
+              <span class="k">{d.k}</span>
+              <span class="d">{d.p}</span>
+              <span class="c"><b>{d.n}</b><span class="go" aria-hidden="true"><span class="ph ph-arrow-up-right"></span></span></span>
             </a>
           ))}
         </div>
       </div>
     </section>
 
+    <section class="band band--tight" aria-labelledby="cta-h">
+      <div class="wrap">
+        <div class="cta-panel" data-reveal>
+          <p class="kicker">Get started</p>
+          <h2 id="cta-h">五分钟，把第一行代码<span>交给 Biome</span></h2>
+          <p>锁定版本、初始化配置、跑一次检查。不喜欢？删掉 biome.json 和依赖即可，对项目零侵入。</p>
+          <div class="install" data-install>
+            <div class="install__tabs" role="tablist" aria-label="选择包管理器">
+              {PM.map((p, i) => (
+                <button type="button" class="install__tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pm={p.id} data-cmd={p.cmd}>{p.id}</button>
+              ))}
+            </div>
+            <div class="install__bar">
+              <span class="install__prompt" aria-hidden="true">$</span>
+              <code class="install__cmd" data-install-cmd>{PM[0].cmd}</code>
+              <button type="button" class="install__copy" data-install-copy aria-label="复制安装命令" title="复制安装命令">
+                <span class="ph ph-copy" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="hero__cta">
+            <a class="btn btn--light btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
+            <a class="btn btn--glass" href="/installation/migrate-from-other-tools/">从 ESLint 与 Prettier 迁移</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="band band--tight sponsor-band">
       <div class="wrap">
-        <h2 class="sub-h">上游项目的赞助商</h2>
+        <div class="sponsor-head">
+          <h2>Backed by</h2>
+          <p>Biome 上游项目的赞助商，他们让这个开源工具链得以持续推进。</p>
+        </div>
         <div class="sponsor">
           <a href="https://depot.dev/" rel="noopener">Depot</a>
           <a href="https://codspeed.io/" rel="noopener">Codspeed</a>
@@ -264,10 +362,42 @@ const DOC_INDEX = GROUPS.map(g => ({
   </main>
 </Base>
 
-<style>
-  /* 首页专属：文案与图形之间只留一处硬边，不做满铺圆角卡片 */
-  .hero__art { position: relative; }
-
-  .sponsor-band { border-top: 1px solid var(--line); }
-  .home .band > .wrap > .sec-h { max-width: 26ch; }
-</style>
+<script>
+  // 安装命令：包管理器切换 + 一键复制（首页与收尾面板各有一份）
+  document.querySelectorAll('[data-install]').forEach((box) => {
+    const tabs = Array.from(box.querySelectorAll('.install__tab'));
+    const cmdEl = box.querySelector<HTMLElement>('[data-install-cmd]');
+    const copyBtn = box.querySelector<HTMLElement>('[data-install-copy]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        if (cmdEl) cmdEl.textContent = tab.getAttribute('data-cmd') || '';
+      });
+    });
+    copyBtn?.addEventListener('click', async () => {
+      const text = cmdEl?.textContent || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.append(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      copyBtn.dataset.done = '1';
+      const icon = copyBtn.querySelector('.ph');
+      icon?.classList.remove('ph-copy');
+      icon?.classList.add('ph-check');
+      setTimeout(() => {
+        icon?.classList.remove('ph-check');
+        icon?.classList.add('ph-copy');
+        delete copyBtn.dataset.done;
+      }, 1500);
+    });
+  });
+</script>

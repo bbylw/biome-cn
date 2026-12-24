@@ -5,54 +5,120 @@
 <link rel="stylesheet" href="../node_modules/@fontsource-variable/space-grotesk/index.css" />
 <link rel="stylesheet" href="../node_modules/@fontsource-variable/ibm-plex-sans/index.css" />
 <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/400.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/500.css" />
 <style>
   :root {
-    --paper: #0a0e14; --surface: #111823; --ink: #e8eef6; --muted: #8593a5; --line: #22303f;
-    --glow-1: #60a5fa; --glow-2: #a60ee5; --brand-1: #7db3ff; --brand-2: #c79bff;
-    --lane-fmt: #74b0ff; --lane-lint: #b98cff; --lane-assist: #45d3a8;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --bg: #070b16; --ink: #f4f7ff; --line: rgba(150,180,255,.22);
+    --font-display: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
     --font-body: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--font-body); position: relative; }
-  .wash { position: absolute; inset: -30% -10% auto -10%; height: 120%;
-    background: radial-gradient(50% 60% at 84% 6%, rgba(166,14,229,.30), transparent 68%),
-                radial-gradient(46% 56% at 8% 0%, rgba(96,165,250,.28), transparent 70%); }
-  .wrap { position: relative; padding: 64px 72px; height: 100%; display: flex; flex-direction: column; }
-  .brand { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-size: 26px; font-weight: 600; }
-  .brand span.sub { font-family: var(--font-body); font-size: 17px; font-weight: 400; color: var(--muted); border-left: 1px solid var(--line); padding-left: 14px; margin-left: 4px; }
-  h1 { margin-top: 50px; font-family: var(--font-display); font-size: 68px; line-height: 1.1; letter-spacing: -.035em; max-width: 19ch; }
-  h1 em { font-style: normal; background: linear-gradient(96deg, var(--brand-1), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p { margin-top: 26px; font-size: 26px; color: #b7c2d1; max-width: 44ch; line-height: 1.5; }
-  .lanes { margin-top: auto; display: flex; gap: 12px; align-items: center; font-family: var(--font-mono); font-size: 19px; color: var(--muted); }
-  .lane { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
-  .lane i { width: 10px; height: 10px; border-radius: 3px; display: block; }
-  .f i { background: var(--lane-fmt); } .l i { background: var(--lane-lint); } .a i { background: var(--lane-assist); }
-  .strata { position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
-    background: linear-gradient(90deg, var(--lane-fmt) 0 22%, var(--lane-lint) 22% 55%, var(--lane-assist) 55% 80%, transparent 80%); }
-  .cmd { position: absolute; right: 72px; bottom: 74px; font-family: var(--font-mono); font-size: 21px; color: var(--brand-1); background: #0d141d; border: 1px solid var(--line); padding: 12px 22px; border-radius: 999px; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  }
+  .glow { position: absolute; inset: -25% -10%; pointer-events: none;
+    background:
+      radial-gradient(38% 46% at 82% 12%, rgba(59,130,246,.62), transparent 70%),
+      radial-gradient(34% 42% at 98% 74%, rgba(124,92,255,.46), transparent 72%),
+      radial-gradient(32% 38% at 4% 96%, rgba(34,211,238,.26), transparent 70%),
+      radial-gradient(38% 42% at 30% 0%, rgba(96,165,250,.24), transparent 72%);
+    filter: blur(8px);
+  }
+  .grid { position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(190,210,255,.22) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(70% 80% at 78% 30%, #000, transparent 78%);
+  }
+  .wrap { position: relative; height: 100%; padding: 48px 60px 42px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .sub { font-family: var(--font-mono); font-size: 13px; color: #bcd0ff; background: rgba(59,130,246,.18); border: 1px solid rgba(120,160,255,.32); border-radius: 999px; padding: 4px 11px; margin-left: 3px; }
+  .ver { margin-left: auto; font-family: var(--font-mono); font-size: 14px; color: #b7c9ea; border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 999px; padding: 7px 15px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 44px; align-items: center; margin-top: 30px; flex: 1; }
+  h1 { font-family: var(--font-display); font-size: 62px; line-height: 1.06; letter-spacing: -.045em; font-weight: 600; }
+  h1 span { background: linear-gradient(100deg, #9cc7ff, #7d9bff 46%, #c7a6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin-top: 18px; font-size: 20px; line-height: 1.65; color: #b9c8e6; max-width: 32ch; }
+  .install { margin-top: 22px; display: inline-flex; align-items: center; gap: 11px; font-family: var(--font-mono); font-size: 17px;
+    background: rgba(6,10,22,.72); border: 1px solid var(--line); border-radius: 13px; padding: 11px 16px; color: #e4ecff; width: fit-content; }
+  .install b { color: #7cc4ff; font-weight: 500; }
+  .stats { display: flex; gap: 20px; margin-top: 22px; font-family: var(--font-mono); font-size: 13px; color: #9fb4da; }
+  .stats b { color: #eaf2ff; font-weight: 500; }
+  .panel { border-radius: 22px; padding: 15px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(18,28,56,.9), rgba(8,12,26,.86));
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.1);
+    display: grid; gap: 9px; }
+  .phead { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+  .phead em { font-style: normal; font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: .06em; color: #9db4e0; border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .files { display: flex; gap: 5px; flex-wrap: wrap; }
+  .files span { font-family: var(--font-mono); font-size: 11px; color: #c6d6f5; padding: 4px 7px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(160,185,255,.16); }
+  .engine { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 12px;
+    background: linear-gradient(100deg, rgba(59,130,246,.3), rgba(124,92,255,.26)); border: 1px solid rgba(140,175,255,.36); }
+  .bolt { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-size: 16px; color: #071022; background: linear-gradient(140deg, #9cc7ff, #7c8cff); }
+  .engine b { display: block; font-family: var(--font-display); font-size: 14.5px; }
+  .engine span { display: block; margin-top: 2px; font-size: 11px; color: #b8c9e9; }
+  .engine em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; color: #cfe0ff; border: 1px solid rgba(190,210,255,.3); border-radius: 6px; padding: 3px 6px; }
+  .lane { display: flex; align-items: center; gap: 10px; padding: 9px 11px 9px 14px; border-radius: 11px; position: relative; overflow: hidden;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(160,185,255,.15); }
+  .lane::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+  .lane b { font-family: var(--font-display); font-size: 14.5px; font-weight: 600; display: block; }
+  .lane small { display: block; font-family: var(--font-mono); font-size: 10.5px; color: #9db4e0; }
+  .lane code { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: #cfe1ff; background: rgba(3,7,18,.55); border: 1px solid rgba(160,185,255,.14); border-radius: 6px; padding: 5px 8px; white-space: nowrap; }
+  .f { --c: #60a5fa; } .l { --c: #22d3ee; } .a { --c: #a78bfa; }
+  .foot { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-family: var(--font-mono); font-size: 12.5px; color: #8ea3cc; }
+  .foot i { width: 4px; height: 4px; border-radius: 50%; background: #3f6cd4; display: inline-block; margin-right: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
-  <div class="wash"></div>
+  <div class="glow"></div>
+  <div class="grid"></div>
   <div class="wrap">
     <div class="brand">
-      <svg width="26" height="33" viewBox="4.6 5 96.2 122.7" aria-hidden="true">
-        <path d="M30 44.2L52.6 5H7.3zM4.6 88.5h45.3L27.2 49.4zm51 0l22.6 39.2 22.6-39.2z" fill="#c160ef"/>
-        <path d="M52.6 5L30 44.2h45.2zM27.2 49.4l22.7 39.1 22.6-39.1zm51 0L55.6 88.5h45.2z" fill="#a60ee5"/>
+      <svg width="23" height="29" viewBox="4.6 5 96.2 122.7" aria-hidden="true">
+        <path d="M30 44.2L52.6 5H7.3zM4.6 88.5h45.3L27.2 49.4zm51 0l22.6 39.2 22.6-39.2z" fill="#60a5fa"/>
+        <path d="M52.6 5L30 44.2h45.2zM27.2 49.4l22.7 39.1 22.6-39.1zm51 0L55.6 88.5h45.2z" fill="#3b82f6"/>
       </svg>
-      Biome<span class="sub">36 篇中文文档</span>
+      Biome <span class="sub">中文站</span>
+      <span class="ver">v2.6.12 · 36 篇中文文档</span>
     </div>
-    <h1>一条命令，<em>跑完</em>格式化与 Lint</h1>
-    <p>Rust 编写的高性能 Web 工具链，把格式化、Lint 与整理导入收敛到一套共享基座。不装 Node.js 也能运行。</p>
-    <div class="lanes">
-      <span class="lane f"><i></i>格式化</span>
-      <span class="lane l"><i></i>Lint</span>
-      <span class="lane a"><i></i>Assist</span>
+
+    <div class="main">
+      <div>
+        <h1>整个 Web 工具链，<br /><span>装进一条命令</span></h1>
+        <p class="lede">Rust 编写的 Web 工具链：格式化、Lint 与辅助操作共享同一引擎，不装 Node.js 也能运行。</p>
+        <div class="install"><b>$</b> npm i -D -E @biomejs/biome</div>
+        <div class="stats">
+          <span><b>97%</b> Prettier 兼容</span>
+          <span><b>903</b> 条规则</span>
+          <span><b>13</b> 项辅助操作</span>
+          <span><b>0</b> Node 依赖</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">Biome Core <em>一个引擎 · 三条输出</em></div>
+        <div class="files">
+          <span>.ts</span><span>.tsx</span><span>.js</span><span>.jsx</span><span>.css</span><span>.json</span><span>.md</span>
+        </div>
+        <div class="engine">
+          <span class="bolt"><svg width="18" height="18" viewBox="0 0 24 24" fill="#071022" aria-hidden="true"><path d="M13.5 1.5 3.8 14.2h6.1l-1.1 8.3 9.4-12.8h-5.9z"/></svg></span>
+          <div><b>共享引擎</b><span>一个解析器 · CST · 全保真源文本 · 并行与缓存</span></div>
+          <em>RUST</em>
+        </div>
+        <div class="lane f"><div><b>格式化</b><small>97% Prettier 兼容</small></div><code>$ biome format</code></div>
+        <div class="lane l"><div><b>Lint</b><small>903 条规则</small></div><code>$ biome lint</code></div>
+        <div class="lane a"><div><b>Assist</b><small>13 项辅助操作</small></div><code>$ biome check</code></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span><i></i>格式化</span>
+      <span><i></i>Lint</span>
+      <span><i></i>Assist</span>
+      <span><i></i>插件与 GritQL</span>
+      <span><i></i>编辑器与 CI</span>
+      <span style="margin-left:auto">biome.ndjp.net</span>
     </div>
   </div>
-  <div class="cmd">$ biome check --write ./src</div>
-  <div class="strata"></div>
 </body>
 </html>

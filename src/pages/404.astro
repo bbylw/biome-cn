@@ -12,11 +12,14 @@ const QUICK = [
 <Base title="页面不存在 · Biome" path="/404/" noindex>
   <main id="main" class="nf">
     <div class="wrap nf__in">
-      <div class="nf__mark" aria-hidden="true"><Brand size={54} tone="ink" /></div>
+      <div class="nf__mark" aria-hidden="true">
+        <Brand size={40} />
+        <span class="nf__code">404</span>
+      </div>
       <h1>这个路径下没有文档</h1>
-      <p class="nf__p">链接可能过期，或者你要找的是规则详情页。逐条规则的说明目前以上方英文站为准，站内提供规则分组与领域说明。</p>
+      <p class="nf__p">链接可能已经过期，或者你要找的是规则详情页。逐条规则的说明目前以上游英文站为准，站内提供规则分组与领域说明。</p>
       <div class="nf__cta">
-        <a class="btn btn--primary" href="/installation/quick-start/">从快速开始</a>
+        <a class="btn btn--primary btn--arrow" href="/installation/quick-start/">从快速开始</a>
         <a class="btn btn--ghost" href="https://biomejs.dev/linter/rules/" rel="noopener">查规则详情页</a>
       </div>
       <ul class="nf__list">
@@ -25,18 +28,3 @@ const QUICK = [
     </div>
   </main>
 </Base>
-
-<style>
-  .nf { min-height: 62vh; padding-block: clamp(48px, 9vw, 110px); }
-  .nf__in { max-width: 640px; }
-  .nf__mark { color: var(--line-2); margin-bottom: 22px; }
-  .nf h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.032em; margin: 0 0 12px; }
-  .nf__p { color: var(--ink-2); margin: 0 0 24px; max-width: 46ch; }
-  .nf__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 38px; }
-  .nf__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .nf__list a { display: block; background: var(--surface); padding: 15px 17px; text-decoration: none; transition: background var(--dur) var(--ease); }
-  .nf__list a:hover { background: var(--surface-2); }
-  .nf__list b { display: block; font-family: var(--font-display); font-weight: 600; font-size: .95rem; }
-  .nf__list span { font-size: .82rem; color: var(--muted); }
-  @media (max-width: 640px) { .nf__list { grid-template-columns: minmax(0, 1fr); } }
-</style>
