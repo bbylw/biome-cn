@@ -359,7 +359,24 @@ html:not([data-theme='dark']) .i-moon { display: block; }
   color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 @media (max-width: 768px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .footer__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 19px; padding-block: 26px 16px; }
+  .footer h2 { display: flex; align-items: center; gap: 10px; font-size: .65rem; margin-bottom: 10px; }
+  .footer h2::after { content: ''; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .footer ul { display: flex; flex-wrap: wrap; gap: 7px; }
+  .footer li { display: flex; }
+  .footer ul a {
+    display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid transparent;
+    font-size: .78rem; line-height: 1.35; color: var(--ink-2);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .footer ul a:hover { color: var(--brand); background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 28%, transparent); }
+  .footer__note { font-size: .8rem; line-height: 1.65; max-width: none; margin-top: 9px; }
+  .footer__bar { display: grid; gap: 4px; align-items: start; padding-block: 13px 15px; font-size: .72rem; line-height: 1.6; }
+  .footer__bar > span { text-wrap: balance; }
+  .footer__big { font-size: clamp(4rem, 24vw, 17rem); margin-top: 2px; }
+}
 
 /* ---------- 6. 首页 · Hero 深空舞台 ---------- */
 
