@@ -21,7 +21,7 @@ const ctx = await browser.newContext({
 });
 const page = await ctx.newPage();
 await ctx.addInitScript(() => { try { localStorage.setItem('biome-cn:theme', 'light'); } catch {} });
-await page.goto(BASE + '/guides/getting-started/', { waitUntil: 'load' });
+await page.goto(BASE + '/installation/quick-start/', { waitUntil: 'load' });
 
 // 主题切换
 const t0 = await page.evaluate(() => document.documentElement.dataset.theme);
@@ -164,7 +164,7 @@ check('落地页揭示无残留透明元素', stuck.length === 0, stuck.join(' |
 /* ---------- 2. 窄屏抽屉 ---------- */
 const m = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
 const mp = await m.newPage();
-await mp.goto(BASE + '/formatter/', { waitUntil: 'load' });
+await mp.goto(BASE + '/guides/formatter/', { waitUntil: 'load' });
 const mobOverflow = await mp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check('移动宽度无横向溢出', mobOverflow <= 0, `${mobOverflow}px`);
 await mp.click('[data-rail-toggle]');
@@ -180,7 +180,7 @@ check('移动有目录按钮', copyHiddenMob);
 /* ---------- 3. 无 JS 退化 ---------- */
 const nj = await browser.newContext({ viewport: { width: 1100, height: 900 }, javaScriptEnabled: false });
 const np = await nj.newPage();
-await np.goto(BASE + '/guides/getting-started/', { waitUntil: 'load' });
+await np.goto(BASE + '/installation/quick-start/', { waitUntil: 'load' });
 await np.screenshot({ path: '.shots/out/nojs-getting-started.png', fullPage: true });
 const njText = await np.locator('body').innerText();
 check('无 JS 仍含五种包管理器命令', ['npm i -D', 'pnpm add -D', 'bunx --bun', 'deno run -A', 'yarn exec'].every(k => njText.includes(k)));

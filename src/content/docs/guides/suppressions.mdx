@@ -1,0 +1,95 @@
+---
+title: 禁用检查
+description: 为某一行、某个范围或整个文件关闭规则、操作或格式化器。
+anchors: ["write-a-suppression-comment","choose-what-to-cover","the-next-line","a-whole-file","a-range-of-lines","choose-what-to-ignore","suppress-from-your-editor","suppress-every-existing-violation","clean-up-unused-suppressions"]
+toc: [{"level":2,"text":"编写抑制注释","id":"write-a-suppression-comment"},{"level":2,"text":"选择覆盖范围","id":"choose-what-to-cover"},{"level":3,"text":"下一行","id":"the-next-line"},{"level":3,"text":"整个文件","id":"a-whole-file"},{"level":3,"text":"多行范围","id":"a-range-of-lines"},{"level":2,"text":"选择忽略对象","id":"choose-what-to-ignore"},{"level":2,"text":"在编辑器中抑制","id":"suppress-from-your-editor"},{"level":2,"text":"抑制所有现有违规","id":"suppress-every-existing-violation"},{"level":2,"text":"清理未使用的抑制","id":"clean-up-unused-suppressions"}]
+---
+import Code from "@/components/mdx/Code.astro";
+import EditorAction from "@/components/mdx/EditorAction.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+有时 Biome 对你的代码判断有误，或者你有充分理由违反某条规则。抑制注释告诉 Biome 忽略某一段特定的代码，并记录这样做的原因，让之后阅读代码的人也能了解。
+
+如果你想在所有地方关闭某条规则，请改为[在配置中禁用它](/guides/linter#disable-a-rule)。抑制只用于例外情况。
+
+## 编写抑制注释
+
+抑制注释以 `biome-ignore` 开头，后面是要忽略的对象和抑制原因：
+
+<Code lang="js" title="example.js" ins="1" code={"// biome-ignore lint/suspicious/noDebugger: 调试支付流程时需要\ndebugger;"} />
+
+注释由三部分组成：
+
+1. **`biome-ignore`** 决定它覆盖多少代码。参见[选择覆盖范围](#choose-what-to-cover)。
+2. **要忽略的对象**，例如 `lint/suspicious/noDebugger`。参见[选择忽略对象](#choose-what-to-ignore)。
+3. **抑制原因**，位于冒号之后。它是必填项，因此请写出对队友有帮助的说明。
+
+注释使用各语言自己的语法，例如 CSS 中的 `/* biome-ignore ... */` 或 HTML 中的 `<!-- biome-ignore ... -->`。
+
+## 选择覆盖范围
+
+### 下一行
+
+`biome-ignore` 覆盖紧跟在注释后面的代码。在下面的示例中，只有第一个 `debugger` 语句被忽略：
+
+<Code lang="js" title="example.js" ins="1" code={"// biome-ignore lint/suspicious/noDebugger: 原因\ndebugger;\ndebugger;"} />
+
+### 整个文件
+
+`biome-ignore-all` 覆盖整个文件，因此很适合用于生成的代码。请把它放在**文件顶部**：
+
+<Code lang="js" title="generated.js" ins="1" code={"// biome-ignore-all lint/suspicious/noDebugger: 此文件是自动生成的\ndebugger;\ndebugger;"} />
+
+如果 `biome-ignore-all` 注释出现在其他任何位置，Biome 会将其报告为未使用。
+
+### 多行范围
+
+`biome-ignore-start` 和 `biome-ignore-end` 覆盖两者之间的所有内容。每个开始注释都需要一个与之配对的结束注释：
+
+<Code lang="js" title="example.js" ins="1, 4" code={"// biome-ignore-start lint/suspicious/noDoubleEquals: 历史遗留的比较逻辑\na == b;\nc == d;\n// biome-ignore-end lint/suspicious/noDoubleEquals: 历史遗留的比较逻辑\ne == f;"} />
+
+这里第 2 行和第 3 行被忽略，但第 5 行仍会被报告。不同规则的范围可以重叠。
+
+## 选择忽略对象
+
+在 `biome-ignore` 之后，写出你想要静默的工具类别。再加上用斜杠分隔的分组和规则名，可以更具体：
+
+| 注释 | 忽略的内容 |
+| --- | --- |
+| `biome-ignore lint: <reason>` | 所有 Lint 规则 |
+| `biome-ignore lint/suspicious: <reason>` | `suspicious` 分组中的所有规则 |
+| `biome-ignore lint/suspicious/noDebugger: <reason>` | 仅 `noDebugger` 规则 |
+| `biome-ignore assist/source/useSortedKeys: <reason>` | 仅 [`useSortedKeys`](/assist/actions/use-sorted-keys) Assist 辅助操作 |
+| `biome-ignore format: <reason>` | 格式化器 |
+| `biome-ignore syntax: <reason>` | 语法诊断信息 |
+| `biome-ignore lint/plugin: <reason>` | 所有[插件](/guides/plugins) |
+| `biome-ignore lint/plugin/myPlugin: <reason>` | 仅 `myPlugin.grit` GritQL 插件 |
+| `biome-ignore lint/plugin/myRule: <reason>` | 仅由 JavaScript 插件导出的 `myRule` 规则 |
+
+尽量使用最具体的形式，以免意外隐藏其他问题。如果不确定该写什么，请复制规则文档页面或诊断信息本身显示的**诊断类别**。
+
+少数规则还允许通过在括号中添加取值来忽略单个值，例如 `lint/correctness/useExhaustiveDependencies(user)` 只忽略 `user` 依赖。规则文档页面会说明它是否支持这种写法。
+
+## 在编辑器中抑制
+
+当编辑器显示一条 Biome 诊断信息时，它的快速修复中会包含为你插入抑制注释的操作，可以是针对下一行，也可以是针对整个文件。
+
+如果你永远不想看到这些操作，可以将其关闭。针对下一行抑制，使用 `source.suppressRule.inline.biome`：
+
+<EditorAction action="source.suppressRule.inline.biome" off={true} />
+
+而针对整个文件抑制，使用 `source.suppressRule.topLevel.biome`：
+
+<EditorAction action="source.suppressRule.topLevel.biome" off={true} />
+
+## 抑制所有现有违规
+
+在现有项目中采用 Biome，或启用一条新规则时，你可能一下子看到数百条诊断信息。为了不必在合并前全部修复，你可以先抑制当前所有违规，再逐步修复：
+
+<PackageManagerBiomeCommand command='lint --suppress --reason="TODO: fix after adopting Biome"' />
+
+Biome 会在每条违规上方添加一条 `biome-ignore` 注释，并附上你的原因。新代码仍会正常检查，你可以搜索该原因来找到还需要修复的内容。
+
+## 清理未使用的抑制
+
+当抑制注释不再隐藏任何内容时，例如因为有人修复了代码，Biome 会将其报告为未使用。删除该注释以保持代码整洁。

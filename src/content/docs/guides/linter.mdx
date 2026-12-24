@@ -1,0 +1,198 @@
+---
+title: Linter
+description: 在你的代码中查找并修复问题，并选择 Biome 强制执行哪些规则。
+anchors: ["lint-your-files","fix-problems-automatically","safe-fixes","unsafe-fixes","rule-groups","nursery","configure-rules","enable-a-rule","disable-a-rule","change-the-severity","rule-options","configure-the-code-fix","lint-some-files-differently","run-only-some-rules","lint-only-some-files","disable-the-linter","enable-rules-for-your-stack","ignore-a-rule-in-part-of-a-file","coming-from-eslint"]
+toc: [{"level":2,"text":"Lint 你的文件","id":"lint-your-files"},{"level":2,"text":"自动修复问题","id":"fix-problems-automatically"},{"level":3,"text":"安全修复","id":"safe-fixes"},{"level":3,"text":"不安全修复","id":"unsafe-fixes"},{"level":2,"text":"规则分组","id":"rule-groups"},{"level":3,"text":"Nursery","id":"nursery"},{"level":2,"text":"配置规则","id":"configure-rules"},{"level":3,"text":"启用规则","id":"enable-a-rule"},{"level":3,"text":"禁用规则","id":"disable-a-rule"},{"level":3,"text":"更改严重性等级","id":"change-the-severity"},{"level":3,"text":"规则选项","id":"rule-options"},{"level":3,"text":"配置代码修复","id":"configure-the-code-fix"},{"level":3,"text":"对部分文件使用不同的 Lint 配置","id":"lint-some-files-differently"},{"level":3,"text":"只运行部分规则","id":"run-only-some-rules"},{"level":3,"text":"只 Lint 部分文件","id":"lint-only-some-files"},{"level":3,"text":"禁用 Linter","id":"disable-the-linter"},{"level":2,"text":"为你的技术栈启用规则","id":"enable-rules-for-your-stack"},{"level":2,"text":"在文件的一部分中忽略某条规则","id":"ignore-a-rule-in-part-of-a-file"},{"level":2,"text":"从 ESLint 迁移","id":"coming-from-eslint"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+Biome 的 Linter 会查找 bug、有风险的模式和过时的代码，并为你修复其中的许多问题。它提供 **903** 条规则，覆盖所有[受支持的语言](/introduction/language-support)，其中一组推荐规则开箱即用。当内置规则无法覆盖你项目的某项约定时，你可以用[插件](/guides/plugins)来强制执行。
+
+## Lint 你的文件
+
+从项目根目录运行 `lint` 命令：
+
+<PackageManagerBiomeCommand command="lint" />
+
+Biome 会把每个问题报告为一条[诊断信息](/reference/diagnostics)，其中说明出了什么问题、为什么重要以及如何修复。你可以传入文件和文件夹，只对项目的一部分进行 Lint，例如 `biome lint ./src`。如果要使用 glob 模式选择文件，请改用 [`linter.includes`](#lint-only-some-files)，因为 shell 会[展开你传入的 glob 模式](/configuration/configure-biome#pass-files-on-the-command-line)。
+
+如果想在一次运行中完成格式化、Lint 和整理导入，请改用 [`biome check`](/reference/cli#biome-check)。`lint` 命令的所有选项请参见 [CLI 参考](/reference/cli#biome-lint)。
+
+## 自动修复问题
+
+许多规则都带有修复。Biome 根据它确信修复后代码行为保持不变的把握，把修复分为两类。
+
+### 安全修复
+
+安全修复绝不会改变代码的行为，因此无需审查即可应用。使用 `--write` 应用所有安全修复：
+
+<PackageManagerBiomeCommand command="lint --write" />
+
+在编辑器中，你可以在每次保存文件时应用安全修复。参见[设置编辑器](/configuration/editors)。
+
+### 不安全修复
+
+不安全修复可能会改变代码的行为，因此在保留之前应当先审查。使用 `--write --unsafe` 同时应用安全修复和不安全修复：
+
+<PackageManagerBiomeCommand command="lint --write --unsafe" />
+
+编辑器绝不会在保存时应用不安全修复，但会把它们作为快速修复提供，你可以逐条应用。
+
+<Aside type="note" title="为什么这个修复是不安全的？">
+
+即使某个修复看起来无害，也可能被标记为不安全。通常是因为该修复可能改变某些程序的行为、规则仍在完善中，或者该修复会妨碍你输入。例如，[`noUnusedVariables`](/linter/rules/no-unused-variables) 的修复会重命名一个你可能马上就要用到的变量。
+
+如果你认为某个修复应该被视为安全，请[提交 issue](https://github.com/biomejs/biome/issues/new/choose)。你也可以在项目中[更改修复的应用方式](#configure-the-code-fix)。
+
+</Aside>
+
+## 规则分组
+
+规则按分组组织，分组描述了规则所捕捉的问题类型：
+
+| 分组 | 规则捕捉的问题 |
+| --- | --- |
+| `a11y` | 无障碍问题。 |
+| `complexity` | 不必要地复杂化的代码。 |
+| `correctness` | 必定有错或无用的代码。 |
+| `nursery` | 因规则而异：这些是仍在开发中的新规则。参见 [Nursery](#nursery)。 |
+| `performance` | 可以运行得更快或占用更少资源的代码。 |
+| `security` | 潜在的安全缺陷。 |
+| `style` | 不一致或不够地道的代码。默认情况下，这些规则会输出警告。 |
+| `suspicious` | 很可能有错或并非本意的代码。 |
+
+规则名称也能说明它们的作用：以 `no` 开头的规则用于禁止某事，例如 [`noDebugger`](/linter/rules/no-debugger)；以 `use` 开头的规则用于要求某事，例如 [`useConst`](/linter/rules/use-const)。
+
+### Nursery
+
+`nursery` 分组包含可能仍有 bug 或性能问题的新规则。在稳定版本中，你必须显式启用它们，即使它们被标记为推荐规则。规则一旦稳定，就会移到其他分组。
+
+<Aside type="caution">
+
+Nursery 规则不受语义化版本约束，因此可能在任何版本中发生变更或被移除。
+
+</Aside>
+
+## 配置规则
+
+每条规则都属于某个[分组](#rule-groups)，你在 `biome.json` 文件中该分组下配置它。每条规则的文档页面都会显示它所属的分组、默认严重性等级以及是否为推荐规则。你可以在 [Lint 规则列表](/linter/rules)中浏览全部规则。
+
+### 启用规则
+
+将规则设为 `"on"`，即可按默认严重性等级启用它。对于非推荐规则，就用这种方式开启：
+
+<Code lang="json" title="biome.json" ins="\" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"style\": {\n        \"noShoutyConstants\": \"on\"\n      }\n    }\n  }\n}"} />
+
+如果你只想启用少数几条规则，可以用 [`preset`](/reference/configuration#linterrulespreset) 从空集合开始，再启用需要的规则：
+
+<Code lang="json" title="biome.json" ins="4" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"preset\": \"none\",\n      \"suspicious\": {\n        \"noDebugger\": \"on\"\n      }\n    }\n  }\n}"} />
+
+### 禁用规则
+
+将规则设为 `"off"` 即可禁用它：
+
+<Code lang="json" title="biome.json" ins="\" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"suspicious\": {\n        \"noDebugger\": \"off\"\n      }\n    }\n  }\n}"} />
+
+要一次性禁用某个分组的所有规则，请把该分组本身设为 `"off"`。例如，后端项目可能不需要无障碍规则：
+
+<Code lang="json" title="biome.json" ins="4" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"a11y\": \"off\"\n    }\n  }\n}"} />
+
+### 更改严重性等级
+
+除了 `"on"`，你还可以选择规则诊断信息的严重性等级。严重性等级决定违规是否会导致 CI 失败：
+
+- `"error"`：CLI 以错误代码退出。用于必须阻止合并的问题。
+- `"warn"`：CLI 会报告问题但仍会成功，除非你传入 `--error-on-warnings`。
+- `"info"`：CLI 会报告问题并且总是成功，即使传入了 `--error-on-warnings`。
+
+<Code lang="json" title="biome.json" ins="\" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"suspicious\": {\n        \"noExplicitAny\": \"warn\"\n      }\n    }\n  }\n}"} />
+
+你也可以设置整个分组的严重性等级，例如 `"style": "warn"`。
+
+### 规则选项
+
+部分规则接受选项。要设置选项，请把严重性替换为一个包含 `level` 和 `options` 字段的对象：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"style\": {\n        \"useNamingConvention\": {\n          \"level\": \"error\",\n          \"options\": {\n            \"strictCase\": false\n          }\n        }\n      }\n    }\n  }\n}"} />
+
+每条规则的文档页面都会列出它支持的选项。
+
+### 配置代码修复
+
+对于带有修复的规则，你可以用 `fix` 字段更改修复的应用方式：
+
+- `"safe"`：将修复视为安全修复，因此会随 `--write` 和保存时应用。
+- `"unsafe"`：将修复视为不安全修复，因此只随 `--write --unsafe` 应用。
+- `"none"`：不提供修复。
+
+<Code lang="json" title="biome.jsonc" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"correctness\": {\n        \"noUnusedVariables\": {\n          \"level\": \"error\",\n          \"fix\": \"none\" // 只报告未使用的变量\n        }\n      },\n      \"style\": {\n        \"useTemplate\": {\n          \"level\": \"warn\",\n          \"fix\": \"safe\" // 保存时修复字符串拼接\n        }\n      }\n    }\n  }\n}"} />
+
+### 对部分文件使用不同的 Lint 配置
+
+要为部分文件配置不同的规则，请使用 [`overrides`](/configuration/configure-biome#use-different-settings-for-some-files)。例如，测试通常需要比其余代码更宽松的规则：
+
+<Code lang="json" title="biome.json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"**/*.test.ts\"],\n      \"linter\": {\n        \"rules\": {\n          \"suspicious\": {\n            \"noExplicitAny\": \"off\"\n          }\n        }\n      }\n    }\n  ]\n}"} />
+
+### 只运行部分规则
+
+要只关注特定问题，请传入 `--only`，只运行指定的规则、分组或规则域：
+
+```shell
+biome lint --only=suspicious/noDebugger --only=a11y
+```
+
+或者传入 `--skip`，运行除它们之外的所有内容：
+
+```shell
+biome lint --skip=style --skip=suspicious/noExplicitAny
+```
+
+如果你传给 `--only` 的规则在配置中被禁用，Biome 仍会运行它。
+
+### 只 Lint 部分文件
+
+要跳过不希望 Lint 的文件（例如生成代码），请用 [`linter.includes`](/reference/configuration#linterincludes) 排除它们：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"includes\": [\"**\", \"!**/generated/**\"]\n  }\n}"} />
+
+格式化器和其他工具仍会处理这些文件。如果要让某个文件被所有工具排除，请改用 [`files.includes`](/reference/configuration#filesincludes)。
+
+### 禁用 Linter
+
+如果你暂时想保留另一个 Linter（例如 ESLint），只把 Biome 用于格式化，请用 [`linter.enabled`](/reference/configuration#linterenabled) 禁用 Biome 的 Linter：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"enabled\": false\n  }\n}"} />
+
+这样 Biome 在 CLI 和编辑器中都会停止报告 Lint 诊断信息，而格式化器和 Assist 辅助操作会继续工作。
+
+## 为你的技术栈启用规则
+
+有些规则只适用于特定的框架或工具，例如 React、Vue 或你的测试运行器。Biome 将这些规则归入**规则域**。
+
+当 Biome 在你的 `package.json` 中发现匹配的依赖时，会自动启用对应规则域的推荐规则。例如，如果你的项目依赖 `vitest`，Biome 会启用 [`test` 规则域](/linter/domains#test)的推荐规则。
+
+你也可以自行配置规则域。将规则域设为 `"recommended"` 以启用其推荐规则，设为 `"all"` 以启用其中的所有规则，或设为 `"none"` 以停用它：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"domains\": {\n      \"react\": \"all\",\n      \"test\": \"none\"\n    }\n  }\n}"} />
+
+[规则域](/linter/domains)页面列出了每个规则域、启用它的依赖以及它包含的规则。
+
+<Aside type="note" title="项目规则域与类型感知规则">
+
+[`project`](/linter/domains#project) 和 [`types`](/linter/domains#types) 规则域中的规则会检查当前文件之外的内容，例如检测循环导入或未处理的 Promise。它们需要 Biome 先扫描整个项目，这会让 Lint 变慢。如果这影响到你，请参见[故障排查](/guides/troubleshooting#biome-is-slow)。
+
+</Aside>
+
+## 在文件的一部分中忽略某条规则
+
+如果某条规则报告了在你的场景中正确的代码，请在其上方添加一条抑制注释，并写明原因：
+
+<Code lang="js" title="example.js" ins="1" code={"// biome-ignore lint/suspicious/noDebugger: 需要检查解析器状态\ndebugger;"} />
+
+[抑制](/guides/suppressions)指南介绍了编写这类注释的所有方式。
+
+## 从 ESLint 迁移
+
+Biome 的大多数规则基于 ESLint 规则和流行的 ESLint 插件。要转换你的 ESLint 配置，请按照[迁移指南](/installation/migrate-from-other-tools#migrate-from-eslint)操作。要逐步采用 Biome，可以先[抑制已有的违规](/guides/suppressions#suppress-every-existing-violation)，再逐步修复。要查找某条规则在 Biome 中的对应规则，请查看[规则来源](/linter/rules#rule-sources)。

@@ -16,9 +16,9 @@ const OUT = 'src/styles/phosphor.css';
 // 站内用到的全部图标（来自 Icon.astro / Card.astro / Base.astro / Docs.astro / index.astro / docs.js）
 const USE = [
   'arrow-left', 'arrow-right', 'arrows-clockwise', 'brackets-curly', 'check', 'check-circle',
-  'circle', 'code', 'copy', 'gear', 'git-branch', 'info', 'keyboard', 'lightning', 'list',
+  'circle', 'clock', 'code', 'copy', 'gear', 'git-branch', 'info', 'keyboard', 'lightning', 'list',
   'magnifying-glass', 'moon', 'moon-stars', 'package', 'pencil-simple', 'sun',
-  'terminal-window', 'warning', 'wrench',
+  'terminal-window', 'warning', 'wrench', 'x-circle',
 ];
 
 const src = readFileSync(SRC, 'utf8');

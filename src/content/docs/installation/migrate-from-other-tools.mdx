@@ -1,0 +1,111 @@
+---
+title: 从其他工具迁移
+description: 只需为每种工具运行一条命令，就能将你的 ESLint、Prettier 和 Stylelint 配置转换为 Biome 配置。
+anchors: ["migrate-from-eslint","inspired-rules","cyclic-references","migrate-from-prettier","migrate-from-stylelint","inspired-stylelint-rules","after-migrating"]
+toc: [{"level":2,"text":"从 ESLint 迁移","id":"migrate-from-eslint"},{"level":3,"text":"受启发的规则","id":"inspired-rules"},{"level":3,"text":"循环引用","id":"cyclic-references"},{"level":2,"text":"从 Prettier 迁移","id":"migrate-from-prettier"},{"level":2,"text":"从 Stylelint 迁移","id":"migrate-from-stylelint"},{"level":3,"text":"受启发的 Stylelint 规则","id":"inspired-stylelint-rules"},{"level":2,"text":"迁移之后","id":"after-migrating"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+Biome 会将你的 ESLint、Prettier 和 Stylelint 配置文件转换为等效的 `biome.json` 设置。为你的项目使用的每个工具运行对应的命令：
+
+<PackageManagerBiomeCommand command="migrate eslint --write" />
+
+<PackageManagerBiomeCommand command="migrate prettier --write" />
+
+<PackageManagerBiomeCommand command="migrate stylelint --write" />
+
+要了解切换工具时会发生哪些变化，请参阅[与其他工具的对比](/introduction/comparison-with-other-tools)。
+
+## 从 ESLint 迁移
+
+`biome migrate eslint` 会从你的 ESLint 配置中移植规则、全局变量、覆盖项和忽略模式。它同时读取旧式配置文件和扁平（flat）配置文件，遵循 `extends`，加载共享配置和插件配置，并迁移 `.eslintignore`。
+
+假设有如下 ESLint 配置：
+
+<Code lang="json" title=".eslintrc.json" code={"{\n  \"globals\": {\n    \"Global1\": \"readonly\"\n  },\n  \"rules\": {\n    \"eqeqeq\": \"error\",\n    \"no-var\": \"error\"\n  },\n  \"overrides\": [\n    {\n      \"files\": [\"tests/**\"],\n      \"rules\": {\n        \"eqeqeq\": \"off\"\n      }\n    }\n  ]\n}"} />
+
+运行以下命令进行迁移：
+
+<PackageManagerBiomeCommand command="migrate eslint --write" />
+
+该命令会生成以下 `biome.json`：
+
+<Code title="biome.json" lang="json" code={"{\n\t\"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\",\n\t\"vcs\": { \"enabled\": false, \"clientKind\": \"git\", \"useIgnoreFile\": false },\n\t\"files\": { \"ignoreUnknown\": false },\n\t\"formatter\": { \"enabled\": true, \"indentStyle\": \"tab\" },\n\t\"linter\": {\n\t\t\"enabled\": true,\n\t\t\"rules\": {\n\t\t\t\"preset\": \"none\",\n\t\t\t\"suspicious\": { \"noDoubleEquals\": \"error\", \"noVar\": \"error\" }\n\t\t}\n\t},\n\t\"javascript\": {\n\t\t\"formatter\": { \"quoteStyle\": \"double\" },\n\t\t\"globals\": [\"Global1\"]\n\t},\n\t\"overrides\": [\n\t\t{\n\t\t\t\"includes\": [\"tests/**\"],\n\t\t\t\"linter\": { \"rules\": { \"suspicious\": { \"noDoubleEquals\": \"off\" } } }\n\t\t}\n\t],\n\t\"assist\": {\n\t\t\"enabled\": true,\n\t\t\"actions\": { \"source\": { \"organizeImports\": \"on\" } }\n\t}\n}"} />
+
+该命令会将迁移后的设置合并到现有的 `biome.json` 中。它会把规则预设设为 `none`，因此只有显式启用的规则才会运行。在依赖结果之前请先检查它。
+
+### 受启发的规则
+
+每条 Biome 规则要么与其 ESLint 来源完全相同，要么只是受其启发，详见[规则来源](/linter/rules#rule-sources)。默认情况下，该命令只迁移完全相同的规则。传入 `--include-inspired` 标志还可以迁移受启发的规则：
+
+<PackageManagerBiomeCommand command="migrate eslint --write --include-inspired" />
+
+即使包含受启发的规则，结果也不会与 ESLint 完全一致，因为部分规则选项尚未实现，而且有些规则有意存在差异。差异详情请参阅[规则与兼容性](/introduction/comparison-with-other-tools#rules-and-compatibility)。
+
+### 循环引用
+
+某些插件和共享配置会导出带循环引用的对象，Biome 无法加载它们。如果迁移因这类错误失败，请注释掉相关插件和共享配置，运行迁移，然后逐个恢复它们，以找出问题所在：
+
+<Code lang="js" title="eslint.config.js" ins="10,11,14,15" del="8,9,12,13" code={"import { defineConfig } from 'eslint';\nimport jsxA11y from 'eslint-plugin-jsx-a11y';\nimport react from '@eslint-react/eslint-plugin';\nimport stylistic from '@stylistic/eslint-plugin';\nimport tsEslint from 'typescript-eslint';\n\nexport default defineConfig([\n  react.configs.recommended,\n  jsxA11y.flatConfigs.recommended,\n  // react.configs.recommended,\n  // jsxA11y.flatConfigs.recommended,\n  {\n    plugins: {\n      '@stylistic': stylistic,\n      '@typescript-eslint': tsEslint.plugin,\n      // '@stylistic': stylistic,\n      // '@typescript-eslint': tsEslint.plugin,\n    },\n  }\n]);"} />
+
+迁移完成后，在 `biome.json` 中手动配置这些插件中的规则。
+
+## 从 Prettier 迁移
+
+`biome migrate prettier` 会从你的 Prettier 配置中移植选项，并从 `.prettierignore` 中移植忽略模式。
+
+Biome 格式化器的默认值与 Prettier 不同，因此该命令会显式写出每个选项，以保持你当前的输出。仍然存在的差异请参阅[输出与兼容性](/introduction/comparison-with-other-tools#output-and-compatibility)。
+
+假设有如下 Prettier 配置：
+
+<Code lang="json" title=".prettierrc.json" code={"{\n\t\"useTabs\": false,\n\t\"singleQuote\": true,\n\t\"overrides\": [\n\t\t{\n\t\t\t\"files\": [\"*.json\"],\n\t\t\t\"options\": { \"tabWidth\": 2 }\n\t\t}\n\t]\n}"} />
+
+运行以下命令进行迁移：
+
+<PackageManagerBiomeCommand command="migrate prettier --write" />
+
+该命令会生成以下 `biome.json`：
+
+<Code title="biome.json" lang="json" code={"{\n\t\"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\",\n\t\"vcs\": { \"enabled\": false, \"clientKind\": \"git\", \"useIgnoreFile\": false },\n\t\"files\": { \"ignoreUnknown\": false },\n\t\"formatter\": {\n\t\t\"enabled\": true,\n\t\t\"formatWithErrors\": false,\n\t\t\"indentStyle\": \"space\",\n\t\t\"indentWidth\": 2,\n\t\t\"lineEnding\": \"lf\",\n\t\t\"lineWidth\": 80,\n\t\t\"attributePosition\": \"auto\",\n\t\t\"bracketSameLine\": false,\n\t\t\"bracketSpacing\": true,\n\t\t\"expand\": \"auto\",\n\t\t\"useEditorconfig\": true\n\t},\n\t\"linter\": { \"enabled\": true, \"rules\": { \"preset\": \"recommended\" } },\n\t\"javascript\": {\n\t\t\"formatter\": {\n\t\t\t\"jsxQuoteStyle\": \"double\",\n\t\t\t\"quoteProperties\": \"asNeeded\",\n\t\t\t\"trailingCommas\": \"all\",\n\t\t\t\"semicolons\": \"always\",\n\t\t\t\"arrowParentheses\": \"always\",\n\t\t\t\"bracketSameLine\": false,\n\t\t\t\"quoteStyle\": \"single\",\n\t\t\t\"attributePosition\": \"auto\",\n\t\t\t\"bracketSpacing\": true\n\t\t}\n\t},\n\t\"html\": {\n\t\t\"formatter\": {\n\t\t\t\"indentScriptAndStyle\": false,\n\t\t\t\"selfCloseVoidElements\": \"always\"\n\t\t}\n\t},\n\t\"overrides\": [{ \"includes\": [\"*.json\"], \"formatter\": { \"indentWidth\": 2 } }],\n\t\"assist\": {\n\t\t\"enabled\": true,\n\t\t\"actions\": { \"source\": { \"organizeImports\": \"on\" } }\n\t}\n}"} />
+
+## 从 Stylelint 迁移
+
+`biome migrate stylelint` 会从你的 Stylelint 配置中移植规则、覆盖项和忽略模式。它遵循 `extends`，加载共享配置和插件配置，并迁移 `ignoreFiles` 字段和 `.stylelintignore`。
+
+假设有如下 Stylelint 配置：
+
+<Code lang="json" title=".stylelintrc.json" code={"{\n\t\"ignoreFiles\": [\"dist/**\"],\n\t\"rules\": {\n\t\t\"block-no-empty\": true,\n\t\t\"font-family-no-duplicate-names\": true,\n\t\t\"keyframe-declaration-no-important\": true\n\t},\n\t\"overrides\": [\n\t\t{\n\t\t\t\"files\": [\"*.scss\"],\n\t\t\t\"rules\": {\n\t\t\t\t\"block-no-empty\": null\n\t\t\t}\n\t\t}\n\t]\n}"} />
+
+运行以下命令进行迁移：
+
+<PackageManagerBiomeCommand command="migrate stylelint --write"/>
+
+该命令会生成以下 `biome.json`：
+
+<Code title="biome.json" lang="json" code={"{\n\t\"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\",\n\t\"vcs\": { \"enabled\": false, \"clientKind\": \"git\", \"useIgnoreFile\": false },\n\t\"files\": { \"ignoreUnknown\": false },\n\t\"formatter\": { \"enabled\": true, \"indentStyle\": \"tab\" },\n\t\"linter\": {\n\t\t\"enabled\": true,\n\t\t\"rules\": {\n\t\t\t\"preset\": \"none\",\n\t\t\t\"suspicious\": {\n\t\t\t\t\"noDuplicateFontNames\": \"error\",\n\t\t\t\t\"noEmptyBlock\": \"error\",\n\t\t\t\t\"noImportantInKeyframe\": \"error\"\n\t\t\t}\n\t\t},\n\t\t\"includes\": [\"**\", \"!dist/**\"]\n\t},\n\t\"javascript\": { \"formatter\": { \"quoteStyle\": \"double\" } },\n\t\"overrides\": [\n\t\t{\n\t\t\t\"includes\": [\"*.scss\"],\n\t\t\t\"linter\": { \"rules\": { \"suspicious\": { \"noEmptyBlock\": \"off\" } } }\n\t\t}\n\t],\n\t\"assist\": {\n\t\t\"enabled\": true,\n\t\t\"actions\": { \"source\": { \"organizeImports\": \"on\" } }\n\t}\n}"} />
+
+该命令会将迁移后的设置合并到现有的 `biome.json` 中，因此之前通过 `biome migrate eslint` 迁移的规则会被保留。它会把规则预设设为 `none`，因此只有显式启用的规则才会运行。在依赖结果之前请先检查它。
+
+<Aside type="note">
+
+Biome 目前支持用 JSON 或 JavaScript 编写的 Stylelint 配置，不支持 YAML 配置。
+
+</Aside>
+
+### 受启发的 Stylelint 规则
+
+每条 Biome CSS 规则要么与其 Stylelint 来源完全相同，要么只是受其启发，详见[规则来源](/linter/rules#rule-sources)。默认情况下，该命令只迁移完全相同的规则。传入 `--include-inspired` 标志还可以迁移受启发的规则：
+
+<PackageManagerBiomeCommand command="migrate stylelint --write --include-inspired" />
+
+即使包含受启发的规则，结果也不会与 Stylelint 完全一致，因为部分规则选项尚未实现，而且有些规则有意存在差异。
+
+## 迁移之后
+
+Prettier 默认会跳过 `.gitignore` 中的文件。Biome 仅在启用 VCS 集成时才会这样做，因此请[启用它](/configuration/integrate-with-vcs)，以保持相同的忽略文件集合。
+
+ESLint 和 Stylelint 默认不会读取 `.gitignore`。它们使用各自的忽略模式和文件，例如 `.eslintignore` 和 `.stylelintignore`，上面的命令会迁移这些内容。
+
+对结果满意后，请从依赖中移除 ESLint、Prettier、Stylelint 及其插件，并将它们的[编辑器扩展](/configuration/editors)替换为 Biome 的扩展。

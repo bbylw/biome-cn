@@ -1,0 +1,86 @@
+---
+title: 为什么选择 Biome？
+description: 是什么让 Biome 与众不同，以及它是否适合你的项目。
+anchors: ["design-principles","one-package","fast-by-default","zero-configuration-to-start","informative-and-actionable","built-for-the-editor","compatible-with-what-you-already-use"]
+toc: [{"level":2,"text":"设计原则","id":"design-principles"},{"level":3,"text":"一个包","id":"one-package"},{"level":3,"text":"默认就快","id":"fast-by-default"},{"level":3,"text":"零配置起步","id":"zero-configuration-to-start"},{"level":3,"text":"信息丰富且可操作","id":"informative-and-actionable"},{"level":3,"text":"为编辑器而生","id":"built-for-the-editor"},{"level":3,"text":"兼容你已经在用的东西","id":"compatible-with-what-you-already-use"}]
+---
+**Biome 是一个面向 Web 项目的工具链，构建目标是快速且易于配置。** 它始于 2023 年 8 月，是 [Rome 的一个分叉](/blog/announcing-biome)，由 Rome 的一些开发者维护。
+
+开箱即用，你会得到：
+- **一个兼容 Prettier 的格式化器**，即使代码仍有语法错误也能格式化。
+- **一个 Linter**，包含 **903** 条规则，既有 Biome 自己的规则，也有从 ESLint 及其最流行插件移植的规则。
+- **Assist 辅助操作**，可以整理你的代码，例如排序导入、排列对象键、移除重复的 CSS 类等等。
+
+## 设计原则
+
+Biome 从一开始就基于清晰的设计原则构建。Web 项目有许多优秀的格式化和 Lint 工具，但把它们组合使用是有代价的：相互重叠的不同配置文件、需要跟踪的多个包，以及随着项目增长而变慢的反馈循环。
+
+这些是 Biome 在设计时试图解决的一些痛点。
+
+### 一个包
+
+**格式化、代码检查和 Assist 辅助操作都放在同一个包里，共享同一份配置，永远不会相互矛盾。**
+
+你只需要安装一个包：`@biomejs/biome`。不需要解析器插件来支持 TypeScript 或 JSX，不需要额外的包来让格式化器和 Linter 彼此兼容，也不需要单独的忽略文件。
+
+在底层，Biome 对每个文件只解析一次，并把同一份上下文交给格式化器、Linter 和 Assist 辅助操作。与分别解析文件的工具不同，Lint 修复永远不会产生随后被格式化器重写的代码，格式化器也永远不会产生随后被 Lint 修复重写的代码。
+
+### 默认就快
+
+**Biome 的速度足以在每次保存时运行，而无需你费心考虑。**
+
+Biome 使用 Rust 编写，这带来了可预测的内存占用、真正的并行能力，并且不依赖 Node.js，因此你不必等待代码完成格式化和 Lint。
+
+在[官方基准测试](https://github.com/biomejs/benchmark#results)中，Biome 的格式化速度约为 Prettier 的 25 倍，Lint 速度约为 ESLint 的 15 倍。
+
+### 零配置起步
+
+**Biome 开箱即用。当你需要改动时，只需修改一个文件。**
+
+安装后，运行 `biome check --write` 即可格式化、Lint 并整理你的代码。在 CI 流水线中，改为运行 `biome ci` 来检查代码，并在需要修复时让构建失败。
+
+当你想要更多控制时，运行 `biome init` 创建一个包含格式化器、Linter 和 Assist 选项的 `biome.json` 文件。格式化器遵循与 Prettier 相同的[选项理念](/guides/formatter#why-biome-has-few-options)：一小组有用的选项，这样团队就不必把精力花在争论风格上。Linter 则相反，它有 **903** 条规则，你可以按规则、按分组或按规则域单独启用或禁用。
+
+### 信息丰富且可操作
+
+**Biome 不仅会找出你代码中的问题，还会教你如何避免它们。**
+
+每条 Lint 规则都建立在三项支柱之上：它必须解释错误，解释为什么这是问题，并告诉你该如何处理。这就是为什么 Biome 的诊断信息会显示代码中的确切范围，用平实的语言解释问题，并在存在修复方案时提供修复：
+
+```text
+complexity/useFlatMap.js:2:1 lint/complexity/useFlatMap  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✖ The call chain .map().flat() can be replaced with a single .flatMap() call.
+
+    1 │ const array = ["split", "the text", "into words"];
+  > 2 │ array.map(sentence => sentence.split(' ')).flat();
+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    3 │ 
+
+  ℹ Safe fix: Replace the chain with .flatMap().
+
+    1 1 │   const array = ["split", "the text", "into words"];
+    2   │ - array.map(sentence·=>·sentence.split('·')).flat();
+      2 │ + array.flatMap(sentence·=>·sentence.split('·'));
+    3 3 │
+```
+
+目标不仅是帮你解决问题，还要让你了解问题背后的模式，从而随着时间推移，你写出的代码一开始就需要更少修复。如果某条规则没有做到这一点，[请提交 issue](https://github.com/biomejs/biome/issues/new/choose)。
+
+### 为编辑器而生
+
+**Biome 从一开始就被设计为在你编写代码时交互式使用。**
+
+Biome 自带第一方的[语言服务器](/reference/language-server)，因此无论你使用哪种编辑器，都能获得与 CLI 相同的诊断信息、格式化和代码操作，无需重新实现。
+
+Biome 会在你输入时格式化和 Lint 代码，即使代码仍有语法错误，因此你是在编写过程中而不是完成后得到反馈。团队维护 VS Code、Zed 和 IntelliJ 的[官方扩展](/configuration/editors)，社区维护[其他编辑器的扩展](/configuration/editors#other-editors)，所以你可以继续使用已有的编辑器。
+
+### 兼容你已经在用的东西
+
+**采用 Biome 并不意味着从头开始。**
+
+Biome 的格式化器在 97% 的情况下与 Prettier 的输出一致，Linter 则移植了 ESLint 及其最流行插件的大多数规则。
+
+如果你的项目已经在使用其中任一工具，请运行 `biome migrate eslint` 或 `biome migrate prettier`。每条命令都会读取现有配置，并在带上 `--write` 时把等效设置写入你的 `biome.json`。
+
+想更详细地了解切换时会发生哪些变化，请参阅[与其他工具的比较](/introduction/comparison-with-other-tools)。

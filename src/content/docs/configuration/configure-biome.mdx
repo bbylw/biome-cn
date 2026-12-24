@@ -1,0 +1,176 @@
+---
+title: 配置你的项目
+description: 设置配置文件，了解 Biome 如何查找它，并选择 Biome 处理哪些文件。
+anchors: ["configuration-file-structure","how-biome-finds-the-configuration-file","choose-which-files-biome-processes","pass-files-on-the-command-line","include-files-via-configuration","exclude-files-via-configuration","ignore-the-files-your-vcs-ignores","use-different-settings-for-some-files"]
+toc: [{"level":2,"text":"配置文件结构","id":"configuration-file-structure"},{"level":2,"text":"Biome 如何查找配置文件","id":"how-biome-finds-the-configuration-file"},{"level":2,"text":"选择 Biome 处理的文件","id":"choose-which-files-biome-processes"},{"level":3,"text":"在命令行传入文件","id":"pass-files-on-the-command-line"},{"level":3,"text":"通过配置文件包含文件","id":"include-files-via-configuration"},{"level":3,"text":"通过配置文件排除文件","id":"exclude-files-via-configuration"},{"level":3,"text":"忽略你的 VCS 所忽略的文件","id":"ignore-the-files-your-vcs-ignores"},{"level":2,"text":"为部分文件使用不同设置","id":"use-different-settings-for-some-files"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import FileTree from "@/components/mdx/FileTree.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+Biome 无需配置也能工作，但大多数项目会添加一个 `biome.json` 文件来调整默认值并与团队共享。本页说明该文件的结构、Biome 如何查找它，以及如何选择它处理的文件。所有选项请见[配置参考](/reference/configuration/)。
+
+## 配置文件结构
+
+由于 Biome 是一个工具链，它的配置围绕其提供的工具来组织：格式化器、Linter 和 Assist 辅助操作。这些工具默认全部启用。要禁用一个或多个工具，将 `<tool>.enabled` 字段设为 `false`：
+
+<Code title="biome.json" lang="json" code={"{\n  \"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\",\n  \"formatter\": {\n    \"enabled\": false\n  },\n  \"linter\": {\n    \"enabled\": false\n  },\n  \"assist\": {\n    \"enabled\": false\n  }\n}"} />
+
+适用于所有语言的选项位于对应工具下，例如 `formatter.lineWidth`。单个语言的选项位于该语言下，例如 `javascript.formatter.quoteStyle`。
+
+语言也可以覆盖工具的通用选项，或为其文件关闭该工具，例如使用 `json.formatter.enabled`。示例见[配置格式化器](/guides/formatter#configure-the-formatter)。
+
+<Aside type="note">
+
+Biome 将 JavaScript 语言的所有变体都称为 `javascript`。
+这包括 TypeScript、JSX 和 TSX。
+
+</Aside>
+
+## Biome 如何查找配置文件
+
+配置文件通常位于项目的根目录中，紧邻项目的 `package.json`。
+
+Biome 按以下顺序支持这些配置文件：
+
+1. `biome.json`
+2. `biome.jsonc`
+3. `.biome.json`
+4. `.biome.jsonc`
+
+Biome 按以下顺序在以下位置查找配置文件：
+
+1. 当前工作目录：
+   - 从 CLI 使用时，工作目录是你运行命令的位置。
+   - 从编辑器使用时，工作目录是项目的根目录。
+2. 父文件夹，逐级向上递归。
+3. 主目录，具体位置取决于你的操作系统：
+   - 在 Linux 上为 [`$XDG_CONFIG_HOME`](https://specifications.freedesktop.org/basedir/latest/#variables) 或 `$HOME/.config/biome`
+   - 在 macOS 上为 `/Users/$USER/Library/Application Support/biome`
+   - 在 Windows 上为 `C:\Users\$USER\AppData\Roaming\biome\config`
+
+如果 Biome 找不到配置文件，它会使用默认配置。
+
+例如，考虑以下项目：
+
+<FileTree>
+
+- app/
+  - backend/
+    - biome.json
+    - package.json
+  - frontend/
+    - legacy/
+      - package.json
+    - new/
+      - package.json
+    - biome.json
+
+</FileTree>
+
+- 在 `app/backend/` 中运行的 Biome 命令使用配置文件 `app/backend/biome.json`。
+- 在 `app/frontend/legacy/` 和 `app/frontend/new/` 中运行的 Biome 命令使用配置文件 `app/frontend/biome.json`。
+
+<Aside type="note">
+
+Biome 支持嵌套的 `biome.json` 文件。更多信息请见[在大型项目中使用](/configuration/big-projects#use-multiple-configuration-files)。
+
+</Aside>
+
+## 选择 Biome 处理的文件
+
+你可以在命令行、配置文件和 VCS 中选择 Biome 处理哪些文件和文件夹。
+
+<Aside type="note" title="受保护文件">
+
+Biome 总会忽略一些文件，称为**受保护文件**，并且永远不会为它们发出诊断信息。受保护文件包括：
+
+- `composer.lock`
+- `npm-shrinkwrap.json`
+- `package-lock.json`
+- `pnpm-lock.yaml`
+- `yarn.lock`
+
+</Aside>
+
+### 在命令行传入文件
+
+在命令中列出你希望 Biome 处理的文件和文件夹。Biome 会递归遍历文件夹，因此以下命令会格式化 `file1.js` 和 `src/` 文件夹中的所有文件：
+
+<PackageManagerBiomeCommand command="format file1.js src/" />
+
+<Aside type="caution" title="避免使用 shell glob">
+
+Biome 不会解释你在命令行中使用的 glob 模式。如果你传入类似 `./src/**/*.test.{js,ts}` 的 glob，shell 会在 Biome 看到它之前先行展开，结果取决于 shell。某些 shell 根本不支持递归 glob `**`。如果要使用 glob 模式选择文件，请改为[在配置中列出它们](#include-files-via-configuration)。
+
+</Aside>
+
+### 通过配置文件包含文件
+
+要选择 Biome 处理哪些文件，请将它们列在 [`files.includes` 字段](/reference/configuration/#filesincludes)中。`files.includes` 接受诸如 `src/**/*.js` 的 [glob 模式](/reference/configuration/#glob-syntax-reference)。以 `!` 开头的取反模式用于排除文件。
+
+Biome 配置文件中的路径和 glob 都从该配置文件所在目录解析。当另一个配置文件[扩展](/reference/configuration/#extends)它时，这些路径和 glob 会改为从执行扩展的配置文件所在目录解析。
+
+插件可以选择不遵循此规则。请见[从共享配置加载插件](/guides/plugins#load-a-plugin-from-a-shared-configuration)。
+
+`files.includes` 适用于 Biome 的所有工具：除非另有配置，Linter、格式化器和 Assist 辅助操作都会处理它匹配的文件。要为单个工具进一步细化匹配的文件，请使用 `<tool>.includes`。
+
+以下配置只包含 `src/` 和 `test/` 文件夹内的 JavaScript 文件（`.js`），忽略文件名中包含 `.min.js` 的文件，并将 `test/` 文件夹从 Linter 中排除：
+
+<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\"src/**/*.js\", \"test/**/*.js\", \"!**/*.min.js\"]\n  },\n  \"linter\": {\n    \"includes\": [\"**\", \"!test/**\"]\n  }\n}"} />
+
+以下命令格式化 `test/` 文件夹中以 `.js` 结尾且不以 `.min.js` 结尾的文件：
+
+<PackageManagerBiomeCommand command="format test/" />
+
+`src/` 中的文件不会被格式化，因为该命令没有列出该文件夹。
+
+以下命令不会 Lint 任何文件，因为配置已将 `test/` 文件夹从 Linter 中排除：
+
+<PackageManagerBiomeCommand command="lint test/" />
+
+<Aside type="caution">
+
+全局的 `files.includes` 与更具体的 `<tool>.includes` 字段在语义上略有不同。任何不匹配 `files.includes` 的文件或文件夹都不会被任何工具处理，因此工具专属的 `includes` 字段永远无法匹配 `files.includes` 也未匹配的文件。
+
+</Aside>
+
+### 通过配置文件排除文件
+
+要排除文件和文件夹，请向 `files.includes` 添加取反模式：
+
+- 以 `!` 开头的模式将文件排除在 Lint 和格式化之外。
+- 以 `!!` 开头的模式将文件排除在任何与项目相关的操作之外。
+
+与项目相关的操作包括：
+
+- 构建内部模块图，使[某些项目规则](/linter/domains/#project)能从导入和导出中解析信息。
+- 推断类型，使类型感知的 Lint 规则能正确推断类型。
+
+Biome 为与项目相关的操作所考虑的文件会被**索引**。
+
+取反 glob **必须位于 `**` 模式之后**。
+
+以下配置包含所有文件，但排除：
+
+- `dist/` 文件夹，Biome 在任何与项目相关的操作中都会忽略它，因此其中的文件不会被索引。
+- 以 `.generated.js` 结尾的文件，Biome 不会格式化或 Lint 它们，但仍会索引它们。
+
+<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\n      \"**\",\n      \"!**/*.generated.js\",\n      \"!!**/dist\"\n    ]\n  }\n}"} />
+
+要了解扫描器如何工作，请见[扫描器](/internals/architecture#scanner)。
+
+### 忽略你的 VCS 所忽略的文件
+
+你可以[让 Biome 忽略你的 VCS 所忽略的文件](/configuration/integrate-with-vcs#use-the-ignore-file)。
+
+## 为部分文件使用不同设置
+
+要只为某些文件更改选项，请向 [`overrides`](/reference/configuration#overrides) 添加一个条目。使用 `includes` 选择文件，然后只设置需要为它们更改的选项。
+
+以下配置为 `scripts/` 文件夹中的文件使用 120 的行宽和单引号：
+
+<Code lang="json" title="biome.json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"scripts/**\"],\n      \"formatter\": {\n        \"lineWidth\": 120\n      },\n      \"javascript\": {\n        \"formatter\": {\n          \"quoteStyle\": \"single\"\n        }\n      }\n    }\n  ]\n}"} />
+
+当多个条目匹配同一文件并设置同一选项时，最后一个条目优先。

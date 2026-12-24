@@ -1,0 +1,201 @@
+---
+title: 语言支持
+description: 查看 Biome 解析、格式化和 Lint 哪些语言，以及如何配置每种语言。
+anchors: ["javascript-support","embedded-languages-support-experimental","google-apps-script-support","typescript-support","jsonc-support","html-support","html-super-languages-support","markdown-support","formatting-with-different-settings","well-known-files"]
+toc: [{"level":2,"text":"JavaScript 支持","id":"javascript-support"},{"level":3,"text":"内嵌语言支持（实验性）","id":"embedded-languages-support-experimental"},{"level":2,"text":"Google Apps Script 支持","id":"google-apps-script-support"},{"level":2,"text":"TypeScript 支持","id":"typescript-support"},{"level":2,"text":"JSONC 支持","id":"jsonc-support"},{"level":2,"text":"HTML 支持","id":"html-support"},{"level":3,"text":"HTML 超级语言支持","id":"html-super-languages-support"},{"level":2,"text":"Markdown 支持","id":"markdown-support"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import LanguageSupportLegend from "@/components/mdx/LanguageSupportLegend.astro";
+import LanguageSupportStatus from "@/components/mdx/LanguageSupportStatus.astro";
+
+Biome 旨在支持 Web 项目中使用的每一种主流语言，并且每种语言的支持都分阶段推进。下表展示了各语言目前的状况。
+
+| 语言                                              | 解析                                            | 格式化                                          | Lint                                            | GritQL 插件                                   | JavaScript 插件                               |
+|---------------------------------------------------|-------------------------------------------------|-------------------------------------------------|-------------------------------------------------|-----------------------------------------------|-----------------------------------------------|
+| [JavaScript](#javascript-support)                 | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="supported" />  |
+| [TypeScript](#typescript-support)                 | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="supported" />  |
+| JSX                                               | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="supported" />  |
+| TSX                                               | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="supported" />  |
+| [Google Apps Script](#google-apps-script-support) | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="supported" />  |
+| JSON                                              | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="notStarted" /> |
+| JSONC                                             | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="notStarted" /> |
+| [HTML](#html-support)*                            | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| SVG                                               | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| [Vue](#html-super-languages-support)              | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| [Svelte](#html-super-languages-support)           | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| [Astro](#html-super-languages-support)            | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="experimental" /> | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| CSS                                               | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />  | <LanguageSupportStatus status="notStarted" /> |
+| SCSS                                              | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| YAML                                              | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| GraphQL                                           | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| [Markdown](#markdown-support)                     | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+| GritQL                                            | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="supported" />    | <LanguageSupportStatus status="notStarted" />   | <LanguageSupportStatus status="notStarted" /> | <LanguageSupportStatus status="notStarted" /> |
+
+<LanguageSupportLegend />
+
+*\* 格式化需要[显式启用](#html-support)。*
+
+## JavaScript 支持
+
+Biome 支持该语言的 ES2024 版本。
+
+Biome 只支持官方语法。当一项提案进入
+[第 3 阶段](https://github.com/tc39/proposals#stage-3)后，团队才会开始开发对应的新语法。
+
+### 内嵌语言支持（实验性）
+
+Biome 支持嵌入在 JavaScript 模板字符串中的以下语言：
+
+- CSS（`css` 或 `styled` 标签）
+- GraphQL（`gql` 或 `graphql` 标签）
+
+该功能是实验性的，默认禁用。要启用它，请设置 `javascript.experimentalEmbeddedSnippetsEnabled` 选项：
+
+<Code lang="json" code={"{\n  \"javascript\": {\n    \"experimentalEmbeddedSnippetsEnabled\": true\n  }\n}"} />
+
+## Google Apps Script 支持
+
+Biome 支持扩展名为 `.gs` 的 [Google Apps Script](https://developers.google.com/apps-script) 文件。
+
+Apps Script 是运行在 Google 运行时中的纯 JavaScript。它没有模块系统，因此 Biome 会把 `.gs` 文件当作[脚本](https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-scripts)而不是模块来解析。顶层的 `import` 和 `export` 语句会被报告为解析错误，与运行时的行为一致。
+
+Biome 还会识别 Apps Script 核心提供的内置服务全局变量，包括 `SpreadsheetApp`、`DriveApp` 和 `Logger`。因此：
+
+- [noUndeclaredVariables](/linter/rules/no-undeclared-variables/) 不会把这些名称报告为未声明。
+- [noGlobalAssign](/linter/rules/no-global-assign/) 会报告对它们的重新赋值。
+
+默认只识别核心内置服务。如果你的项目使用了[高级服务](https://developers.google.com/apps-script/guides/services/advanced)或其他项目特定的全局变量，请用 [`javascript.globals`](/reference/configuration/#javascriptglobals) 选项声明它们：
+
+<Code lang="json" code={"{\n  \"javascript\": {\n    \"globals\": [\"MyLibrary\", \"BigQuery\"]\n  }\n}"} />
+
+## TypeScript 支持
+
+Biome 支持 TypeScript 5.9 版本。
+
+## JSONC 支持
+
+JSONC 是“带注释的 JSON”的缩写。像 [VS Code](https://code.visualstudio.com/docs/languages/json#_json-with-comments)、[TypeScript](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) 和 [Babel](https://babeljs.io/docs/config-files) 这样的工具会使用它，因为它允许你在配置文件中添加注释。JSONC 并没有严格定义的标准，所以各工具处理尾随逗号的方式各不相同。
+
+因此，Biome 没有为 JSONC 单独提供语言配置。取而代之的是，三个 JSON 选项控制 Biome 如何处理注释和尾随逗号，从而让你可以支持 JSON 的各种变体。
+
+对于扩展名为 `.jsonc` 或带有 `jsonc` [语言标识符](https://code.visualstudio.com/docs/languages/identifiers)的文件，Biome 默认设置如下：
+
+- [`json.parser.allowComments`](/reference/configuration#jsonparserallowcomments)：`true`
+- [`json.parser.allowTrailingCommas`](/reference/configuration#jsonparserallowtrailingcommas)：`true`
+- [`json.formatter.trailingCommas`](/reference/configuration#jsonformattertrailingcommas)：`none`
+
+一些知名文件，例如 `tsconfig.json` 和 `.babelrc`，不使用 `.jsonc` 扩展名，但仍然允许注释和尾随逗号。另一些文件，例如 `.eslintrc.json`，只允许注释。
+
+Biome 会根据文件名识别这些文件，并相应地设置 `json.parser.allowTrailingCommas`，从而正确解析它们。完整列表请参阅[知名文件](#well-known-files)。
+
+## HTML 支持
+
+Biome 会把扩展名为 `.html` 和 `.htm` 的文件识别为 HTML。
+
+HTML 格式化器是实验性的，默认禁用。要格式化 HTML 文件，请将 [`html.formatter.enabled`](/reference/configuration#htmlformatterenabled) 设为 `true`。
+
+### HTML 超级语言支持
+
+Biome 支持 Vue、Svelte 和 Astro 文件：它会格式化并 Lint 其中的 HTML、CSS 和 JavaScript 部分。
+
+这项**支持是实验性的**。Biome 理解每种语言的语法，但较新的特性、罕见的语法和边缘情况可能还无法处理。一些格式化和 Lint 规则仍需调整，而跨内嵌语言生效的规则可能会报告误报。
+
+对于 Svelte，Biome 理解控制流块（`{#if}{/if}`）等语法，这覆盖了大多数 Svelte 5 项目。不支持 Svelte 4 及更早版本。
+
+由于完整支持是实验性的，你必须显式启用它。HTML 格式化器也是实验性的，所以也要一并启用：
+
+<Code lang="json" code={"{\n  \"html\": {\n    \"experimentalFullSupportEnabled\": true,\n    \"formatter\": {\n      \"enabled\": true\n    }\n  }\n}"} />
+
+如果你保持完整支持禁用，却仍然 **Lint** `.svelte`、`.astro` 或 `.vue` 文件，Biome 只能部分理解它们，因此一些规则会报告误报。请用 `overrides` 为这些文件关闭相关规则：
+
+<Code lang="json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"**/*.svelte\", \"**/*.astro\", \"**/*.vue\"],\n      \"linter\": {\n        \"rules\": {\n          \"style\": {\n            \"useConst\": \"off\",\n            \"useImportType\": \"off\"\n          },\n          \"correctness\": {\n            \"noUnusedVariables\": \"off\",\n            \"noUnusedImports\": \"off\"\n          }\n        }\n      }\n    }\n  ]\n}"} />
+
+## Markdown 支持
+
+Biome 默认支持 [CommonMark](https://commonmark.org/) 规范以及 [GitHub 风格 Markdown](https://github.github.com/gfm/)。
+
+Biome 会把围栏代码块的信息字符串当作文件扩展名，并据此格式化代码块内容。如果 Biome 无法识别该信息字符串，就会保持代码块不变。
+
+<Code lang="diff" title="file.md" ins="js" code={"```js\n-function name () {\n-     return \"Lorem ipsum\"\n-}\n+function name() {\n+  return \"Lorem ipsum\"\n+}"} />
+
+````
+
+Biome 会故意保持块引用中的围栏代码块不变：
+
+```md
+> ```js
+> const foo = "bar";
+> ```
+```
+
+## 使用不同设置进行格式化
+
+你可以为每种语言设置格式化器选项。由于 Biome 能在同一个文件中处理多种语言，不同的设置可能产生不一致的输出。
+
+例如，在启用完整 HTML 支持时，下面的配置会用制表符格式化 Vue、Svelte 或 Astro 文件中的 JavaScript，用空格格式化其中的 CSS，于是文件里会混用两种缩进：
+
+<Code lang="json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"indentStyle\": \"tab\"\n    }\n  },\n  \"css\": {\n    \"formatter\": {\n      \"indentStyle\": \"space\",\n      \"indentWidth\": 4\n    }\n  }\n}"} />
+
+Biome 应当如何处理这一点仍是一个开放问题。想分享你的用例，请加入 [GitHub 讨论](https://github.com/biomejs/biome/discussions/7754)。
+
+<Aside type="note">
+
+该行为经常变化，所以本节内容可能过时。要检查当前行为，请在 [Playground](/playground) 中试用你的配置。
+
+</Aside>
+
+## 知名文件
+
+Biome 会把以下文件作为 JSON 解析，并将 `json.parser.allowComments` 和 `json.parser.allowTrailingCommas` 都设为 `false`：
+
+- `.all-contributorsrc`
+- `.arcconfig`
+- `.auto-changelog`
+- `.bowerrc`
+- `.c8rc`
+- `.htmlhintrc`
+- `.imgbotconfig`
+- `.jslintrc`
+- `.nycrc`
+- `.tern-config`
+- `.tern-project`
+- `.vuerc`
+- `.watchmanconfig`
+- `mcmod.info`
+
+Biome 会把以下文件作为 JSON 解析，将 `json.parser.allowComments` 设为 `true`，`json.parser.allowTrailingCommas` 设为 `false`，因为使用这些文件的工具只能剥离注释：
+
+- `.ember-cli`
+- `.eslintrc.json`
+- `.jscsrc`
+- `.jshintrc`
+- `tslint.json`
+- `turbo.json`
+
+Biome 会把以下文件作为 JSON 解析，将 `json.parser.allowComments` 和 `json.parser.allowTrailingCommas` 都设为 `true`，因为使用这些文件的工具两者都接受：
+
+- `.babelrc`
+- `.babelrc.json`
+- `.devcontainer.json`
+- `.hintrc`
+- `.hintrc.json`
+- `.oxlintrc.json`
+- `.swcrc`
+- `api-documenter.json`
+- `api-extractor.json`
+- `babel.config.json`
+- `deno.json`
+- `devcontainer.json`
+- `dprint.json`
+- `jsconfig.json`
+- `jsr.json`
+- `language-configuration.json`
+- `nx.json`
+- `project.json`
+- `tsconfig.json`
+- `typedoc.json`
+- `typescript.json`
+- `$PROJECT/.vscode/*` 文件夹下以及 [VS Code 用户设置文件夹](https://code.visualstudio.com/docs/configure/settings#_user-settingsjson-location)下的所有 `.json` 文件
+- `$PROJECT/.zed/*` 文件夹下以及 [Zed 用户设置文件夹](https://zed.dev/docs/configuring-zed#user-settings-file)下的所有 `.json` 文件
+- `$PROJECT/.cursor/*` 文件夹下以及 Cursor 用户设置文件夹下的所有 `.json` 文件

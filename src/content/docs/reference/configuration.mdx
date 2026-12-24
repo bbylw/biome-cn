@@ -1,1387 +1,1945 @@
 ---
 title: 配置参考
-description: 如何用 biome.json 定制和配置 Biome。
-anchors: ["schema","extends","root","plugins","pluginsitempath","pluginsitemincludes","files","filesincludes","interaction-with-the-scanner","filesignoreunknown","filesmaxsize","filesexperimentalscannerignores","vcs","vcsenabled","vcsclientkind","vcsuseignorefile","vcsroot","vcsdefaultbranch","linter","linterenabled","linterincludes","linterrulesrecommended","linterrulespreset","linterrulesgroup","linterrulesgrouprecommended","assist","assistenabled","assistincludes","assistactionsrecommended","assistactionsgroup","assistactionsgrouprecommended","formatter","formatterenabled","formatterincludes","formatterformatwitherrors","formatterindentstyle","formatterindentwidth","formatterlineending","formatterlinewidth","formatterattributeposition","formatterbracketspacing","formatterdelimiterspacing","formatterexpand","formattertrailingnewline","formatteruseeditorconfig","javascript","javascriptparserunsafeparameterdecoratorsenabled","javascriptparserjsxeverywhere","javascriptformatterquotestyle","javascriptformatterjsxquotestyle","javascriptformatterquoteproperties","javascriptformattertrailingcommas","javascriptformattersemicolons","javascriptformatterarrowparentheses","javascriptformatterenabled","javascriptformatterindentstyle","javascriptformatterindentwidth","javascriptformatterlineending","javascriptformatterlinewidth","javascriptformatterbracketsameline","javascriptformatterbracketspacing","javascriptformatterdelimiterspacing","javascriptformatterattributeposition","javascriptformatterexpand","javascriptformatteroperatorlinebreak","javascriptformattertrailingnewline","javascriptglobals","javascriptjsxruntime","javascriptresolverexperimentalpnpmcatalogs","javascriptlinterenabled","javascriptassistenabled","javascriptexperimentalembeddedsnippetsenabled","json","jsonparserallowcomments","jsonparserallowtrailingcommas","jsonformatterenabled","jsonformatterindentstyle","jsonformatterindentwidth","jsonformatterlineending","jsonformatterlinewidth","jsonformattertrailingcommas","jsonformatterbracketspacing","jsonformatterdelimiterspacing","jsonformatterexpand","jsonformattertrailingnewline","jsonlinterenabled","jsonassistenabled","css","cssparsercssmodules","cssparsertailwinddirectives","cssformatterenabled","cssformatterindentstyle","cssformatterindentwidth","cssformatterlineending","cssformatterlinewidth","cssformatterquotestyle","cssformatterdelimiterspacing","cssformattertrailingnewline","csslinterenabled","cssassistenabled","graphql","graphqlformatterenabled","graphqlformatterindentstyle","graphqlformatterindentwidth","graphqlformatterlineending","graphqlformatterlinewidth","graphqlformatterquotestyle","graphqlformattertrailingnewline","graphqllinterenabled","graphqlassistenabled","grit","gritformatterenabled","gritformatterindentstyle","gritformatterindentwidth","gritformatterlineending","gritformatterlinewidth","gritformatterquotestyle","gritformattertrailingnewline","gritlinterenabled","gritassistenabled","html","htmlexperimentalfullsupportenabled","htmlparserinterpolation","htmlparservue","htmlformatterenabled","htmlformatterindentstyle","htmlformatterindentwidth","htmlformatterlineending","htmlformatterlinewidth","htmlformatterattributeposition","htmlformatterbracketsameline","htmlformatterwhitespacesensitivity","htmlformatterindentscriptandstyle","htmlformatterselfclosevoidelements","htmlformattertrailingnewline","htmllinterenabled","htmlassistenabled","overrides","overridesitemincludes","overridesitemformatter","examples","overridesitemlinter","examples-2","overridesitemjavascript","examples-3","overridesitemjson","examples-4","overridesitemlanguage","glob-syntax-reference"]
-toc: [{"level":2,"text":"$schema","id":"schema"},{"level":2,"text":"extends","id":"extends"},{"level":2,"text":"root","id":"root"},{"level":2,"text":"plugins","id":"plugins"},{"level":3,"text":"plugins.<ITEM>.path","id":"pluginsitempath"},{"level":3,"text":"plugins.<ITEM>.includes","id":"pluginsitemincludes"},{"level":2,"text":"files","id":"files"},{"level":3,"text":"files.includes","id":"filesincludes"},{"level":3,"text":"files.ignoreUnknown","id":"filesignoreunknown"},{"level":3,"text":"files.maxSize","id":"filesmaxsize"},{"level":3,"text":"files.experimentalScannerIgnores","id":"filesexperimentalscannerignores"},{"level":2,"text":"vcs","id":"vcs"},{"level":3,"text":"vcs.enabled","id":"vcsenabled"},{"level":3,"text":"vcs.clientKind","id":"vcsclientkind"},{"level":3,"text":"vcs.useIgnoreFile","id":"vcsuseignorefile"},{"level":3,"text":"vcs.root","id":"vcsroot"},{"level":3,"text":"vcs.defaultBranch","id":"vcsdefaultbranch"},{"level":2,"text":"linter","id":"linter"},{"level":3,"text":"linter.enabled","id":"linterenabled"},{"level":3,"text":"linter.includes","id":"linterincludes"},{"level":3,"text":"linter.rules.recommended","id":"linterrulesrecommended"},{"level":3,"text":"linter.rules.preset","id":"linterrulespreset"},{"level":3,"text":"linter.rules.[group]","id":"linterrulesgroup"},{"level":3,"text":"linter.rules.[group].recommended","id":"linterrulesgrouprecommended"},{"level":2,"text":"assist","id":"assist"},{"level":3,"text":"assist.enabled","id":"assistenabled"},{"level":3,"text":"assist.includes","id":"assistincludes"},{"level":3,"text":"assist.actions.recommended","id":"assistactionsrecommended"},{"level":3,"text":"assist.actions.[group]","id":"assistactionsgroup"},{"level":3,"text":"assist.actions.[group].recommended","id":"assistactionsgrouprecommended"},{"level":2,"text":"formatter","id":"formatter"},{"level":3,"text":"formatter.enabled","id":"formatterenabled"},{"level":3,"text":"formatter.includes","id":"formatterincludes"},{"level":3,"text":"formatter.formatWithErrors","id":"formatterformatwitherrors"},{"level":3,"text":"formatter.indentStyle","id":"formatterindentstyle"},{"level":3,"text":"formatter.indentWidth","id":"formatterindentwidth"},{"level":3,"text":"formatter.lineEnding","id":"formatterlineending"},{"level":3,"text":"formatter.lineWidth","id":"formatterlinewidth"},{"level":3,"text":"formatter.attributePosition","id":"formatterattributeposition"},{"level":3,"text":"formatter.bracketSpacing","id":"formatterbracketspacing"},{"level":3,"text":"formatter.delimiterSpacing","id":"formatterdelimiterspacing"},{"level":3,"text":"formatter.expand","id":"formatterexpand"},{"level":3,"text":"formatter.trailingNewline","id":"formattertrailingnewline"},{"level":3,"text":"formatter.useEditorconfig","id":"formatteruseeditorconfig"},{"level":2,"text":"javascript","id":"javascript"},{"level":3,"text":"javascript.parser.unsafeParameterDecoratorsEnabled","id":"javascriptparserunsafeparameterdecoratorsenabled"},{"level":3,"text":"javascript.parser.jsxEverywhere","id":"javascriptparserjsxeverywhere"},{"level":3,"text":"javascript.formatter.quoteStyle","id":"javascriptformatterquotestyle"},{"level":3,"text":"javascript.formatter.jsxQuoteStyle","id":"javascriptformatterjsxquotestyle"},{"level":3,"text":"javascript.formatter.quoteProperties","id":"javascriptformatterquoteproperties"},{"level":3,"text":"javascript.formatter.trailingCommas","id":"javascriptformattertrailingcommas"},{"level":3,"text":"javascript.formatter.semicolons","id":"javascriptformattersemicolons"},{"level":3,"text":"javascript.formatter.arrowParentheses","id":"javascriptformatterarrowparentheses"},{"level":3,"text":"javascript.formatter.enabled","id":"javascriptformatterenabled"},{"level":3,"text":"javascript.formatter.indentStyle","id":"javascriptformatterindentstyle"},{"level":3,"text":"javascript.formatter.indentWidth","id":"javascriptformatterindentwidth"},{"level":3,"text":"javascript.formatter.lineEnding","id":"javascriptformatterlineending"},{"level":3,"text":"javascript.formatter.lineWidth","id":"javascriptformatterlinewidth"},{"level":3,"text":"javascript.formatter.bracketSameLine","id":"javascriptformatterbracketsameline"},{"level":3,"text":"javascript.formatter.bracketSpacing","id":"javascriptformatterbracketspacing"},{"level":3,"text":"javascript.formatter.delimiterSpacing","id":"javascriptformatterdelimiterspacing"},{"level":3,"text":"javascript.formatter.attributePosition","id":"javascriptformatterattributeposition"},{"level":3,"text":"javascript.formatter.expand","id":"javascriptformatterexpand"},{"level":3,"text":"javascript.formatter.operatorLinebreak","id":"javascriptformatteroperatorlinebreak"},{"level":3,"text":"javascript.formatter.trailingNewline","id":"javascriptformattertrailingnewline"},{"level":3,"text":"javascript.globals","id":"javascriptglobals"},{"level":3,"text":"javascript.jsxRuntime","id":"javascriptjsxruntime"},{"level":3,"text":"javascript.resolver.experimentalPnpmCatalogs","id":"javascriptresolverexperimentalpnpmcatalogs"},{"level":3,"text":"javascript.linter.enabled","id":"javascriptlinterenabled"},{"level":3,"text":"javascript.assist.enabled","id":"javascriptassistenabled"},{"level":3,"text":"javascript.experimentalEmbeddedSnippetsEnabled","id":"javascriptexperimentalembeddedsnippetsenabled"},{"level":2,"text":"json","id":"json"},{"level":3,"text":"json.parser.allowComments","id":"jsonparserallowcomments"},{"level":3,"text":"json.parser.allowTrailingCommas","id":"jsonparserallowtrailingcommas"},{"level":3,"text":"json.formatter.enabled","id":"jsonformatterenabled"},{"level":3,"text":"json.formatter.indentStyle","id":"jsonformatterindentstyle"},{"level":3,"text":"json.formatter.indentWidth","id":"jsonformatterindentwidth"},{"level":3,"text":"json.formatter.lineEnding","id":"jsonformatterlineending"},{"level":3,"text":"json.formatter.lineWidth","id":"jsonformatterlinewidth"},{"level":3,"text":"json.formatter.trailingCommas","id":"jsonformattertrailingcommas"},{"level":3,"text":"json.formatter.bracketSpacing","id":"jsonformatterbracketspacing"},{"level":3,"text":"json.formatter.delimiterSpacing","id":"jsonformatterdelimiterspacing"},{"level":3,"text":"json.formatter.expand","id":"jsonformatterexpand"},{"level":3,"text":"json.formatter.trailingNewline","id":"jsonformattertrailingnewline"},{"level":3,"text":"json.linter.enabled","id":"jsonlinterenabled"},{"level":3,"text":"json.assist.enabled","id":"jsonassistenabled"},{"level":2,"text":"css","id":"css"},{"level":3,"text":"css.parser.cssModules","id":"cssparsercssmodules"},{"level":3,"text":"css.parser.tailwindDirectives","id":"cssparsertailwinddirectives"},{"level":3,"text":"css.formatter.enabled","id":"cssformatterenabled"},{"level":3,"text":"css.formatter.indentStyle","id":"cssformatterindentstyle"},{"level":3,"text":"css.formatter.indentWidth","id":"cssformatterindentwidth"},{"level":3,"text":"css.formatter.lineEnding","id":"cssformatterlineending"},{"level":3,"text":"css.formatter.lineWidth","id":"cssformatterlinewidth"},{"level":3,"text":"css.formatter.quoteStyle","id":"cssformatterquotestyle"},{"level":3,"text":"css.formatter.delimiterSpacing","id":"cssformatterdelimiterspacing"},{"level":3,"text":"css.formatter.trailingNewline","id":"cssformattertrailingnewline"},{"level":3,"text":"css.linter.enabled","id":"csslinterenabled"},{"level":3,"text":"css.assist.enabled","id":"cssassistenabled"},{"level":2,"text":"graphql","id":"graphql"},{"level":3,"text":"graphql.formatter.enabled","id":"graphqlformatterenabled"},{"level":3,"text":"graphql.formatter.indentStyle","id":"graphqlformatterindentstyle"},{"level":3,"text":"graphql.formatter.indentWidth","id":"graphqlformatterindentwidth"},{"level":3,"text":"graphql.formatter.lineEnding","id":"graphqlformatterlineending"},{"level":3,"text":"graphql.formatter.lineWidth","id":"graphqlformatterlinewidth"},{"level":3,"text":"graphql.formatter.quoteStyle","id":"graphqlformatterquotestyle"},{"level":3,"text":"graphql.formatter.trailingNewline","id":"graphqlformattertrailingnewline"},{"level":3,"text":"graphql.linter.enabled","id":"graphqllinterenabled"},{"level":3,"text":"graphql.assist.enabled","id":"graphqlassistenabled"},{"level":2,"text":"grit","id":"grit"},{"level":3,"text":"grit.formatter.enabled","id":"gritformatterenabled"},{"level":3,"text":"grit.formatter.indentStyle","id":"gritformatterindentstyle"},{"level":3,"text":"grit.formatter.indentWidth","id":"gritformatterindentwidth"},{"level":3,"text":"grit.formatter.lineEnding","id":"gritformatterlineending"},{"level":3,"text":"grit.formatter.lineWidth","id":"gritformatterlinewidth"},{"level":3,"text":"grit.formatter.quoteStyle","id":"gritformatterquotestyle"},{"level":3,"text":"grit.formatter.trailingNewline","id":"gritformattertrailingnewline"},{"level":3,"text":"grit.linter.enabled","id":"gritlinterenabled"},{"level":3,"text":"grit.assist.enabled","id":"gritassistenabled"},{"level":2,"text":"html","id":"html"},{"level":3,"text":"html.experimentalFullSupportEnabled","id":"htmlexperimentalfullsupportenabled"},{"level":3,"text":"html.parser.interpolation","id":"htmlparserinterpolation"},{"level":3,"text":"html.parser.vue","id":"htmlparservue"},{"level":3,"text":"html.formatter.enabled","id":"htmlformatterenabled"},{"level":3,"text":"html.formatter.indentStyle","id":"htmlformatterindentstyle"},{"level":3,"text":"html.formatter.indentWidth","id":"htmlformatterindentwidth"},{"level":3,"text":"html.formatter.lineEnding","id":"htmlformatterlineending"},{"level":3,"text":"html.formatter.lineWidth","id":"htmlformatterlinewidth"},{"level":3,"text":"html.formatter.attributePosition","id":"htmlformatterattributeposition"},{"level":3,"text":"html.formatter.bracketSameLine","id":"htmlformatterbracketsameline"},{"level":3,"text":"html.formatter.whitespaceSensitivity","id":"htmlformatterwhitespacesensitivity"},{"level":3,"text":"html.formatter.indentScriptAndStyle","id":"htmlformatterindentscriptandstyle"},{"level":3,"text":"html.formatter.selfCloseVoidElements","id":"htmlformatterselfclosevoidelements"},{"level":3,"text":"html.formatter.trailingNewline","id":"htmlformattertrailingnewline"},{"level":3,"text":"html.linter.enabled","id":"htmllinterenabled"},{"level":3,"text":"html.assist.enabled","id":"htmlassistenabled"},{"level":2,"text":"overrides","id":"overrides"},{"level":3,"text":"overrides.<ITEM>.includes","id":"overridesitemincludes"},{"level":3,"text":"overrides.<ITEM>.formatter","id":"overridesitemformatter"},{"level":3,"text":"overrides.<ITEM>.linter","id":"overridesitemlinter"},{"level":3,"text":"overrides.<ITEM>.javascript","id":"overridesitemjavascript"},{"level":3,"text":"overrides.<ITEM>.json","id":"overridesitemjson"},{"level":3,"text":"overrides.<ITEM>.[language]","id":"overridesitemlanguage"},{"level":2,"text":"Glob 语法参考","id":"glob-syntax-reference"}]
+description: biome.json 和 biome.jsonc 支持的配置选项。
+anchors: ["schema","extends","root","plugins","pluginsitempath","pluginsitemincludes","pluginsitemresolutionkind","files","filesincludes","filesignoreunknown","filesmaxsize","filesexperimentalscannerignores","vcs","vcsenabled","vcsclientkind","vcsuseignorefile","vcsroot","vcsdefaultbranch","linter","linterenabled","linterincludes","linterdomains","linterrulesrecommended","linterrulespreset","linterrulesgroup","linterrulesgrouppreset","linterrulesgrouprecommended","linterrulesgrouprule","linterrulesgrouprulefix","assist","assistenabled","assistincludes","assistactionsrecommended","assistactionspreset","assistactionsgroup","assistactionsgrouppreset","assistactionsgrouprecommended","assistactionsgroupaction","formatter","formatterenabled","formatterincludes","formatterformatwitherrors","formatterindentstyle","formatterindentwidth","formatterlineending","formatterlinewidth","formatterattributeposition","formatterbracketsameline","formatterbracketspacing","formatterdelimiterspacing","formatterexpand","formattertrailingnewline","formatteruseeditorconfig","tailwind","tailwindattributes","tailwindmergefunctions","tailwindvariantfunctions","tailwindstylesheet","overrides","overridesitemincludes","overridesitemformatter","overridesitemlinter","overridesitemassist","overridesitemfiles","overridesitemplugins","overridesitemjavascript","overridesitemjson","overridesitemcss","overridesitemgraphql","overridesitemgrit","overridesitemhtml","overridesitemmarkdown","overridesitemyaml","language-specific-options","javascript","javascriptparserunsafeparameterdecoratorsenabled","javascriptparserjsxeverywhere","javascriptformatterquotestyle","javascriptformatterjsxquotestyle","javascriptformatterquoteproperties","javascriptformattertrailingcommas","javascriptformattersemicolons","javascriptformatterarrowparentheses","javascriptformatterenabled","javascriptformatterindentstyle","javascriptformatterindentwidth","javascriptformatterlineending","javascriptformatterlinewidth","javascriptformatterbracketsameline","javascriptformatterbracketspacing","javascriptformatterdelimiterspacing","javascriptformatterattributeposition","javascriptformatterexpand","javascriptformatteroperatorlinebreak","javascriptformattertrailingnewline","javascriptglobals","javascriptjsxruntime","javascriptresolverexperimentalpnpmcatalogs","javascriptlinterenabled","javascriptassistenabled","javascriptexperimentalembeddedsnippetsenabled","json","jsonparserallowcomments","jsonparserallowtrailingcommas","jsonformatterenabled","jsonformatterindentstyle","jsonformatterindentwidth","jsonformatterlineending","jsonformatterlinewidth","jsonformattertrailingcommas","jsonformatterbracketspacing","jsonformatterdelimiterspacing","jsonformatterexpand","jsonformattertrailingnewline","jsonlinterenabled","jsonassistenabled","css","cssparserallowwronglinecomments","cssparsercssmodules","cssparsertailwinddirectives","cssformatterenabled","cssformatterindentstyle","cssformatterindentwidth","cssformatterlineending","cssformatterlinewidth","cssformatterquotestyle","cssformatterdelimiterspacing","cssformattertrailingnewline","cssglobals","csslinterenabled","cssassistenabled","graphql","graphqlformatterenabled","graphqlformatterindentstyle","graphqlformatterindentwidth","graphqlformatterlineending","graphqlformatterlinewidth","graphqlformatterquotestyle","graphqlformatterbracketspacing","graphqlformattertrailingnewline","graphqllinterenabled","graphqlassistenabled","grit","gritformatterenabled","gritformatterindentstyle","gritformatterindentwidth","gritformatterlineending","gritformatterlinewidth","gritformattertrailingnewline","gritlinterenabled","gritassistenabled","html","htmlexperimentalfullsupportenabled","htmlparserinterpolation","htmlparservue","htmlformatterenabled","htmlformatterindentstyle","htmlformatterindentwidth","htmlformatterlineending","htmlformatterlinewidth","htmlformatterattributeposition","htmlformatterbracketsameline","htmlformatterwhitespacesensitivity","htmlformatterindentscriptandstyle","htmlformatterselfclosevoidelements","htmlformattertrailingnewline","htmllinterenabled","htmlassistenabled","markdown","markdownparserfrontmatter","markdownparsergfm","markdownparsercjkfriendlyemphasis","markdownformatterenabled","markdownformatterformatembeds","markdownformatterindentstyle","markdownformatterindentwidth","markdownformatterlineending","markdownformatterlinewidth","markdownformatterprosewrap","markdownformattertrailingnewline","markdownlinterenabled","markdownanalyzeembeds","yaml","yamlformatterenabled","yamlformatterindentwidth","yamlformatterlineending","yamlformatterlinewidth","yamlformatterquotestyle","formatterbracketspacing-2","yamlformattertrailingnewline","yamllinterenabled","glob-syntax-reference"]
+toc: [{"level":2,"text":"$schema","id":"schema"},{"level":2,"text":"extends","id":"extends"},{"level":2,"text":"root","id":"root"},{"level":2,"text":"plugins","id":"plugins"},{"level":3,"text":"plugins.<ITEM>.path","id":"pluginsitempath"},{"level":3,"text":"plugins.<ITEM>.includes","id":"pluginsitemincludes"},{"level":3,"text":"plugins.<ITEM>.resolutionKind","id":"pluginsitemresolutionkind"},{"level":2,"text":"files","id":"files"},{"level":3,"text":"files.includes","id":"filesincludes"},{"level":3,"text":"files.ignoreUnknown","id":"filesignoreunknown"},{"level":3,"text":"files.maxSize","id":"filesmaxsize"},{"level":3,"text":"files.experimentalScannerIgnores","id":"filesexperimentalscannerignores"},{"level":2,"text":"vcs","id":"vcs"},{"level":3,"text":"vcs.enabled","id":"vcsenabled"},{"level":3,"text":"vcs.clientKind","id":"vcsclientkind"},{"level":3,"text":"vcs.useIgnoreFile","id":"vcsuseignorefile"},{"level":3,"text":"vcs.root","id":"vcsroot"},{"level":3,"text":"vcs.defaultBranch","id":"vcsdefaultbranch"},{"level":2,"text":"linter","id":"linter"},{"level":3,"text":"linter.enabled","id":"linterenabled"},{"level":3,"text":"linter.includes","id":"linterincludes"},{"level":3,"text":"linter.domains","id":"linterdomains"},{"level":3,"text":"linter.rules.recommended","id":"linterrulesrecommended"},{"level":3,"text":"linter.rules.preset","id":"linterrulespreset"},{"level":3,"text":"linter.rules.[group]","id":"linterrulesgroup"},{"level":3,"text":"linter.rules.[group].preset","id":"linterrulesgrouppreset"},{"level":3,"text":"linter.rules.[group].recommended","id":"linterrulesgrouprecommended"},{"level":3,"text":"linter.rules.[group].[rule]","id":"linterrulesgrouprule"},{"level":3,"text":"linter.rules.[group].[rule].fix","id":"linterrulesgrouprulefix"},{"level":2,"text":"assist","id":"assist"},{"level":3,"text":"assist.enabled","id":"assistenabled"},{"level":3,"text":"assist.includes","id":"assistincludes"},{"level":3,"text":"assist.actions.recommended","id":"assistactionsrecommended"},{"level":3,"text":"assist.actions.preset","id":"assistactionspreset"},{"level":3,"text":"assist.actions.[group]","id":"assistactionsgroup"},{"level":3,"text":"assist.actions.[group].preset","id":"assistactionsgrouppreset"},{"level":3,"text":"assist.actions.[group].recommended","id":"assistactionsgrouprecommended"},{"level":3,"text":"assist.actions.[group].[action]","id":"assistactionsgroupaction"},{"level":2,"text":"formatter","id":"formatter"},{"level":3,"text":"formatter.enabled","id":"formatterenabled"},{"level":3,"text":"formatter.includes","id":"formatterincludes"},{"level":3,"text":"formatter.formatWithErrors","id":"formatterformatwitherrors"},{"level":3,"text":"formatter.indentStyle","id":"formatterindentstyle"},{"level":3,"text":"formatter.indentWidth","id":"formatterindentwidth"},{"level":3,"text":"formatter.lineEnding","id":"formatterlineending"},{"level":3,"text":"formatter.lineWidth","id":"formatterlinewidth"},{"level":3,"text":"formatter.attributePosition","id":"formatterattributeposition"},{"level":3,"text":"formatter.bracketSameLine","id":"formatterbracketsameline"},{"level":3,"text":"formatter.bracketSpacing","id":"formatterbracketspacing"},{"level":3,"text":"formatter.delimiterSpacing","id":"formatterdelimiterspacing"},{"level":3,"text":"formatter.expand","id":"formatterexpand"},{"level":3,"text":"formatter.trailingNewline","id":"formattertrailingnewline"},{"level":3,"text":"formatter.useEditorconfig","id":"formatteruseeditorconfig"},{"level":2,"text":"tailwind","id":"tailwind"},{"level":3,"text":"tailwind.attributes","id":"tailwindattributes"},{"level":3,"text":"tailwind.mergeFunctions","id":"tailwindmergefunctions"},{"level":3,"text":"tailwind.variantFunctions","id":"tailwindvariantfunctions"},{"level":3,"text":"tailwind.stylesheet","id":"tailwindstylesheet"},{"level":2,"text":"overrides","id":"overrides"},{"level":3,"text":"overrides.<ITEM>.includes","id":"overridesitemincludes"},{"level":3,"text":"overrides.<ITEM>.formatter","id":"overridesitemformatter"},{"level":3,"text":"overrides.<ITEM>.linter","id":"overridesitemlinter"},{"level":3,"text":"overrides.<ITEM>.assist","id":"overridesitemassist"},{"level":3,"text":"overrides.<ITEM>.files","id":"overridesitemfiles"},{"level":3,"text":"overrides.<ITEM>.plugins","id":"overridesitemplugins"},{"level":3,"text":"overrides.<ITEM>.javascript","id":"overridesitemjavascript"},{"level":3,"text":"overrides.<ITEM>.json","id":"overridesitemjson"},{"level":3,"text":"overrides.<ITEM>.css","id":"overridesitemcss"},{"level":3,"text":"overrides.<ITEM>.graphql","id":"overridesitemgraphql"},{"level":3,"text":"overrides.<ITEM>.grit","id":"overridesitemgrit"},{"level":3,"text":"overrides.<ITEM>.html","id":"overridesitemhtml"},{"level":3,"text":"overrides.<ITEM>.markdown","id":"overridesitemmarkdown"},{"level":3,"text":"overrides.<ITEM>.yaml","id":"overridesitemyaml"},{"level":2,"text":"语言专属选项","id":"language-specific-options"},{"level":2,"text":"javascript","id":"javascript"},{"level":3,"text":"javascript.parser.unsafeParameterDecoratorsEnabled","id":"javascriptparserunsafeparameterdecoratorsenabled"},{"level":3,"text":"javascript.parser.jsxEverywhere","id":"javascriptparserjsxeverywhere"},{"level":3,"text":"javascript.formatter.quoteStyle","id":"javascriptformatterquotestyle"},{"level":3,"text":"javascript.formatter.jsxQuoteStyle","id":"javascriptformatterjsxquotestyle"},{"level":3,"text":"javascript.formatter.quoteProperties","id":"javascriptformatterquoteproperties"},{"level":3,"text":"javascript.formatter.trailingCommas","id":"javascriptformattertrailingcommas"},{"level":3,"text":"javascript.formatter.semicolons","id":"javascriptformattersemicolons"},{"level":3,"text":"javascript.formatter.arrowParentheses","id":"javascriptformatterarrowparentheses"},{"level":3,"text":"javascript.formatter.enabled","id":"javascriptformatterenabled"},{"level":3,"text":"javascript.formatter.indentStyle","id":"javascriptformatterindentstyle"},{"level":3,"text":"javascript.formatter.indentWidth","id":"javascriptformatterindentwidth"},{"level":3,"text":"javascript.formatter.lineEnding","id":"javascriptformatterlineending"},{"level":3,"text":"javascript.formatter.lineWidth","id":"javascriptformatterlinewidth"},{"level":3,"text":"javascript.formatter.bracketSameLine","id":"javascriptformatterbracketsameline"},{"level":3,"text":"javascript.formatter.bracketSpacing","id":"javascriptformatterbracketspacing"},{"level":3,"text":"javascript.formatter.delimiterSpacing","id":"javascriptformatterdelimiterspacing"},{"level":3,"text":"javascript.formatter.attributePosition","id":"javascriptformatterattributeposition"},{"level":3,"text":"javascript.formatter.expand","id":"javascriptformatterexpand"},{"level":3,"text":"javascript.formatter.operatorLinebreak","id":"javascriptformatteroperatorlinebreak"},{"level":3,"text":"javascript.formatter.trailingNewline","id":"javascriptformattertrailingnewline"},{"level":3,"text":"javascript.globals","id":"javascriptglobals"},{"level":3,"text":"javascript.jsxRuntime","id":"javascriptjsxruntime"},{"level":3,"text":"javascript.resolver.experimentalPnpmCatalogs","id":"javascriptresolverexperimentalpnpmcatalogs"},{"level":3,"text":"javascript.linter.enabled","id":"javascriptlinterenabled"},{"level":3,"text":"javascript.assist.enabled","id":"javascriptassistenabled"},{"level":3,"text":"javascript.experimentalEmbeddedSnippetsEnabled","id":"javascriptexperimentalembeddedsnippetsenabled"},{"level":2,"text":"json","id":"json"},{"level":3,"text":"json.parser.allowComments","id":"jsonparserallowcomments"},{"level":3,"text":"json.parser.allowTrailingCommas","id":"jsonparserallowtrailingcommas"},{"level":3,"text":"json.formatter.enabled","id":"jsonformatterenabled"},{"level":3,"text":"json.formatter.indentStyle","id":"jsonformatterindentstyle"},{"level":3,"text":"json.formatter.indentWidth","id":"jsonformatterindentwidth"},{"level":3,"text":"json.formatter.lineEnding","id":"jsonformatterlineending"},{"level":3,"text":"json.formatter.lineWidth","id":"jsonformatterlinewidth"},{"level":3,"text":"json.formatter.trailingCommas","id":"jsonformattertrailingcommas"},{"level":3,"text":"json.formatter.bracketSpacing","id":"jsonformatterbracketspacing"},{"level":3,"text":"json.formatter.delimiterSpacing","id":"jsonformatterdelimiterspacing"},{"level":3,"text":"json.formatter.expand","id":"jsonformatterexpand"},{"level":3,"text":"json.formatter.trailingNewline","id":"jsonformattertrailingnewline"},{"level":3,"text":"json.linter.enabled","id":"jsonlinterenabled"},{"level":3,"text":"json.assist.enabled","id":"jsonassistenabled"},{"level":2,"text":"css","id":"css"},{"level":3,"text":"css.parser.allowWrongLineComments","id":"cssparserallowwronglinecomments"},{"level":3,"text":"css.parser.cssModules","id":"cssparsercssmodules"},{"level":3,"text":"css.parser.tailwindDirectives","id":"cssparsertailwinddirectives"},{"level":3,"text":"css.formatter.enabled","id":"cssformatterenabled"},{"level":3,"text":"css.formatter.indentStyle","id":"cssformatterindentstyle"},{"level":3,"text":"css.formatter.indentWidth","id":"cssformatterindentwidth"},{"level":3,"text":"css.formatter.lineEnding","id":"cssformatterlineending"},{"level":3,"text":"css.formatter.lineWidth","id":"cssformatterlinewidth"},{"level":3,"text":"css.formatter.quoteStyle","id":"cssformatterquotestyle"},{"level":3,"text":"css.formatter.delimiterSpacing","id":"cssformatterdelimiterspacing"},{"level":3,"text":"css.formatter.trailingNewline","id":"cssformattertrailingnewline"},{"level":3,"text":"css.globals","id":"cssglobals"},{"level":3,"text":"css.linter.enabled","id":"csslinterenabled"},{"level":3,"text":"css.assist.enabled","id":"cssassistenabled"},{"level":2,"text":"graphql","id":"graphql"},{"level":3,"text":"graphql.formatter.enabled","id":"graphqlformatterenabled"},{"level":3,"text":"graphql.formatter.indentStyle","id":"graphqlformatterindentstyle"},{"level":3,"text":"graphql.formatter.indentWidth","id":"graphqlformatterindentwidth"},{"level":3,"text":"graphql.formatter.lineEnding","id":"graphqlformatterlineending"},{"level":3,"text":"graphql.formatter.lineWidth","id":"graphqlformatterlinewidth"},{"level":3,"text":"graphql.formatter.quoteStyle","id":"graphqlformatterquotestyle"},{"level":3,"text":"graphql.formatter.bracketSpacing","id":"graphqlformatterbracketspacing"},{"level":3,"text":"graphql.formatter.trailingNewline","id":"graphqlformattertrailingnewline"},{"level":3,"text":"graphql.linter.enabled","id":"graphqllinterenabled"},{"level":3,"text":"graphql.assist.enabled","id":"graphqlassistenabled"},{"level":2,"text":"grit","id":"grit"},{"level":3,"text":"grit.formatter.enabled","id":"gritformatterenabled"},{"level":3,"text":"grit.formatter.indentStyle","id":"gritformatterindentstyle"},{"level":3,"text":"grit.formatter.indentWidth","id":"gritformatterindentwidth"},{"level":3,"text":"grit.formatter.lineEnding","id":"gritformatterlineending"},{"level":3,"text":"grit.formatter.lineWidth","id":"gritformatterlinewidth"},{"level":3,"text":"grit.formatter.trailingNewline","id":"gritformattertrailingnewline"},{"level":3,"text":"grit.linter.enabled","id":"gritlinterenabled"},{"level":3,"text":"grit.assist.enabled","id":"gritassistenabled"},{"level":2,"text":"html","id":"html"},{"level":3,"text":"html.experimentalFullSupportEnabled","id":"htmlexperimentalfullsupportenabled"},{"level":3,"text":"html.parser.interpolation","id":"htmlparserinterpolation"},{"level":3,"text":"html.parser.vue","id":"htmlparservue"},{"level":3,"text":"html.formatter.enabled","id":"htmlformatterenabled"},{"level":3,"text":"html.formatter.indentStyle","id":"htmlformatterindentstyle"},{"level":3,"text":"html.formatter.indentWidth","id":"htmlformatterindentwidth"},{"level":3,"text":"html.formatter.lineEnding","id":"htmlformatterlineending"},{"level":3,"text":"html.formatter.lineWidth","id":"htmlformatterlinewidth"},{"level":3,"text":"html.formatter.attributePosition","id":"htmlformatterattributeposition"},{"level":3,"text":"html.formatter.bracketSameLine","id":"htmlformatterbracketsameline"},{"level":3,"text":"html.formatter.whitespaceSensitivity","id":"htmlformatterwhitespacesensitivity"},{"level":3,"text":"html.formatter.indentScriptAndStyle","id":"htmlformatterindentscriptandstyle"},{"level":3,"text":"html.formatter.selfCloseVoidElements","id":"htmlformatterselfclosevoidelements"},{"level":3,"text":"html.formatter.trailingNewline","id":"htmlformattertrailingnewline"},{"level":3,"text":"html.linter.enabled","id":"htmllinterenabled"},{"level":3,"text":"html.assist.enabled","id":"htmlassistenabled"},{"level":2,"text":"markdown","id":"markdown"},{"level":3,"text":"markdown.parser.frontmatter","id":"markdownparserfrontmatter"},{"level":3,"text":"markdown.parser.gfm","id":"markdownparsergfm"},{"level":3,"text":"markdown.parser.cjkFriendlyEmphasis","id":"markdownparsercjkfriendlyemphasis"},{"level":3,"text":"markdown.formatter.enabled","id":"markdownformatterenabled"},{"level":3,"text":"markdown.formatter.formatEmbeds","id":"markdownformatterformatembeds"},{"level":3,"text":"markdown.formatter.indentStyle","id":"markdownformatterindentstyle"},{"level":3,"text":"markdown.formatter.indentWidth","id":"markdownformatterindentwidth"},{"level":3,"text":"markdown.formatter.lineEnding","id":"markdownformatterlineending"},{"level":3,"text":"markdown.formatter.lineWidth","id":"markdownformatterlinewidth"},{"level":3,"text":"markdown.formatter.proseWrap","id":"markdownformatterprosewrap"},{"level":3,"text":"markdown.formatter.trailingNewline","id":"markdownformattertrailingnewline"},{"level":3,"text":"markdown.linter.enabled","id":"markdownlinterenabled"},{"level":3,"text":"markdown.analyzeEmbeds","id":"markdownanalyzeembeds"},{"level":2,"text":"yaml","id":"yaml"},{"level":3,"text":"yaml.formatter.enabled","id":"yamlformatterenabled"},{"level":3,"text":"yaml.formatter.indentWidth","id":"yamlformatterindentwidth"},{"level":3,"text":"yaml.formatter.lineEnding","id":"yamlformatterlineending"},{"level":3,"text":"yaml.formatter.lineWidth","id":"yamlformatterlinewidth"},{"level":3,"text":"yaml.formatter.quoteStyle","id":"yamlformatterquotestyle"},{"level":3,"text":"formatter.bracketSpacing","id":"formatterbracketspacing-2"},{"level":3,"text":"yaml.formatter.trailingNewline","id":"yamlformattertrailingnewline"},{"level":3,"text":"yaml.linter.enabled","id":"yamllinterenabled"},{"level":2,"text":"Glob 语法参考","id":"glob-syntax-reference"}]
 ---
 import Aside from "@/components/mdx/Aside.astro";
 import Code from "@/components/mdx/Code.astro";
 
-{/** Make sure to update the redirect in `static/_redirects` when changing the configuration title --> **/}
+{/** Make sure to update the redirect in `manual-redirects.ts` when changing the configuration title --> **/}
+
+本参考涵盖 `biome.json`/`biome.jsonc` 中所有支持的选项。如需逐步入门，请见[配置你的项目](/configuration/configure-biome)。
+
+要开始使用，请运行 `biome init` CLI 命令来生成一个最小的 `biome.jsonc` 文件：
+
+```sh
+biome init --jsonc
+```
+
+<Aside type="note">
+
+在选项路径中，`<ITEM>` 表示数组项，而 `[group]`、`[rule]` 和 `[action]` 等方括号占位符表示受支持的名称。
+
+</Aside>
 
 ## `$schema`
 
-允许传入指向 JSON schema 文件的路径。
+**类型：** `string`
 
-我们为 `biome.json`/`biome.jsonc` 文件发布了一份 JSON schema 文件。
+指定用于验证配置并提供补全、行内文档等编辑器功能的 [JSON Schema](https://json-schema.org/)。
 
-如果 `@biomejs/biome` NPM 包安装在 `node_modules` 文件夹中，你可以在其中为该 schema 指定一个相对路径：
+如果 `@biomejs/biome` 已安装在本地，请引用 npm 包中包含的 schema，它始终与已安装的 Biome 版本匹配：
 
 <Code lang="json" title="biome.json" code={"{\n  \"$schema\": \"./node_modules/@biomejs/biome/configuration_schema.json\"\n}"} />
 
-如果你在解析实际文件时遇到问题，可以使用本站发布的那份：
+如果你的编辑器无法解析本地文件，请使用 Biome 网站上发布的 schema：
 
-<Code lang="json" title="biome.json" code={"{\n  \"$schema\": \"https://biomejs.dev/schemas/2.3.11/schema.json\"\n}"} />
+<Code lang="json" title="biome.json" code={"{\n    \"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\"\n}"} />
+
+<Aside type="tip">
+
+上面 `$schema` URL 中的版本跟随 Biome 的最新稳定版本。如果你的项目使用不同的 Biome 版本，请将其替换为对应版本，以获得准确的验证和文档。
+
+当你的 `$schema` URL 版本与包版本不匹配时，Biome 也会发出警告。
+
+</Aside>
 
 ## `extends`
 
-指向其他 Biome 配置文件的路径列表。Biome 会解析并应用 `extends` 列表中所含文件的配置项，最后再应用本 `biome.json`/`biome.jsonc` 文件中包含的选项。
+**类型：** `"//" | string[]`
 
-要继承的路径顺序，从相关性最低到相关性最高排列。
+使用一个或多个其他 Biome 配置中的设置扩展当前配置。
 
-自 v2 起，该选项接受一个必须等于值 `"//"` 的字符串，可在搭建 [monorepo](/guides/big-projects#monorepo) 时使用。
+当子目录有自己的 Biome 配置（嵌套配置）时，使用 `"//"` 来扩展项目根目录处的配置，无需指定相对路径。这适用于任意嵌套深度：
+
+<Code lang="json" title="packages/frontend/biome.json" code={"{\n  \"extends\": \"//\"\n}"} />
+
+要使用相对路径或已安装包的说明符扩展配置，请使用数组：
+
+<Code lang="json" title="biome.json" code={"{\n  \"extends\": [\"./common.json\", \"@org/shared-configs/biome\"]\n}"} />
+
+Biome 从左到右合并配置。对于接受单个值的选项，后面的配置优先。对于接受列表的选项，Biome 会合并其条目。当前文件最后应用。
+
+关于 monorepo 设置和共享配置示例，请见[在大型项目中使用](/configuration/big-projects#monorepo)。要将配置发布为 npm 包，请见[发布包](/guides/publish-packages)。
 
 ## `root`
 
-该配置是否应被视为根配置。默认情况下，任何配置文件都默认被视为根配置。
-当某个配置文件是「嵌套配置」时，它必须设置 `"root": false`，否则会抛出错误。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-这是必需的，以便 Biome 能在命令行接口和编辑器中同时编排多个文件。
+标记此文件是否为 Biome 项目的根配置。根配置确立项目的基准设置，而 `"root": false` 告知 Biome，项目中找到的配置是嵌套配置，而非第二个项目根。
 
-> 默认值：`true`
+当嵌套配置使用 `"extends": "//"` 时，Biome 会隐式将其 `root` 视为 `false`；而所有其他嵌套配置必须显式设置 `"root": false`，以避免报错。
 
 ## `plugins`
 
-要启用的 [GritQL 插件](/linter/plugins/) 列表。每个条目可以是简单的路径字符串，也可以是带路径和可选文件过滤选项的对象。
+**类型：** `(string | { path: string, includes?: string[], resolutionKind?: "project" | "config" })[]`
 
-简单路径：
+要加载的 [GritQL](/guides/plugins) 和 [JavaScript](/guides/plugins#create-a-javascript-plugin) 插件列表。每个条目要么是插件路径，要么是包含路径和可选设置的对象：
 
-<Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\"./my-plugin.grit\"]\n}"} />
-
-限定到特定文件：
-
-<Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\n    {\n      \"path\": \"./react-plugin.grit\",\n      \"includes\": [\"src/components/**\", \"!src/components/generated/**\"]\n    }\n  ]\n}"} />
-
-你可以在同一个列表中混用这两种形式。
+<Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\n    \"./general-plugin.grit\",\n    \"./general-plugin.ts\",\n    {\n      \"path\": \"./react-plugin.grit\",\n      \"includes\": [\"**/src/components/**\", \"!**/src/components/generated/**\"]\n    },\n    {\n      \"path\": \"./react-plugin.js\",\n      \"includes\": [\"**/src/components/**\", \"!**/src/components/generated/**\"]\n    }\n  ]\n}"} />
 
 ### `plugins.<ITEM>.path`
 
-**必填。**
+**类型：** `string`
 
-指向插件 `.grit` 文件的路径。
+插件路径或已安装包的名称。该路径可以指向：
+
+- GritQL 插件，即 `.grit` 文件。
+- JavaScript 插件，即 `.js` 或 `.ts` 文件。
+- 包含 [Biome 清单](/guides/publish-packages)（`biome-manifest.json` 或 `biome-manifest.jsonc`）的目录。
+
+对于通过 Biome 清单导出插件的包，使用 `<PACKAGE_NAME>/<RULE_NAME>` 加载单条规则，或使用 `<PACKAGE_NAME>/presets/<PRESET_NAME>` 加载预设。请见[发布包](/guides/publish-packages)。
 
 ### `plugins.<ITEM>.includes`
 
-指定该插件应在哪些文件上运行的一组 [glob 模式](#glob-syntax-reference)。用取反 glob（以 `!` 开头）进行排除。
+**类型：** `string[]`
 
-省略时，该插件会在 Linter 处理的每个文件上运行。如果 `includes` 为空 `[]`，该插件不会在任何文件上运行。
+一组 [glob 模式](#glob-syntax-reference)，用于选择运行该插件的文件。
+
+如果省略，插件会在所有符合 Lint 条件的文件上运行。空列表（`[]`）不选择任何文件。
+
+### `plugins.<ITEM>.resolutionKind`
+
+**类型：** `"project" | "config"`<br />
+**默认值：** `"project"`
+
+控制 Biome 从何处解析相对的插件 `path`：
+
+- `"project"`：从配置文件所在目录解析路径；对于共享配置，则从扩展它的配置文件所在目录解析。
+- `"config"`：从声明该插件的配置文件所在目录解析路径。
+
+当通过 [`extends`](#extends) 加载的共享配置自带插件时，将此选项设为 `"config"`：
+
+<Code lang="json" title="biome.shared.jsonc" code={"{\n  \"plugins\": [\n    {\n      \"path\": \"./plugins/no-object-assign.grit\",\n      \"resolutionKind\": \"config\"\n    }\n  ]\n}"} />
+
+此选项不会改变 `includes` glob 的解析方式。
 
 ## `files`
 
+**类型：** `{ includes?: string[], ignoreUnknown?: boolean, maxSize?: integer, experimentalScannerIgnores?: string[] }`
+
+配置 Biome 可以发现和处理哪些文件。
+
 ### `files.includes`
 
-一组 [glob 模式](#glob-syntax-reference)。
+**类型：** `string[]`
 
-如果某个文件夹匹配某个 glob 模式，该文件夹内的所有文件都会被处理。
+一组 [glob 模式](#glob-syntax-reference)，用于选择 Biome 可以处理的文件和目录。
 
-下面的例子匹配 `src` 文件夹内所有带 `.js` 扩展名的文件：
+如果省略，此选项不会进一步限制 Biome 可处理的受支持文件。空列表（`[]`）不选择任何文件。
+
+例如，以下配置包含 `src` 下的所有 JavaScript 文件：
 
 <Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\"src/**/*.js\"]\n  }\n}"} />
 
-`*` 用于匹配 _某个文件夹内的所有文件_，而 `**` 会 _递归地_ 匹配某个文件夹内的所有文件和子文件夹。有关 glob 的更多信息，请参阅 [glob 语法参考](#glob-syntax-reference)
-
-`includes` 还支持取反模式，也就是例外。这些是以 `!` 开头的模式，可用来指示 Biome 处理所有文件，但 _排除_ 匹配该取反模式的文件。使用取反模式时，你应当始终以 `**` 开头来匹配所有文件和文件夹，否则该取反模式不会匹配任何文件。
-
-请注意，例外按顺序处理，因此你可以为例外再设置例外。
-
-考虑下面的例子：
-
-<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\"**\", \"!**/*.test.js\", \"**/special.test.js\", \"!test\"]\n  }\n}"} />
-
-这个例子说明：
-
-1. 借助 `**` 模式，所有（子）文件夹内的所有文件都会被处理……
-2. …… 但当这些文件带有 `.test.js` 扩展名时 _除外_ ……
-3. …… 不过 `special.test.js` 这个文件 _仍然_ 会被处理……
-4. …… 但当它出现在名为 `test` 的文件夹中时 _除外_，因为该文件夹内 _没有_ 文件会被处理。
-
 <Aside type="note">
 
-用 `!test` 完全排除某个目录只在 `files.includes` 中受支持。在使用 `includes` 的其他地方（`linter.includes`、`formatter.includes` 等），你需要使用 `!/test/**` 来排除该目录。
+即使 `node_modules/` 下的文件匹配 `files.includes` 模式，Biome 也会忽略它们。
 
 </Aside>
 
-这意味着：
-
-* `src/app.js` **会** 被处理。
-* `src/app.test.js` **不会** 被处理。
-* `src/special.test.js` **会** 被处理。
-* `test/special.test.js` **不会** 被处理。
-
-请注意，无论 `files.includes` 如何设置，`node_modules/` 内的文件都会被忽略。
-
-#### 与扫描器的交互
-
-Biome 有一个 [扫描器](/internals/architecture/#scanner)，负责发现嵌套配置文件以及 `.gitignore` 文件。如果启用了 [项目域](/linter/domains/#project) 中的一条或多条规则，它还可以索引源文件。
-
-扫描器既遵循 `files.includes`，也遵循 `.gitignore` 文件中的忽略模式，但有两个例外需要注意：
-* 像 `biome.json` 和 `.gitignore` 这样的特殊文件，优先于 `files.includes` 中的任何忽略模式。
-* 如果启用了项目域中的任何规则，扫描器会索引源文件 _及其依赖_。这意味着作为 `files.includes` 一部分而被忽略的文件，仍可能被扫描器索引，只要另有被包含的文件导入了这些文件。这也意味着 `node_modules/` 内的 `.d.ts` 文件和 `package.json` 清单同样可能被索引。
-
-在遍历文件系统时，Biome 最多跟随三层深的符号链接链。更长的链会被跳过，并产生一条警告级别的诊断信息。
-
-如果你想显式强制扫描器忽略某些文件，可以使用所谓的 _强制忽略模式_。强制忽略模式看起来像普通的取反模式，但以双感叹号（`!!`）开头。
-
-例如，你可以用以下配置告诉 Biome 永远不查看任何 `dist/` 文件夹：
-
-<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\"**\", \"!!**/dist\"]\n  }\n}"} />
-
-我们建议对包含 _输出_ 文件的任何文件夹（如 `build/` 和 `dist/`）使用强制忽略语法。对于这类文件夹，索引几乎不可能带来什么好处。对于包含生成文件的文件夹，我们建议使用普通的忽略模式，以便仍能从这些文件中提取类型信息。
-
-对于嵌套的 `biome.json` 文件以及你希望显式忽略的 `.gitignore` 文件，同样必须使用强制忽略语法。
+`files.includes` 还控制[扫描器](/internals/architecture#scanner)索引哪些文件。要确保某个路径即使在项目规则需要时也永不被索引，请使用以 `!!` 开头的强制忽略模式。请见[通过配置排除文件](/configuration/configure-biome#exclude-files-via-configuration)。
 
 ### `files.ignoreUnknown`
 
-如果为 `true`，Biome 遇到它无法处理的文件时不会发出诊断信息。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"ignoreUnknown\": true\n  }\n}"} />
-
-> 默认值：`false`
+控制 Biome 是否抑制针对无法识别文件类型的诊断信息。
 
 ### `files.maxSize`
 
-源代码文件允许的最大大小，以字节计。超过此限制的文件会因性能原因被忽略。
+**类型：** `integer`<br />
+**默认值：** `1048576`
 
-> 默认值：`1048576` (1024*1024, 1MB)
+设置源代码文件的最大大小，单位为字节。出于性能原因，Biome 会跳过超过此限制的文件，并发出警告级别的诊断信息。
 
 ### `files.experimentalScannerIgnores`
 
-<Aside type="caution">
+**类型：** `string[]`
 
-此选项已被 **弃用**，并可能在未来的版本中移除。
-请改为在 `files.includes` 中使用
-[_强制忽略语法_](/reference/configuration/#interaction-with-the-scanner)。
+<Aside type="caution" title="已弃用">
+
+此选项已弃用，将在未来版本中移除。请改为在 `files.includes` 中使用[强制忽略模式](#glob-syntax-reference)，或运行 `biome migrate` 更新配置。
 
 </Aside>
 
-一个由字面路径段组成的数组，扫描器在遍历过程中会忽略这些路径。被忽略的文件不会被索引，这意味着这些文件不会出现在模块图中，也不会从中推断出类型。
+扫描器在遍历时无条件忽略的文件或目录名称列表。每个值匹配完整的路径组成部分，而不是 glob。
+
+被忽略的文件不会添加到模块图中，因此 Biome 不会从中推断类型。
 
 ## `vcs`
 
-一组用于将 Biome 与 VCS（版本控制软件）集成的属性。
+**类型：** `{ enabled?: boolean, clientKind?: "git", useIgnoreFile?: boolean, root?: string, defaultBranch?: string }`
+
+配置 Biome 如何与版本控制系统（VCS）集成。
 
 ### `vcs.enabled`
 
-Biome 是否应当与 VCS 客户端集成。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+启用或禁用版本控制集成。启用它需要设置 `vcs.clientKind`。
 
 ### `vcs.clientKind`
 
-客户端的类型。
+**类型：** `"git"`
 
-取值：
-- `"git"`
+选择版本控制客户端。仅支持 `"git"`。
 
 ### `vcs.useIgnoreFile`
 
-Biome 是否应使用项目的 VCS 忽略文件。当为 `true` 时，Biome 会忽略 VCS 忽略文件中指定的文件、Git 的本地 exclude 文件以及 `.ignore` 文件。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-此功能也支持嵌套的忽略文件。
+控制 Biome 是否应用 `.gitignore`、Git 本地 `.git/info/exclude` 以及受支持的 `.ignore` 文件中的模式，包括嵌套的忽略文件。
 
-根忽略文件产生的语义与根 [`files.includes`](/reference/configuration#filesincludes) 相同。
+根忽略文件中的模式从 `vcs.root` 解析，而嵌套忽略文件中的模式从包含该文件的目录解析。
 
 ### `vcs.root`
 
-Biome 应在其中检查 VCS 文件的文件夹。默认情况下，Biome 会使用找到 `biome.json` 的同一文件夹。
+**类型：** `string`
 
-如果你的配置文件不在 VCS 仓库的根目录，你应当在此指定到 VCS 根的路径。该路径必须相对于配置文件。这可确保 Biome 能正确找到并遵循你的 VCS 忽略文件。
+设置 Biome 查找版本控制文件的目录。相对值从当前配置文件所在目录解析，而绝对路径会直接使用。
 
-例如，如果你的 Biome 配置位于 `frontend/biome.json`，而你的 VCS 根在项目根目录，你应当像这样配置 `vcs.root`：
+当 Biome 配置不在仓库根目录时设置此选项：
 
 <Code lang="json" title="frontend/biome.json" code={"{\n  \"vcs\": {\n    \"enabled\": true,\n    \"clientKind\": \"git\",\n    \"useIgnoreFile\": true,\n    \"root\": \"../\"\n  }\n}"} />
 
-如果 Biome 找不到该配置，它会尝试使用当前工作目录。如果连当前工作目录也找不到，Biome 就不会使用 VCS 集成，并发出一条诊断信息。
+如果省略，Biome 使用当前配置文件所在目录；当没有可用的配置目录时，回退到当前工作目录。如果两个目录都不可用，Biome 会禁用 VCS 集成并发出诊断信息。
 
 ### `vcs.defaultBranch`
 
-项目的主分支。Biome 在评估发生更改的文件时会使用该分支。
+**类型：** `string`
+
+设置未提供 `--since` 时 `--changed` 使用的基准分支。如果既未设置 `vcs.defaultBranch` 也未设置 `--since`，使用 `--changed` 的命令会失败，因为 Biome 无法确定比较基准。
 
 ## `linter`
 
+**类型：** `{ enabled?: boolean, includes?: string[], domains?: object, rules?: object }`
+
+配置 Lint 以及 Biome 在选定文件上运行的规则。
+
 ### `linter.enabled`
 
-启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+启用或禁用 Linter。
 
 ### `linter.includes`
 
-要 Lint 的文件的一组 [glob 模式](#glob-syntax-reference)。
+**类型：** `string[]`
 
-下面的例子会 Lint `src` 文件夹内所有带 `.js` 扩展名的文件：
+一组 [glob 模式](#glob-syntax-reference)，用于选择要 Lint 的文件。
 
-<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"includes\": [\"src/**/*.js\"]\n  }\n}"} />
-
-`*` 用于匹配 _某个文件夹内的所有文件_，而 `**` 会 _递归地_ 匹配某个文件夹内的所有文件和子文件夹。有关 glob 的更多信息，请参阅 [glob 语法参考](#glob-syntax-reference)
-
-`includes` 还支持取反模式，也就是例外。这些是以 `!` 开头的模式，可用来指示 Biome 处理所有文件，但 _排除_ 匹配该取反模式的文件。
-
-请注意，例外按顺序处理，因此你可以为例外再设置例外。
-
-考虑下面的例子：
-
-<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"includes\": [\"**\", \"!**/*.test.js\", \"**/special.test.js\"]\n  }\n}"} />
-
-这个例子说明：
-
-1. 借助 `**` 模式，所有（子）文件夹内的所有文件都会被 Lint……
-2. …… 但当这些文件带有 `.test.js` 扩展名时 _除外_ ……
-3. …… 不过 `special.test.ts` 这个文件 _仍然_ 会被 Lint。
-
-这意味着：
-
-* `src/app.js` **会** 被 Lint。
-* `src/app.test.js` **不会** 被 Lint。
-* `src/special.test.js` **会* 被 Lint。
-
-请注意，`linter.includes` 是在 `files.includes` *之后* 应用的。这意味着任何未被 `files.includes` 匹配的文件，都无法再被 `linter.includes` 匹配。所以下面这个例子 **不起作用**：
-
-<Code lang="json5" title="biome.jsonc" code={"{\n  \"files\": {\n    \"includes\": \"src/**\"\n  },\n  \"linter\": {\n    // 这不会匹配任何文件，因为它与 `files.includes` 没有重叠：\n    \"includes\": \"scripts/**\"\n  }\n}"} />
-
-如果没有指定 `linter.includes`，所有被 [`files.includes`](#filesincludes) 匹配的文件都会被 Lint。
+如果省略，由 `files.includes` 选择的所有文件仍符合 Lint 条件。空列表（`[]`）不选择任何文件。
 
 <Aside type="note">
 
-由于一项技术限制，`linter.includes` 也无法匹配文件夹，而 `files.includes` 可以。如果你想匹配某个文件夹内的所有文件，应当在末尾显式添加 `/**`。
+此选项只能缩小 `files.includes` 选择的文件范围。
 
 </Aside>
 
+### `linter.domains`
+
+**类型：** `Record<string, "recommended" | "all" | "none">`
+
+配置与框架、库、项目级分析或类型分析相关联的规则。每个键是一个[规则域名称](/linter/domains/)，每个值是以下之一：
+
+- `"recommended"`：启用该域推荐的、不属于 nursery 的规则。
+- `"all"`：启用该域中的所有规则。
+- `"none"`：禁用该域。
+
+启用 `project` 或 `types` 域会使 Biome 扫描项目依赖。`types` 域还会启用类型感知解析。
+
 ### `linter.rules.recommended`
 
-为所有分组启用推荐规则。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+启用 Biome 推荐的、不属于 nursery 的规则。
 
-<Aside type="caution">
+<Aside type="caution" title="已弃用">
 
-此选项已被弃用。请改用 [`linter.rules.preset`](/reference/configuration#lintrulespreset)。
+此选项已弃用，将在下一个主版本中移除。请改用 [`linter.rules.preset`](#linterrulespreset)，或运行 `biome migrate` 更新配置。
 
 </Aside>
 
 ### `linter.rules.preset`
 
-它允许启用某一组特定的规则。它接受以下值：
-- `"recommended"`：启用 Biome 的推荐规则（默认）
-- `"all"`：启用所有 Lint 规则，但 nursery 规则除外。
-- `"none"`：禁用所有 Lint 规则。
+**类型：** `"recommended" | "all" | "none"`<br />
+**默认值：** `"recommended"`
+
+选择 Lint 规则的基准集合：
+
+- `"recommended"`：启用 Biome 推荐的、不属于 nursery 的规则。
+- `"all"`：启用所有不属于 nursery 的规则。
+- `"none"`：初始不启用任何规则。
+
+分组级设置和显式规则设置会覆盖此预设。因此，当预设为 `"none"` 时，仍可通过显式规则启用某条规则。
 
 ### `linter.rules.[group]`
 
-影响单个分组规则的选项。Biome 支持以下分组：
+**类型：** `"off" | "on" | "info" | "warn" | "error" | { preset?: "recommended" | "all" | "none", recommended?: boolean, [rule]?: "off" | "on" | "info" | "warn" | "error" | object }`
 
-- a11y: 专注于预防无障碍访问问题的规则。
-- complexity: 专注于检查可被简化的复杂代码的规则。
-- correctness: 检测保证有误或无用的代码的规则。
-- nursery: 仍在开发中的新规则。在稳定版本中，nursery 规则需要通过配置显式选择启用，因为它们可能仍存在 bug 或性能问题（即使它们被标记为推荐）。在 nightly 构建中它们默认启用，但由于尚不稳定，其诊断严重性可能被设置为 error 或 warning，具体取决于我们在该规则最终稳定时是否打算将其设为推荐。nursery 规则在稳定后会被提升为其他分组，也可能被移除。属于此分组的规则不受语义化版本约束。
-- performance: 发现可以让代码运行更快或总体更高效的写法的规则。
-- security: 检测潜在安全缺陷的规则。
-- style: 强制以一种一致且符合惯用方式编写代码的规则。
-- suspicious: 检测很可能有误或无用的代码的规则。
+配置一个 Lint 分组中的所有规则：
 
-每个分组可以接受一个表示严重性的字符串，或一个可逐条配置规则的对象作为值。
+- `a11y`：检测无障碍访问问题。
+- `complexity`：检测不必要的复杂代码。
+- `correctness`：检测不正确或没有实际效果的代码。
+- `nursery`：包含不稳定、需要显式启用的规则。
+- `performance`：检测可能不如现有替代方案高效的代码。
+- `security`：检测潜在的安全漏洞。
+- `style`：强制代码保持一致且符合惯用法。
+- `suspicious`：检测很可能不正确或非预期的代码。
 
-传入严重性时，你可以控制属于某个分组的所有规则所发出的严重性。
-例如，你可以将 `a11y` 分组配置为发出 information 级别的诊断信息：
+分组可以接受字符串级别或对象。字符串会为整个分组应用一个级别：
+
+- `"off"`：禁用该分组。
+- `"on"`：启用该分组，并使用每条规则的默认严重性等级。
+- `"info"`：以[信息严重性等级](/reference/diagnostics#information)启用该分组。
+- `"warn"`：以[警告严重性等级](/reference/diagnostics#warning)启用该分组。
+- `"error"`：以[错误严重性等级](/reference/diagnostics#error)启用该分组。
 
 <Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"a11y\": \"info\"\n    }\n  }\n}"} />
 
-以下是接受的值：
-- `"on"`：属于该分组的每条规则都会以该规则的默认严重性发出一条诊断信息。请参阅该规则的文档，或使用 `explain` 命令：
-    ```shell showLineNumbers=false
-    biome explain noDebugger
-    ```
-- `"off"`：属于该分组的规则都不会发出任何诊断信息。
-- `"info"`：属于该分组的所有规则都会发出 [information 严重性的诊断信息](/reference/diagnostics#information)。
-- `"warn"`：属于该分组的所有规则都会发出 [warning 严重性的诊断信息](/reference/diagnostics#warning)。
-- `"error"`：属于该分组的所有规则都会发出 [error 严重性的诊断信息](/reference/diagnostics#error)。
+### `linter.rules.[group].preset`
+
+**类型：** `"recommended" | "all" | "none"`
+
+为一个非 nursery 分组选择 Lint 规则的基准集合：
+
+- `"recommended"`：启用该分组的推荐规则。
+- `"all"`：启用该分组中的所有规则。
+- `"none"`：该分组初始不启用任何规则。
+
+显式规则设置会覆盖此分组预设，而此分组预设又会覆盖该分组的 `linter.rules.preset`。
 
 ### `linter.rules.[group].recommended`
 
-为单个分组启用推荐规则。
+**类型：** `boolean`
 
-示例：
+启用或禁用非 nursery 分组中的推荐规则。
 
-<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"enabled\": true,\n    \"rules\": {\n      \"nursery\": {\n        \"recommended\": true\n      }\n    }\n  }\n}"} />
+当同时设置这两个选项时，分组的 `preset` 设置优先。
+
+### `linter.rules.[group].[rule]`
+
+**类型：** `"off" | "on" | "info" | "warn" | "error" | { level: "off" | "on" | "info" | "warn" | "error", options?: object, fix?: "none" | "safe" | "unsafe" }`
+
+配置单条 Lint 规则。
+
+规则可以接受字符串级别或对象。字符串会为该规则应用一个级别：
+
+- `"off"`：禁用该规则。
+- `"on"`：启用该规则，并使用其默认严重性等级。
+- `"info"`：以[信息严重性等级](/reference/diagnostics#information)启用该规则。
+- `"warn"`：以[警告严重性等级](/reference/diagnostics#warning)启用该规则。
+- `"error"`：以[错误严重性等级](/reference/diagnostics#error)启用该规则。
+
+显式规则配置优先于分组级设置和预设。
+
+根据规则的不同，对象可以包含必需的 `level` 属性以及可选的 `options` 和 `fix` 属性：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"rules\": {\n      \"complexity\": {\n        \"noExcessiveCognitiveComplexity\": {\n          \"level\": \"warn\",\n          \"options\": {\n            \"maxAllowedComplexity\": 15\n          }\n        }\n      }\n    }\n  }\n}"} />
+
+<Aside type="tip">
+
+运行 `biome explain <RULE>` 以查看规则的文档和默认严重性等级。
+
+</Aside>
+
+### `linter.rules.[group].[rule].fix`
+
+**类型：** `"none" | "safe" | "unsafe"`
+
+覆盖 Biome 对规则代码修复的分类或发出方式。只有存在修复的规则才接受此属性：
+
+- `"none"`：阻止该规则发出代码修复。
+- `"safe"`：将修复标记为安全。Biome 在写入文件时可以应用它。
+- `"unsafe"`：将修复标记为不安全。只有显式启用不安全修复时，Biome 才会应用它。
+
+更改修复的分类不会改变修复本身。在将修复标记为安全之前，请先审查它。示例以及关于安全和不安全修复的详细信息，请见[配置代码修复](/guides/linter#configure-the-code-fix)。
+
+此属性也适用于 [`overrides`](#overrides) 内的规则配置。
 
 ## `assist`
 
+**类型：** `{ enabled?: boolean, includes?: string[], actions?: object }`
+
+配置 Biome 在选定文件上检查或应用的 Assist 辅助操作。
+
 ### `assist.enabled`
 
-启用 Biome 的 Assist。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+在 CLI 和编辑器集成中启用或禁用已配置的 Assist 辅助操作。
 
 ### `assist.includes`
 
-要 Lint 的文件的一组 [glob 模式](#glob-syntax-reference)。
+**类型：** `string[]`
 
-下面的例子会分析 `src` 文件夹内所有带 `.js` 扩展名的文件：
+一组 [glob 模式](#glob-syntax-reference)，用于选择可运行 Assist 辅助操作的文件。
 
-<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"includes\": [\"src/**/*.js\"]\n  }\n}"} />
-
-`*` 用于匹配 _某个文件夹内的所有文件_，而 `**` 会 _递归地_ 匹配某个文件夹内的所有文件和子文件夹。有关 glob 的更多信息，请参阅 [glob 语法参考](#glob-syntax-reference)
-
-`includes` 还支持取反模式，也就是例外。这些是以 `!` 开头的模式，可用来指示 Biome 处理所有文件，但 _排除_ 匹配该取反模式的文件。
-
-请注意，例外按顺序处理，因此你可以为例外再设置例外。
-
-考虑下面的例子：
-
-<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"includes\": [\"**\", \"!**/*.test.js\", \"**/special.test.js\"]\n  }\n}"} />
-
-这个例子说明：
-
-1. 借助 `**` 模式，所有（子）文件夹内的所有文件都会被分析……
-2. …… 但当这些文件带有 `.test.js` 扩展名时 _除外_ ……
-3. …… 不过 `special.test.ts` 这个文件 _仍然_ 会被分析。
-
-这意味着：
-
-* `src/app.js` **会** 被分析。
-* `src/app.test.js` **不会** 被分析。
-* `src/special.test.js` **会* 被分析。
-
-请注意，`assist.includes` 是在 `files.includes` *之后* 应用的。这意味着任何未被 `files.includes` 匹配的文件，都无法再被 `assist.includes` 匹配。所以下面这个例子 **不起作用**：
-
-<Code lang="json5" title="biome.jsonc" code={"{\n  \"files\": {\n    \"includes\": \"src/**\"\n  },\n  \"assist\": {\n    // 这不会匹配任何文件，因为它与 `files.includes` 没有重叠：\n    \"includes\": \"scripts/**\"\n  }\n}"} />
-
-如果没有指定 `assist.includes`，所有被 [`files.includes`](#filesincludes) 匹配的文件都会被 Lint。
+如果省略，由 `files.includes` 选择的所有文件仍可用于 Assist 辅助操作。空列表（`[]`）不选择任何文件。
 
 <Aside type="note">
 
-由于一项技术限制，`assist.includes` 也无法匹配文件夹，而 `files.includes` 可以。如果你想匹配某个文件夹内的所有文件，应当在末尾显式添加 `/**`。
+此选项只能缩小 `files.includes` 选择的文件范围。
 
 </Aside>
 
 ### `assist.actions.recommended`
 
-为所有分组启用推荐操作。
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+在所有操作分组中启用 Biome 推荐的 Assist 辅助操作。
+
+### `assist.actions.preset`
+
+**类型：** `"recommended" | "all" | "none"`<br />
+**默认值：** `"recommended"`
+
+选择 Assist 辅助操作的基准集合：
+
+- `"recommended"`：启用 Biome 推荐的操作。
+- `"all"`：启用所有操作。
+- `"none"`：初始不启用任何操作。
+
+分组预设和显式操作设置会覆盖此预设。因此，当预设为 `"none"` 时，仍可通过显式操作启用某个操作。
 
 ### `assist.actions.[group]`
 
-影响单个分组规则的选项。Biome 支持以下分组：
+**类型：** `{ preset?: "recommended" | "all" | "none", recommended?: boolean, [action]?: "on" | "off" | object }`
 
-- source: 该分组表示那些在保存时可安全应用到文档的操作。这些操作通常都是安全的，一般不会改变程序的功能。
+配置一组 Assist 辅助操作：
+
+- `source`：包含源代码级操作，例如整理导入和对支持的声明进行排序。这些操作可以作为编辑器源代码操作公开，也可以由 CLI 检查或应用。
+
+### `assist.actions.[group].preset`
+
+**类型：** `"recommended" | "all" | "none"`
+
+为一个分组选择 Assist 辅助操作的基准集合：
+
+- `"recommended"`：启用该分组的推荐操作。
+- `"all"`：启用该分组中的所有操作。
+- `"none"`：该分组初始不启用任何操作。
+
+显式操作设置会覆盖此分组预设，而此分组预设又会覆盖该分组的 `assist.actions.preset`。
 
 ### `assist.actions.[group].recommended`
 
-为单个分组启用推荐规则。
+**类型：** `boolean`
 
-示例：
+启用或禁用某个分组中的推荐操作。
 
-<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"enabled\": true,\n    \"actions\": {\n      \"source\": {\n        \"recommended\": true\n      }\n    }\n  }\n}"} />
+当同时设置这两个选项时，分组的 `preset` 设置优先。
+
+### `assist.actions.[group].[action]`
+
+**类型：** `"on" | "off" | { level: "on" | "off", options: object }`
+
+配置单个 Assist 辅助操作。
+
+操作可以接受字符串级别或对象。字符串会为该操作应用一个级别：
+
+- `"on"`：启用该操作。
+- `"off"`：禁用该操作。
+
+显式操作配置优先于分组级设置和预设。
+
+对象包含必需的 `level` 和 `options` 属性。可用选项取决于具体操作：
+
+<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"actions\": {\n      \"source\": {\n        \"useSortedKeys\": {\n          \"level\": \"on\",\n          \"options\": {\n            \"sortOrder\": \"natural\"\n          }\n        }\n      }\n    }\n  }\n}"} />
+
+每条操作支持的选项请见 [Assist 辅助操作列表](/assist/actions)。
 
 ## `formatter`
 
-这些选项适用于所有语言。下面还有针对各语言的格式化选项。
+**类型：** `{ enabled?: boolean, includes?: string[], formatWithErrors?: boolean, indentStyle?: "tab" | "space", indentWidth?: integer, lineEnding?: "lf" | "crlf" | "cr" | "auto", lineWidth?: integer, attributePosition?: "auto" | "multiline", bracketSameLine?: boolean, bracketSpacing?: boolean, delimiterSpacing?: boolean, expand?: "auto" | "always" | "never", trailingNewline?: boolean, useEditorconfig?: boolean }`
+
+为选定文件配置格式化。
 
 ### `formatter.enabled`
 
-启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+启用或禁用格式化器。
 
 ### `formatter.includes`
 
-要格式化的文件的一组 [glob 模式](#glob-syntax-reference)。
+**类型：** `string[]`
 
-下面的例子会格式化 `src` 文件夹内所有带 `.js` 扩展名的文件：
+一组 [glob 模式](#glob-syntax-reference)，用于选择要格式化的文件。
 
-<Code lang="json" title="biome.json" code={"{\n  \"formatter\": {\n    \"includes\": [\"src/**/*.js\"]\n  }\n}"} />
-
-`*` 用于匹配 _某个文件夹内的所有文件_，而 `**` 会 _递归地_ 匹配某个文件夹内的所有文件和子文件夹。有关 glob 的更多信息，请参阅 [glob 语法参考](#glob-syntax-reference)
-
-`includes` 还支持取反模式，也就是例外。这些是以 `!` 开头的模式，可用来指示 Biome 处理所有文件，但 _排除_ 匹配该取反模式的文件。
-
-请注意，例外按顺序处理，因此你可以为例外再设置例外。
-
-考虑下面的例子：
-
-<Code lang="json" title="biome.json" code={"{\n  \"formatter\": {\n    \"includes\": [\"**\", \"!**/*.test.js\", \"**/special.test.js\"]\n  }\n}"} />
-
-这个例子说明：
-
-1. 借助 `**` 模式，所有（子）文件夹内的所有文件都会被格式化……
-2. …… 但当这些文件带有 `.test.js` 扩展名时 _除外_ ……
-3. …… 不过 `special.test.ts` 这个文件 _仍然_ 会被格式化。
-
-这意味着：
-
-* `src/app.js` **会** 被格式化。
-* `src/app.test.js` **不会** 被格式化。
-* `src/special.test.js` **会** 被格式化。
-
-请注意，`formatter.includes` 是在 `files.includes` *之后* 应用的。这意味着任何未被 `files.includes` 匹配的文件，都无法再被 `formatter.includes` 匹配。所以下面这个例子 **不起作用**：
-
-<Code lang="json5" title="biome.jsonc" code={"{\n  \"files\": {\n    \"includes\": \"src/**\"\n  },\n  \"formatter\": {\n    // 这不会匹配任何文件，因为它与 `files.includes` 没有重叠：\n    \"includes\": \"scripts/**\"\n  }\n}"} />
-
-如果没有指定 `formatter.includes`，所有被 [`files.includes`](#filesincludes) 匹配的文件都会被格式化。
+如果省略，由 `files.includes` 选择的所有文件仍符合格式化条件。空列表（`[]`）不选择任何文件。
 
 <Aside type="note">
 
-由于一项技术限制，`formatter.includes` 也无法匹配文件夹，而 `files.includes` 可以。如果你想匹配某个文件夹内的所有文件，应当在末尾显式添加 `/**`。
+此选项只能缩小 `files.includes` 选择的文件范围。
 
 </Aside>
 
 ### `formatter.formatWithErrors`
 
-允许格式化带有语法错误的文档。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"formatter\": {\n    \"formatWithErrors\": true\n  }\n}"} />
-
-> 默认值：`false`
+控制 Biome 是否格式化包含语法错误的文件。
 
 ### `formatter.indentStyle`
 
-缩进的风格。可以是 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `formatter.indentWidth`
 
-缩进应当有多大。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-<Aside type="note">
+设置缩进宽度。使用 `"space"` 缩进时，这是每个缩进级别发出的空格数。使用 `"tab"` 缩进时，Biome 每个级别发出一个制表符，并在计算行宽时将此值用作制表符的显示宽度。
 
-当 `indentStyle` 设置为 `tab` 时，此属性会被忽略。
-
-</Aside>
-
-> 默认值：`2`
+接受的值范围从 `0` 到 `24`。
 
 ### `formatter.lineEnding`
 
-行尾的类型。
-- `"lf"`，仅换行符 Line Feed（`\n`），在 Linux、macOS 以及 git 仓库中常见；
-- `"crlf"`，回车符加换行符（`\r\n`），在 Windows 上常见；
-- `"cr"`，仅回车符（`\r`），极少使用。
-- `"auto"`，匹配操作系统的预期行尾风格：在 Windows 上为 CRLF（`\r\n`），在 macOS/Linux 上为 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择换行符序列：
+
+- `"lf"`：换行符（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车后跟换行（`\r\n`），常用于 Windows。
+- `"cr"`：回车（`\r`），很少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `formatter.lineWidth`
 
-单行上可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置决定代码换行位置时使用的首选最大行宽。某些内容（例如长且不可断开的字符串）仍可能超过此宽度。
+
+接受的值范围从 `1` 到 `320`。
 
 ### `formatter.attributePosition`
 
-类 HTML 语言中的属性位置风格。
-- `"auto"`，属性会被自动格式化，只有当它们满足某些条件时才会折成多行；
-- `"multiline"`，如果使用了多于 1 个属性，属性会折成多行。
+**类型：** `"auto" | "multiline"`<br />
+**默认值：** `"auto"`
 
-> 默认值：`"auto"`
+控制类似 HTML 语言中的属性位置：
+
+- `"auto"`：自动放置属性，并在需要时换行。
+- `"multiline"`：当元素有多个属性时，将每个属性放在单独一行。
+
+### `formatter.bracketSameLine`
+
+**类型：** `boolean`<br />
+**默认值：** `false`
+
+控制多行 HTML 和 JSX 开始标签中结束括号的位置。
+
+启用时，Biome 将括号放在最后一个属性行的末尾；禁用时，将其放在最后一个属性之后的单独一行。
+
+此选项也会影响自闭合 HTML 元素，但不会影响自闭合 JSX 元素。
 
 ### `formatter.bracketSpacing`
 
-选择在括号与内部值之间是否添加空格。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+控制受支持的单行结构中花括号内的空格。受影响的结构因语言而异。
 
 ### `formatter.delimiterSpacing`
 
-是否在分隔符内部插入空格（在起始分隔符之后、结束分隔符之前）。空的分隔符不受影响，且不会在起始分隔符之前添加空格。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+当支持的分隔符内容能放在一行时，控制其内侧紧邻的空格。
+
+Biome 不会在开始分隔符之前或空分隔符内添加空格。受影响的分隔符因语言而异。
 
 ### `formatter.expand`
 
-是否将数组和对象展开到多行。
-- `"auto"`，如果第一个属性带有换行，则对象字面量被格式化到多行；如果数组字面量能放进一行，则被格式化到单行。
-- `"always"`，这些字面量被格式化到多行，不论列表有多长。
-- `"never"`，如果这些字面量能放进一行，则被格式化到单行。
+**类型：** `"auto" | "always" | "never"`<br />
+**默认值：** `"auto"`
 
-格式化 `package.json` 时，除非另有配置，Biome 会使用 `always`。
+控制数组和对象是格式化为一行还是多行：
 
-> 默认值：`"auto"`
+- `"auto"`：如果第一个属性之前有换行，则以多行格式化对象；数组在能容纳时保持在一行。
+- `"always"`：将数组和对象格式化为多行。
+- `"never"`：数组和对象在能容纳时保持在一行。
+
+格式化 `package.json` 时，除非显式配置了 expand，否则 Biome 使用 `"always"`。
 
 ### `formatter.trailingNewline`
 
-是否在文件末尾添加一个结尾换行。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保留结尾换行">
 
-将此选项设置为 `false` 是 **强烈不建议的**，因为它可能给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-请自行承担禁用结尾换行的风险。
+强烈不建议将此选项设为 `false`。没有最终换行的文件可能导致与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `formatter.useEditorconfig`
 
-Biome 是否应使用 `.editorconfig` 文件来确定格式化选项。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-配置文件 `.editorconfig` 和 `biome.json` 会遵循以下规则：
+控制 Biome 是否从 `.editorconfig` 文件加载格式化器设置。Biome 目前读取 `indent_style`、`indent_size`、`end_of_line` 和 `insert_final_newline`。`biome.json` 或 `biome.jsonc` 中的设置优先。
 
-- `biome.json` 中的格式化设置始终优先于 `.editorconfig` 文件。
-- 位于 `biome.json` 文件所在层级之上的 `.editorconfig` 文件已被忽略。这是为了避免把某人主目录中的格式化设置加载到带有 `biome.json` 文件的项目中。
-- 目前不支持嵌套的 `.editorconfig` 文件。
+Biome 只加载一个 `.editorconfig`。目前不支持嵌套级联配置和 EditorConfig 的 `root` 属性。
 
-> 默认值：`false`
+## `tailwind`
+
+**类型：** `{ attributes?: string[], mergeFunctions?: string[], variantFunctions?: string[], stylesheet?: string }`
+
+配置 Biome 的 [Tailwind 规则](/linter/domains/#tailwind) 在 JavaScript 和 HTML 文件中到哪里查找 [Tailwind CSS](https://tailwindcss.com) 类，以及由哪个样式表定义项目的 Tailwind CSS 配置。
+
+<Code lang="json" title="biome.json" code={"{\n  \"tailwind\": {\n    \"attributes\": [\"class\", \"className\", \"tw\"],\n    \"mergeFunctions\": [\"clsx\", \"cn\", \"tw\"],\n    \"variantFunctions\": [\"cva\"]\n  }\n}"} />
+
+<Aside type="note" title="列表会替换默认值">
+
+设置 `attributes`、`mergeFunctions` 或 `variantFunctions` 会替换该选项的默认值。如果要在保留默认值的同时添加新名称，请把默认名称也一并列出。
+
+</Aside>
+
+### `tailwind.attributes`
+
+**类型：** `string[]`<br />
+**默认值：** `["class", "className"]`
+
+属性名称列表，这些属性的值包含 Tailwind CSS 类，例如 HTML 中的 `class` 和 JSX 中的 `className`。
+
+在 HTML 中，属性名称按不区分大小写的方式匹配。
+
+### `tailwind.mergeFunctions`
+
+**类型：** `string[]`<br />
+**默认值：** `["clsx", "tw", "twMerge", "twJoin", "cn", "cc", "cnb", "ctl"]`
+
+用于组合 Tailwind CSS 类的函数名称列表，例如 [`clsx`](https://github.com/lukeed/clsx) 和 `cn`。
+
+Biome 会检查传给这些函数的每个字符串，例如 `cn("px-2", "py-2")` 中的两个字符串，或 `` tw`px-2` `` 中的文本。传入对象时，Biome 检查其键：在 `cn({ "px-2": isActive })` 中，它检查 `"px-2"`。
+
+这些函数的属性也会被检查，因此列出 `tw` 也会覆盖 `` tw.div`px-2` `` 和 `tw.div("px-2")`。
+
+### `tailwind.variantFunctions`
+
+**类型：** `string[]`<br />
+**默认值：** `["cva", "tv"]`
+
+用对象描述组件样式的函数名称列表，例如 [`cva`](https://cva.style/) 和 [`tv`](https://www.tailwind-variants.org/)。
+
+Biome 会检查直接传给这些函数的每个字符串。在传给它们的对象中，Biome 检查以下属性下的类：
+
+- `base`、`class` 和 `className`：始终应用的类。
+- `variants`：组件每个版本对应的类，例如按钮的每种尺寸。
+- `slots`：组件每个部分对应的类，例如其图标。
+- `compoundVariants` 和 `compoundSlots`：仅检查每个条目的 `class` 和 `className`。
+
+其他属性（例如 `defaultVariants`）存放的是名称而不是类，因此 Biome 会跳过它们。例如，Biome 在这里检查 `"rounded"`、`"px-2"` 和 `"px-4"`，但不检查 `"small"`：
+
+```js
+cva("rounded", {
+  variants: {
+    size: { small: "px-2", large: "px-4" },
+  },
+  defaultVariants: { size: "small" },
+});
+```
+
+### `tailwind.stylesheet`
+
+**类型：** `string`
+
+设置定义项目 Tailwind CSS 配置的 CSS 文件，例如 `"./src/app.css"`。相对路径值从包含当前配置文件的目录开始解析。
+
+<Code lang="json" title="biome.json" code={"{\n  \"tailwind\": {\n    \"stylesheet\": \"./src/app.css\"\n  }\n}"} />
+
+Biome 会读取此文件以及它通过 `@import` 导入的本地文件中的 `@theme`、`@utility` 和 `@custom-variant` 规则，因此 Tailwind 规则能够识别自定义主题值、工具类和变体。
+
+<Code lang="css" title="src/app.css" code={"@import \"tailwindcss\";\n\n@theme {\n  --color-brand: #3b82f6;\n  --breakpoint-3xl: 120rem;\n}\n\n@utility btn-primary {\n  background-color: var(--color-brand);\n}\n\n@custom-variant theme-dark (&:where(.dark, .dark *));"} />
+
+设置此选项还会启用 [`css.parser.tailwindDirectives`](#cssparsertailwinddirectives)，除非显式设置了该选项。如果省略，Tailwind 规则只识别 Tailwind CSS 的默认配置。
+
+## `overrides`
+
+**类型：** `{ includes?: string[], formatter?: object, linter?: object, assist?: object, files?: object, plugins?: (string | object)[], javascript?: object, json?: object, css?: object, graphql?: object, grit?: object, html?: object }[]`
+
+配置每个覆盖项所选文件的设置。
+
+当多个覆盖项配置同一个单值设置时，最后一个匹配的覆盖项优先。
+
+### `overrides.<ITEM>.includes`
+
+**类型：** `string[]`
+
+一个 [glob 模式](#glob-syntax-reference) 列表，用于选择此覆盖项应用到的文件。
+
+如果省略，覆盖项应用于每个文件。空列表（`[]`）不应用于任何文件。
+
+例如，以下覆盖项更改 `scripts` 下直接存放的 JavaScript 文件的行宽：
+
+<Code lang="jsonc" title="biome.jsonc" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"scripts/*.js\"],\n      // 此对象中的设置仅应用于匹配的文件。\n      \"formatter\": {\n        \"lineWidth\": 100\n      }\n    }\n  ]\n}"} />
+
+### `overrides.<ITEM>.formatter`
+
+**类型：** `{ enabled?: boolean, formatWithErrors?: boolean, indentStyle?: "tab" | "space", indentSize?: integer, indentWidth?: integer, lineEnding?: "lf" | "crlf" | "cr" | "auto", lineWidth?: integer, attributePosition?: "auto" | "multiline", bracketSameLine?: boolean, bracketSpacing?: boolean, delimiterSpacing?: boolean, expand?: "auto" | "always" | "never", trailingCommas?: "all" | "es5" | "none", trailingNewline?: boolean }`
+
+为此覆盖项所选的文件配置格式化器设置。
+
+### `overrides.<ITEM>.linter`
+
+**类型：** `{ enabled?: boolean, domains?: object, rules?: object }`
+
+为此覆盖项所选的文件配置 Linter 设置。
+
+<Code lang="json" title="biome.json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"lib/**\"],\n      \"linter\": {\n        \"rules\": {\n          \"suspicious\": {\n            \"noDebugger\": \"off\"\n          }\n        }\n      }\n    },\n    {\n      \"includes\": [\"shims/**\"],\n      \"linter\": {\n        \"enabled\": false\n      }\n    }\n  ]\n}"} />
+
+### `overrides.<ITEM>.assist`
+
+**类型：** `{ enabled?: boolean, actions?: object }`
+
+为此覆盖项所选的文件配置 Assist 设置。
+
+### `overrides.<ITEM>.files`
+
+**类型：** `{ maxSize?: integer }`
+
+为此覆盖项所选的文件配置文件处理设置。
+
+### `overrides.<ITEM>.plugins`
+
+**类型：** `(string | { path: string, includes?: string[] })[]`
+
+为此覆盖项所选的文件添加插件。它们会在顶层插件的基础上额外运行。
+
+### `overrides.<ITEM>.javascript`
+
+**类型：** `{ parser?: object, formatter?: object, linter?: object, assist?: object, resolver?: object, globals?: string[], jsxRuntime?: "transparent" | "reactClassic", experimentalEmbeddedSnippetsEnabled?: boolean }`
+
+为此覆盖项所选的文件配置 JavaScript 专属设置。
+
+<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"quoteStyle\": \"single\"\n    }\n  },\n  \"overrides\": [\n    {\n      \"includes\": [\"lib/**\"],\n      \"javascript\": {\n        \"formatter\": {\n          \"quoteStyle\": \"double\"\n        }\n      }\n    }\n  ]\n}"} />
+
+### `overrides.<ITEM>.json`
+
+**类型：** `{ parser?: object, formatter?: object, linter?: object, assist?: object }`
+
+为此覆盖项所选的文件配置 JSON 专属设置。
+
+以下覆盖项为 `.vscode/` 下的 JSON 文件启用注释和结尾逗号：
+
+<Code lang="json" title="biome.json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\".vscode/**\"],\n      \"json\": {\n        \"parser\": {\n          \"allowComments\": true,\n          \"allowTrailingCommas\": true\n        }\n      }\n    }\n  ]\n}"} />
+
+### `overrides.<ITEM>.css`
+
+**类型：** `{ parser?: object, formatter?: object, globals?: string[], linter?: object, assist?: object }`
+
+为此覆盖项所选的文件配置 CSS 专属设置。
+
+### `overrides.<ITEM>.graphql`
+
+**类型：** `{ formatter?: object, linter?: object, assist?: object }`
+
+为此覆盖项所选的文件配置 GraphQL 专属设置。
+
+### `overrides.<ITEM>.grit`
+
+**类型：** `{ formatter?: object, linter?: object, assist?: object }`
+
+为此覆盖项所选的文件配置 GritQL 专属设置。
+
+### `overrides.<ITEM>.html`
+
+**类型：** `{ experimentalFullSupportEnabled?: boolean, parser?: object, formatter?: object, linter?: object, assist?: object }`
+
+为此覆盖项所选的文件配置 HTML 专属设置。
+
+### `overrides.<ITEM>.markdown`
+
+**类型：** `{ parser?: object, formatter?: object, linter?: object, analyzeEmbeds?: boolean }`
+
+为此覆盖项所选的文件配置 Markdown 专属设置。
+
+### `overrides.<ITEM>.yaml`
+
+**类型：** `{ formatter?: object, linter?: object }`
+
+为此覆盖项所选的文件配置 YAML 专属设置。
+
+## 语言专属选项
+
+以下各节介绍各个语言的解析器、格式化器、Linter 和 Assist 选项。
+
+<Aside type="note">
+
+语言专属设置优先于对应的全局设置。
+
+除非另有说明，否则当语言专属的对应设置被省略时，全局设置生效。
+
+</Aside>
 
 ## `javascript`
 
-这些选项仅适用于 JavaScript（以及 TypeScript）文件。
+**类型：** `{ parser?: object, formatter?: object, linter?: object, assist?: object, resolver?: object, globals?: string[], jsxRuntime?: "transparent" | "reactClassic", experimentalEmbeddedSnippetsEnabled?: boolean }`
+
+适用于 JavaScript、TypeScript、JSX、TSX 以及支持嵌入 JavaScript 的语言的选项。
 
 ### `javascript.parser.unsafeParameterDecoratorsEnabled`
 
-允许支持不安全/实验性的参数装饰器。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"parser\": {\n\t    \"unsafeParameterDecoratorsEnabled\": true\n    }\n  }\n}"} />
-
-> 默认值：`false`
+启用对类参数上装饰器的解析，例如 `method(@Decorator() value)`。此语法属于一项旧的实验性提案，可能会发生变化，因此仅在现有代码需要时才启用。
 
 ### `javascript.parser.jsxEverywhere`
 
-设置为 `true` 时，允许解析 `.js` 文件内的 JSX 语法。设置为 `false` 时，Biome 遇到 `.js` 文件内的 JSX 语法会抛出诊断信息。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"parser\": {\n      \"jsxEverywhere\": false\n    }\n  }\n}"} />
+控制 `.js`、`.mjs` 和 `.cjs` 文件是否可以包含 JSX 语法。禁用此选项会导致这些文件中的 JSX 产生诊断信息。
 
 ### `javascript.formatter.quoteStyle`
 
-表示字符串字面量时所使用的引号类型。可以是 `"single"` 或 `"double"`。
+**类型：** `"single" | "double"`<br />
+**默认值：** `"double"`
 
-> 默认值：`"double"`
+选择 JavaScript 和 TypeScript 字符串字面量首选的引号风格：
 
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"quoteStyle\": \"single\"\n    }\n  }\n}"} />
+- `"single"`：优先使用单引号。
+- `"double"`：优先使用双引号。
+
+当另一种引号能避免额外的转义时，Biome 可能会使用它。
 
 ### `javascript.formatter.jsxQuoteStyle`
 
-表示 jsx 字符串字面量时所使用的引号类型。可以是 `"single"` 或 `"double"`。
+**类型：** `"single" | "double"`<br />
+**默认值：** `"double"`
 
-> 默认值：`"double"`
+选择 JSX 属性值首选的引号风格：
 
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"jsxQuoteStyle\": \"single\"\n    }\n  }\n}"} />
+- `"single"`：优先使用单引号。
+- `"double"`：优先使用双引号。
 
 ### `javascript.formatter.quoteProperties`
 
-对象内的属性在何时应被加引号。可以是 `"asNeeded"` 或 `"preserve"`。
+**类型：** `"asNeeded" | "preserve"`<br />
+**默认值：** `"asNeeded"`
 
-> 默认值：`"asNeeded"`
+控制是否保留对象属性名两侧的引号：
 
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"quoteProperties\": \"preserve\"\n    }\n  }\n}"} />
+- `"asNeeded"`：当属性名不加引号也有效时移除引号。
+- `"preserve"`：保留输入中带引号的属性名两侧的引号。
 
 ### `javascript.formatter.trailingCommas`
 
-在多行的逗号分隔语法结构中，凡是可能之处都打印结尾逗号。可能的取值：
-- `"all"`，始终添加结尾逗号；
-- `"es5"`，仅在旧版 JavaScript 支持的地方添加结尾逗号；
-- `"none"`，从不添加结尾逗号。
+**类型：** `"all" | "es5" | "none"`<br />
+**默认值：** `"all"`
 
-> 默认值：`"all"`
+控制多行逗号分隔结构中的结尾逗号：
+
+- `"all"`：在语法允许的所有位置添加结尾逗号，包括函数参数和调用。
+- `"es5"`：仅在 ES5 支持的构造中添加，例如数组和对象字面量。不包括函数参数、函数调用和 TypeScript 类型参数。
+- `"none"`：移除结尾逗号。
 
 ### `javascript.formatter.semicolons`
 
-它配置格式化器在何处打印分号：
-- `"always"`，始终在每条语句末尾添加分号；
-- `"asNeeded"`，仅在需要之处添加分号，以防 [ASI](https://en.wikibooks.org/wiki/JavaScript/Automatic_semicolon_insertion)。
+**类型：** `"always" | "asNeeded"`<br />
+**默认值：** `"always"`
 
-> 默认值：`"always"`
+控制格式化器在何处打印分号：
 
-示例：
-
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"formatter\": {\n      \"semicolons\": \"asNeeded\"\n    }\n  }\n}"} />
+- `"always"`：在语句后打印分号。
+- `"asNeeded"`：省略分号，除非需要用它来避免自动分号插入的风险。
 
 ### `javascript.formatter.arrowParentheses`
 
-是否为箭头函数添加非必需的括号：
-- `"always"`，始终添加括号；
-- `"asNeeded"`，仅在需要时添加括号。
+**类型：** `"always" | "asNeeded"`<br />
+**默认值：** `"always"`
 
-> 默认值：`"always"`
+控制箭头函数参数两侧的括号：
+
+- `"always"`：始终打印括号。
+- `"asNeeded"`：当箭头函数只有一个参数且语法允许时，省略括号。
 
 ### `javascript.formatter.enabled`
 
-为 JavaScript（及其超语言）文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+启用或禁用 JavaScript 及其扩展语言的格式化器。
 
 ### `javascript.formatter.indentStyle`
 
-JavaScript（及其超语言）文件的缩进风格。可以是 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `javascript.formatter.indentWidth`
 
-JavaScript（及其超语言）文件的缩进应当有多大。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `javascript.formatter.lineEnding`
 
-JavaScript（及其超语言）文件的行尾类型。
-- `"lf"`，仅换行符 Line Feed（`\n`），在 Linux、macOS 以及 git 仓库中常见；
-- `"crlf"`，回车符加换行符（`\r\n`），在 Windows 上常见；
-- `"cr"`，仅回车符（`\r`），极少使用。
-- `"auto"`，匹配操作系统的预期行尾风格：在 Windows 上为 CRLF（`\r\n`），在 macOS/Linux 上为 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择行尾序列：
+
+- `"lf"`：换行符（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符后跟换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），很少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `javascript.formatter.lineWidth`
 
-在 JavaScript（及其超语言）文件中，单行上可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置首选的最大行宽，范围为 `1` 到 `320`。
 
 ### `javascript.formatter.bracketSameLine`
 
-选择多行 JSX 元素结尾的 `>` 是否应放在最后一个属性所在的那一行
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+控制多行 JSX 开始标签的结束方括号的位置。
+
+启用时，Biome 把方括号放在最后一个属性行的末尾；禁用时，放在最后一个属性之后的独立行。
+
+自闭合的 JSX 元素不受影响。
 
 ### `javascript.formatter.bracketSpacing`
 
-选择在括号与内部值之间是否添加空格。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+控制单行对象字面量花括号内的空格。
+
+禁用时 Biome 格式化为 `{value: 1}`，启用时格式化为 `{ value: 1 }`。
 
 ### `javascript.formatter.delimiterSpacing`
 
-是否在分隔符内部插入空格（在起始分隔符之后、结束分隔符之前）。空的分隔符不受影响，且不会在起始分隔符之前添加空格。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-对于 JavaScript，它影响圆括号（例如 `foo( a, b )`）、方括号（例如 `[ a, b ]`）、模板字面量插值（例如 `${ expr }`）、TypeScript 尖括号（例如 `foo< T >()`）、JSX 表达式大括号（例如 `{ value }`），以及逻辑非运算符（例如 `! x`）。
+当受支持的 JavaScript 和 TypeScript 分隔符内容能放在一行时，控制这些分隔符紧邻内侧的空格。
 
-> 默认值：`false`
+此选项影响圆括号、方括号、模板插值、TypeScript 尖括号和 JSX 表达式花括号。空分隔符保持不变。
+
+它还控制逻辑非运算符之后的空格。在逻辑非运算符链中，只有最后一个运算符后面会加一个空格。
 
 ### `javascript.formatter.attributePosition`
 
-jsx 元素中的属性位置风格。
-- `"auto"`，不强制每行一个属性。
-- `"multiline"`，强制每行一个属性。
+**类型：** `"auto" | "multiline"`<br />
+**默认值：** `"auto"`
 
-> 默认值：`"auto"`
+控制 JSX 元素中属性的放置方式：
+
+- `"auto"`：自动放置属性，并在需要时将其换行。
+- `"multiline"`：当元素有多个属性时，把每个属性单独放在一行。
 
 ### `javascript.formatter.expand`
 
-是否将数组和对象展开到多行。
-- `"auto"`，如果第一个属性带有换行，则对象字面量被格式化到多行；如果数组字面量能放进一行，则被格式化到单行。
-- `"always"`，这些字面量被格式化到多行，不论列表有多长。
-- `"never"`，如果这些字面量能放进一行，则被格式化到单行。
+**类型：** `"auto" | "always" | "never"`<br />
+**默认值：** `"auto"`
 
-> 默认值：`"auto"`
+控制数组和对象是格式化为一行还是多行：
+
+- `"auto"`：如果第一个属性带有前导换行，则将对象格式化为多行；如果数组能放在一行，则保持单行。
+- `"always"`：将数组和对象格式化为多行。
+- `"never"`：如果数组和对象能放在一行，则保持单行。
 
 ### `javascript.formatter.operatorLinebreak`
 
-在把二元表达式折成多行时，是在二元运算符之前还是之后折行。
+**类型：** `"after" | "before"`<br />
+**默认值：** `"after"`
 
-> 默认值：`"after"`。
+控制二元或逻辑表达式换行时运算符的位置：
 
-- `"after`：运算符放在表达式之后：
-
-<Code lang="js" title="file.js" code={"  if (\n    expressionOne &&\n    expressionTwo &&\n    expressionThree &&\n    expressionFour\n  ) {}"} />
-
-- `"before`：运算符放在表达式之前：
-
-<Code lang="js" title="file.js" code={"  if (\n    expressionOne\n    && expressionTwo\n    && expressionThree\n    && expressionFour\n  ) {}"} />
+- `"after"`：将运算符放在上一行末尾。
+- `"before"`：将运算符放在下一行开头。
 
 ### `javascript.formatter.trailingNewline`
 
-是否在文件末尾添加一个结尾换行。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保持结尾换行启用">
 
-将此选项设置为 `false` 是 **强烈不建议的**，因为它可能给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-请自行承担禁用结尾换行的风险。
+强烈不建议将此选项设为 `false`。文件末尾没有换行可能导致与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `javascript.globals`
 
-Biome 应当忽略的全局名称列表（分析器、Linter 等）
+**类型：** `string[]`
+
+Biome 的 JavaScript Linter 视为预定义全局绑定的额外名称列表。
+
+用于运行时、框架或外部脚本提供、但未在源文件中声明的全局变量：
 
 <Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"globals\": [\"$\", \"_\", \"externalVariable\"]\n  }\n}"} />
 
 ### `javascript.jsxRuntime`
 
-指明用于解释 JSX 的运行时或转换的类型。
+**类型：** `"transparent" | "reactClassic"`<br />
+**默认值：** `"transparent"`
 
-- `"transparent"`：表示现代或原生的 JSX 环境，不需要 Biome 做特殊处理。
-- `"reactClassic"`：表示需要 `React` 导入的经典 React 环境。对应 TypeScript 的 [`tsconfig.json`](https://www.typescriptlang.org/tsconfig#jsx) 中 `jsx` 选项的 `react` 值。
+配置 Biome 的分析器如何处理 JSX 使用的导入。此选项不会转换 JSX，也不会为你的构建工具选择运行时。
 
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"jsxRuntime\": \"reactClassic\"\n  }\n}"} />
+- `"transparent"`：用于自动 React JSX 转换、原生 JSX 环境，以及 JSX 不需要作用域内工厂导入的配置。Biome 不应用经典运行时处理。
+- `"reactClassic"`：用于经典 React JSX 转换。Biome 把 React 导入或 `tsconfig.json` 中配置的自定义 JSX 工厂导入视为 JSX 使用的运行时值。这对应于 TypeScript 的 `"jsx": "react"` 模式。
 
-有关旧版与新版 JSX 运行时的更多信息，请参阅：
-https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html
-
-> 默认值：`"transparent"`
+有关背景信息，请参阅 React 的[新 JSX 转换简介](https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html)。
 
 ### `javascript.resolver.experimentalPnpmCatalogs`
 
-启用对从默认目录和命名 pnpm 目录解析依赖的支持。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-启用后，Biome 在解析包依赖时可以使用 `pnpm-workspace.yaml` 中的 `catalog` 和 `catalogs` 条目。
+启用实验性的 pnpm 工作区目录解析，用于 Biome 读取 JavaScript 包清单时。Biome 使用 `pnpm-workspace.yaml` 中的顶层 `catalog` 和 `catalogs` 映射，解析 `dependencies`、`devDependencies` 和 `peerDependencies` 中的 `catalog:` 和 `catalog:<name>` 版本。
 
-> 默认值：`false`
+如果工作区文件缺失、不可读或无效，Biome 的行为就如同此选项被禁用。
 
 ### `javascript.linter.enabled`
 
-为 JavaScript（及其超语言）文件启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"linter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+启用或禁用 JavaScript 及其扩展语言的 Linter。
 
 ### `javascript.assist.enabled`
 
-为 JavaScript（及其超语言）文件启用 Biome 的 Assist。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"javascript\": {\n    \"assist\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+启用或禁用 JavaScript 及其扩展语言的 Assist 辅助操作。
 
 ### `javascript.experimentalEmbeddedSnippetsEnabled`
 
-启用在 JavaScript（及其超语言）文件中解析和格式化嵌入的语言片段。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+启用对嵌入在 JavaScript 和 TypeScript 模板字面量中的 CSS 和 GraphQL 片段的实验性解析、格式化、Lint、诊断和修复。
 
-<Code lang="json" code={"{\n  \"javascript\": {\n    \"experimentalEmbeddedSnippetsEnabled\": true\n  }\n}"} />
+Biome 识别 `css` 和 `styled` 模板中的 CSS，以及 `gql` 和 `graphql` 模板或调用中的 GraphQL。目前不支持包含插值的模板。
 
 ## `json`
 
-应用于 JSON 文件的选项。
+**类型：** `{ parser?: object, formatter?: object, linter?: object, assist?: object }`
+
+适用于 JSON、JSONC 以及可识别的基于 JSON 的配置文件的选项。
 
 ### `json.parser.allowComments`
 
-启用对 JSON 文件中注释的解析。
+**类型：** `boolean`
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"json\": {\n    \"parser\": {\n      \"allowComments\": true\n    }\n  }\n}"} />
+控制解析为 JSON 的文件中是否允许注释。
+
+未设置时，Biome 遵循该文件类型的默认行为。显式值会覆盖该行为，但 `biome.jsonc` 始终允许注释。
 
 ### `json.parser.allowTrailingCommas`
 
-启用对 JSON 文件中结尾逗号的解析。
+**类型：** `boolean`
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"json\": {\n    \"parser\": {\n      \"allowTrailingCommas\": true\n    }\n  }\n}"} />
+控制解析为 JSON 的文件中是否允许结尾逗号。
+
+未设置时，Biome 遵循该文件类型的默认行为。显式值会覆盖该行为，但 `biome.jsonc` 始终允许结尾逗号。
 
 ### `json.formatter.enabled`
 
-为 JSON（及其超语言）文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"json\": {\n    \"formatter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+启用或禁用 JSON 及其扩展语言的格式化器。
 
 ### `json.formatter.indentStyle`
 
-JSON（及其超语言）文件的缩进风格。可以是 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `json.formatter.indentWidth`
 
-JSON（及其超语言）文件的缩进应当有多大。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `json.formatter.lineEnding`
 
-JSON（及其超语言）文件的行尾类型。
-- `"lf"`，仅换行符 Line Feed（`\n`），在 Linux、macOS 以及 git 仓库中常见；
-- `"crlf"`，回车符加换行符（`\r\n`），在 Windows 上常见；
-- `"cr"`，仅回车符（`\r`），极少使用。
-- `"auto"`，匹配操作系统的预期行尾风格：在 Windows 上为 CRLF（`\r\n`），在 macOS/Linux 上为 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择行尾序列：
+
+- `"lf"`：换行符（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符后跟换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），很少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `json.formatter.lineWidth`
 
-在 JSON（及其超语言）文件中，单行上可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置首选的最大行宽，范围为 `1` 到 `320`。
 
 ### `json.formatter.trailingCommas`
 
-在多行的逗号分隔语法结构中，凡是可能之处都打印结尾逗号。
+**类型：** `"none" | "all"`<br />
+**默认值：** `"none"`
 
-允许的取值：
-- `"none"`：移除结尾逗号；
-- `"all"`：**保留** 结尾逗号并优先使用它。
+控制多行 JSON 数组和对象中的结尾逗号：
 
-> 默认值：`"none"`
+- `"none"`：移除结尾逗号。
+- `"all"`：在 JSON 格式化器支持的所有位置添加结尾逗号。
+
+仅对允许结尾逗号的 JSON 变体使用 `"all"`，并确保这些文件的 `json.parser.allowTrailingCommas` 已启用或能被自动检测到。
 
 ### `json.formatter.bracketSpacing`
 
-选择在括号与内部值之间是否添加空格。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+控制单行 JSON 对象花括号内的空格。
+
+禁用时 Biome 格式化为 `{"name": "Biome"}`，启用时格式化为 `{ "name": "Biome" }`。
 
 ### `json.formatter.delimiterSpacing`
 
-是否在分隔符内部插入空格（在起始分隔符之后、结束分隔符之前）。空的分隔符不受影响，且不会在起始分隔符之前添加空格。对于 JSON，它影响方括号（例如 `[ 1, 2, 3 ]`）。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+当数组能放在一行时，控制 JSON 方括号紧邻内侧的空格。
+
+禁用时 Biome 格式化为 `[1, 2, 3]`，启用时格式化为 `[ 1, 2, 3 ]`。空数组保持不变。
 
 ### `json.formatter.expand`
 
-是否将数组和对象展开到多行。
-- `"auto"`，如果第一个属性带有换行，则对象字面量被格式化到多行；如果数组字面量能放进一行，则被格式化到单行。
-- `"always"`，这些字面量被格式化到多行，不论列表有多长。
-- `"never"`，如果这些字面量能放进一行，则被格式化到单行。
+**类型：** `"auto" | "always" | "never"`<br />
+**默认值：** `"auto"`
 
-格式化 `package.json` 时，除非另有配置，Biome 会使用 `always`。
+控制数组和对象是格式化为一行还是多行：
 
-> 默认值：`"auto"`
+- `"auto"`：如果第一个属性带有前导换行，则将对象格式化为多行；如果数组能放在一行，则保持单行。
+- `"always"`：将数组和对象格式化为多行。
+- `"never"`：如果数组和对象能放在一行，则保持单行。
+
+格式化 `package.json` 时，除非显式配置了 expand，否则 Biome 使用 `"always"`。
 
 ### `json.formatter.trailingNewline`
 
-是否在文件末尾添加一个结尾换行。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保持结尾换行启用">
 
-将此选项设置为 `false` 是 **强烈不建议的**，因为它可能给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-请自行承担禁用结尾换行的风险。
+强烈不建议将此选项设为 `false`。文件末尾没有换行可能导致与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `json.linter.enabled`
 
-为 JSON（及其超语言）文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"json\": {\n    \"linter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+启用或禁用 JSON 及其扩展语言的 Linter。
 
 ### `json.assist.enabled`
 
-为 JSON（及其超语言）文件启用 Biome 的 Assist。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"json\": {\n    \"assist\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+启用或禁用 JSON 及其扩展语言的 Assist 辅助操作。
 
 ## `css`
 
-应用于 CSS 文件的选项。
+**类型：** `{ parser?: object, formatter?: object, globals?: string[], linter?: object, assist?: object }`
+
+应用于 CSS 及其扩展语言的选项。
+
+### `css.parser.allowWrongLineComments`
+
+**类型：** `boolean`<br />
+**默认值：** `false`
+
+在普通 CSS 中启用 `//` 行注释。标准 CSS 会把 `//` 当作分隔字符而非注释，而 SCSS 会独立于该选项接受 `//` 注释。
 
 ### `css.parser.cssModules`
 
-启用对 [CSS modules](https://github.com/css-modules/css-modules) 的解析。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+启用 CSS Modules 专属语法，例如 `:local`、`:global`、`composes` 和 `@value`。
+
+当此选项未设置时，Biome 会为名称以 `.module.css` 结尾的文件自动启用该语法，因此仅当 CSS Module 文件使用其他命名约定时才需要显式启用它。
 
 ### `css.parser.tailwindDirectives`
 
-<div style="display: none">tailwindDirectives, tailwind, tailwind directives, tailwind syntax</div>
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-启用对 [Tailwind](https://tailwindcss.com) 专有语法的解析，例如 `@theme`、`@utility` 和 `@apply`。
+启用对 Tailwind CSS 4.0 指令和函数的解析，包括 `@theme`、`@utility`、`@variant`、`@source` 和 `@apply`。
 
-> 默认值：`false`
+当此选项未设置时，如果设置了 [`tailwind.stylesheet`](#tailwindstylesheet)，Biome 会自动启用它。
 
 ### `css.formatter.enabled`
 
-为 CSS 文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`false`
-
-<Code lang="json" title="biome.json" code={"{\n  \"css\": {\n    \"formatter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+为 CSS 及其扩展语言启用或禁用格式化器。
 
 ### `css.formatter.indentStyle`
 
-CSS 文件的缩进风格。可以设为 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `css.formatter.indentWidth`
 
-CSS 文件的缩进宽度。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
-
-<Code lang="json" title="biome.json" code={"{\n  \"css\": {\n    \"formatter\": {\n      \"indentWidth\": 2\n    }\n  }\n}"} />
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `css.formatter.lineEnding`
 
-CSS 文件的换行类型。
-- `"lf"`，仅换行符（`\n`），常见于 Linux、macOS 以及 git 仓库内部；
-- `"crlf"`，回车符 + 换行符（`\r\n`），常见于 Windows；
-- `"cr"`，仅回车符（`\r`），极少使用；
-- `"auto"`，匹配操作系统期望的换行风格：Windows 上使用 CRLF（`\r\n`），macOS/Linux 上使用 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `css.formatter.lineWidth`
 
-CSS 文件单行可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置期望的最大行宽，范围为 `1` 到 `320`。
 
 ### `css.formatter.quoteStyle`
 
-表示字符串字面量时使用的引号类型。可以设为 `"single"` 或 `"double"`。
+**类型：** `"single" | "double"`<br />
+**默认值：** `"double"`
 
-> 默认值：`"double"`
+选择 CSS 字符串的期望引号风格：
+
+- `"single"`：优先使用单引号。
+- `"double"`：优先使用双引号。
+
+当另一种引号可以避免额外的转义时，Biome 可能会使用它。
+
+`@charset` 规则中的引号目前会保留原样。
 
 ### `css.formatter.delimiterSpacing`
 
-是否在定界符内部插入空格（起始定界符之后、闭合定界符之前）。空定界符不受影响，起始定界符之前也不会添加空格。对于 CSS，影响圆括号（例如 `rgb( 0, 0, 0 )`）和方括号（例如 `[ data-attr ]`）。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+控制 CSS 圆括号和方括号内紧邻分隔符的空格，前提是内容能放在一行内。
+
+启用后，`rgb(0, 0, 0)` 会变成 `rgb( 0, 0, 0 )`，`[data-attr]` 会变成 `[ data-attr ]`。空分隔符保持不变。
 
 ### `css.formatter.trailingNewline`
 
-是否在文件末尾添加尾部换行符。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保持结尾换行处于启用状态">
 
-**强烈不建议**将此选项设为 `false`，因为它可能会给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-禁用尾部换行的风险自负。
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
+### `css.globals`
+
+**类型：** `string[]`
+
+预留给未来的 CSS 分析器支持。此选项目前没有效果。
+
 ### `css.linter.enabled`
 
-为 CSS 文件启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"css\": {\n    \"linter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+为 CSS 启用或禁用 Linter。
 
 ### `css.assist.enabled`
 
-为 CSS 文件启用 Biome 的 Assist 辅助操作。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"css\": {\n    \"assist\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+为 CSS 启用或禁用 Assist 辅助操作。
 
 ## `graphql`
+
+**类型：** `{ formatter?: object, linter?: object, assist?: object }`
 
 应用于 GraphQL 文件的选项。
 
 ### `graphql.formatter.enabled`
 
-为 GraphQL 文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`false`
+为 GraphQL 启用或禁用格式化器。
 
 ### `graphql.formatter.indentStyle`
 
-GraphQL 文件的缩进风格。可以设为 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `graphql.formatter.indentWidth`
 
-GraphQL 文件的缩进宽度。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `graphql.formatter.lineEnding`
 
-GraphQL 文件的换行类型。
-- `"lf"`，仅换行符（`\n`），常见于 Linux、macOS 以及 git 仓库内部；
-- `"crlf"`，回车符 + 换行符（`\r\n`），常见于 Windows；
-- `"cr"`，仅回车符（`\r`），极少使用；
-- `"auto"`，匹配操作系统期望的换行风格：Windows 上使用 CRLF（`\r\n`），macOS/Linux 上使用 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `graphql.formatter.lineWidth`
 
-GraphQL 文件单行可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置期望的最大行宽，范围为 `1` 到 `320`。
 
 ### `graphql.formatter.quoteStyle`
 
-表示字符串字面量时使用的引号类型。可以设为 `"single"` 或 `"double"`。
+**类型：** `"single" | "double"`<br />
+**默认值：** `"double"`
 
-> 默认值：`"double"`
+预留给未来的格式化器支持。无论此设置如何，当前格式化器都会保留标准的双引号 GraphQL 字符串。
+
+### `graphql.formatter.bracketSpacing`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+控制单行 GraphQL 对象值大括号内的空格。
+
+禁用时，Biome 会格式化为 `{name: "Biome"}`；启用时则为 `{ name: "Biome" }`。
 
 ### `graphql.formatter.trailingNewline`
 
-是否在文件末尾添加尾部换行符。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保持结尾换行处于启用状态">
 
-**强烈不建议**将此选项设为 `false`，因为它可能会给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-禁用尾部换行的风险自负。
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `graphql.linter.enabled`
 
-为 GraphQL 文件启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+为 GraphQL 启用或禁用 Linter。
 
 ### `graphql.assist.enabled`
 
-为 GraphQL 文件启用 Biome 的 Assist 辅助操作。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`true`
+为 GraphQL 启用或禁用 Assist 辅助操作。
 
 ## `grit`
 
-应用于 Grit 文件的选项。
+**类型：** `{ formatter?: object, linter?: object, assist?: object }`
+
+应用于 GritQL 文件的选项。
 
 ### `grit.formatter.enabled`
 
-为 Grit 文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`false`
+为 GritQL 启用或禁用格式化器。
 
 ### `grit.formatter.indentStyle`
 
-Grit 文件的缩进风格。可以设为 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `grit.formatter.indentWidth`
 
-Grit 文件的缩进宽度。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `grit.formatter.lineEnding`
 
-Grit 文件的换行类型。
-- `"lf"`，仅换行符（`\n`），常见于 Linux、macOS 以及 git 仓库内部；
-- `"crlf"`，回车符 + 换行符（`\r\n`），常见于 Windows；
-- `"cr"`，仅回车符（`\r`），极少使用；
-- `"auto"`，匹配操作系统期望的换行风格：Windows 上使用 CRLF（`\r\n`），macOS/Linux 上使用 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `grit.formatter.lineWidth`
 
-Grit 文件单行可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
-
-### `grit.formatter.quoteStyle`
-
-表示字符串字面量时使用的引号类型。可以设为 `"single"` 或 `"double"`。
-
-> 默认值：`"double"`
+设置期望的最大行宽，范围为 `1` 到 `320`。
 
 ### `grit.formatter.trailingNewline`
 
-是否在文件末尾添加尾部换行符。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+<Aside type="caution" title="保持结尾换行处于启用状态">
 
-**强烈不建议**将此选项设为 `false`，因为它可能会给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
-
-禁用尾部换行的风险自负。
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `grit.linter.enabled`
 
-为 Grit 文件启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"grit\": {\n    \"linter\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+为 GritQL 启用或禁用 Linter。
 
 ### `grit.assist.enabled`
 
-为 Grit 文件启用 Biome 的 Assist 辅助操作。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
-
-<Code lang="json" title="biome.json" code={"{\n  \"grit\": {\n    \"assist\": {\n      \"enabled\": false\n    }\n  }\n}"} />
+为 GritQL 启用或禁用 Assist 辅助操作。
 
 ## `html`
 
-<Aside type="caution">
+**类型：** `{ experimentalFullSupportEnabled?: boolean, parser?: object, formatter?: object, linter?: object, assist?: object }`
 
-HTML 格式化器默认处于**禁用**状态，因为它仍是实验性功能。
-破坏性变更会被控制在最小范围，但修复项与新功能的引入仍可能改变工具的行为。
+应用于 HTML 及其扩展语言的选项。
+
+<Aside type="caution" title="实验性 HTML 支持">
+
+完整的 HTML 支持和 HTML 格式化器属于实验性功能。Biome 力求最大程度减少破坏性变更，但缺陷修复和新功能仍可能改变格式化输出或诊断信息。
 
 </Aside>
 
 ### `html.experimentalFullSupportEnabled`
 
-启用后，Biome 将对类 HTML 语言（Vue、Svelte 和 Astro 文件）提供完整支持，这些文件中嵌入式语言的解析、格式化和 Lint 行为保持一致。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-禁用后，Biome 只会从这些文件中提取 JavaScript/TypeScript 部分进行分析，忽略其余内容。
+启用 Biome 对 `.html`、`.vue`、`.svelte` 和 `.astro` 文件的实验性完整支持。在此模式下，Biome 会解析完整文档，并能够分析或格式化其标记以及受支持的嵌入式语言。
 
-<Aside type="note">
+禁用时，`.vue`、`.svelte` 和 `.astro` 文件会采用旧版处理方式，仅提取其中的 JavaScript 或 TypeScript 部分，其余内容保持不变。
 
-启用此选项只会为这些文件切换上述行为，不适用于普通 `.html` 文件。若要格式化 HTML 文件，你还需要
-启用 `html.formatter.enabled`。
+<Aside type="note" title="格式化器仍需主动启用">
+
+此选项决定这些文件的处理方式，但不会启用 HTML 格式化器。要格式化完整的 HTML、Vue、Svelte 和 Astro 文件，请将 `html.formatter.enabled` 设为 `true`。
 
 </Aside>
 
 ### `html.parser.interpolation`
 
-启用对 `.html` 文件中双花括号文本表达式（如 `{{ expression }}`）的解析。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+启用对 `.html` 文件中双花括号插值表达式的解析，例如 `{{ expression }}`。
 
 ### `html.parser.vue`
 
-启用 `.html` 文件内 Vue 专有语法的解析。由于插值语法是 Vue 语法的核心组成部分，启用此选项也会隐式启用 `html.parser.interpolation`。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-Biome 已能自动识别 `.vue` 文件，因此除非你的项目使用 `.html` 文件承载 Vue 组件，否则你可能无需启用此选项。
+启用 `.html` 文件中的 Vue 语法，例如 `v-if` 和 `v-bind`。启用此选项也会同时启用 `html.parser.interpolation`。
 
-> 默认值：`false`
+Biome 会自动识别 `.vue` 文件。仅当 `.html` 文件包含 Vue 模板语法时才需要使用此选项。它不会改变 `.vue`、`.svelte` 或 `.astro` 文件的解析方式。
 
 ### `html.formatter.enabled`
 
-为 HTML 文件启用 Biome 的格式化器。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
-
-<Aside type="note">
-
-当 HTML 格式化器不再是实验性功能时，此选项将默认启用。
-
-</Aside>
+为 HTML 及其扩展语言启用或禁用格式化器。该格式化器属于实验性功能，因此默认禁用。格式化完整的 HTML、Vue、Svelte 和 Astro 文件需要将 `html.experimentalFullSupportEnabled` 设为 `true`。
 
 ### `html.formatter.indentStyle`
 
-HTML 文件的缩进风格。可以设为 `"tab"` 或 `"space"`。
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
 
-> 默认值：`"tab"`
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
 
 ### `html.formatter.indentWidth`
 
-HTML 文件的缩进宽度。
+**类型：** `integer`<br />
+**默认值：** `2`
 
-> 默认值：`2`
+设置缩进宽度，范围为 `0` 到 `24`。
 
 ### `html.formatter.lineEnding`
 
-HTML 文件的换行类型。
-- `"lf"`，仅换行符（`\n`），常见于 Linux、macOS 以及 git 仓库内部；
-- `"crlf"`，回车符 + 换行符（`\r\n`），常见于 Windows；
-- `"cr"`，仅回车符（`\r`），极少使用；
-- `"auto"`，匹配操作系统期望的换行风格：Windows 上使用 CRLF（`\r\n`），macOS/Linux 上使用 LF（`\n`）。
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
 
-> 默认值：`"lf"`
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
 
 ### `html.formatter.lineWidth`
 
-HTML 文件单行可以书写的字符数。
+**类型：** `integer`<br />
+**默认值：** `80`
 
-> 默认值：`80`
+设置期望的最大行宽，范围为 `1` 到 `320`。
 
 ### `html.formatter.attributePosition`
 
-HTML 元素中属性的排布风格。
-- `"auto"`，属性自动格式化，仅在满足特定条件时才会拆分为多行；
-- `"multiline"`，若使用了超过 1 个属性，属性将拆分为多行。
+**类型：** `"auto" | "multiline"`<br />
+**默认值：** `"auto"`
 
-> 默认值：`"auto"`
+控制 HTML 元素中属性的放置方式：
+
+- `"auto"`：自动放置属性，并在需要时换行。
+- `"multiline"`：当元素包含多个属性时，将每个属性放在单独的一行。
 
 ### `html.formatter.bracketSameLine`
 
-多行 HTML 标签的闭合右括号是否紧贴在最后一行的行尾，而不是单独占据下一行。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-> 默认值：`false`
+控制多行 HTML 开始标签的结束括号位置。
+
+启用时，Biome 会把括号放在最后一个属性行的末尾；禁用时，括号会单独放在最后一个属性之后的一行。
+
+此选项同样影响自闭合的 HTML 元素。
 
 ### `html.formatter.whitespaceSensitivity`
 
-<div style="display: none">whitespaceSensitivity, whitespace sensitivity</div>
+**类型：** `"css" | "strict" | "ignore"`<br />
+**默认值：** `"css"`
 
-格式化 HTML（及其超集语言）时，是否考虑空白的敏感性。
+控制格式化器如何处理 HTML、Vue、Svelte 和 Astro 标记中文本及子元素周围的空白：
 
-> 默认值："css"
-
-- `"css"`：对于在浏览器用户代理样式表中默认显示样式为 "inline" 的元素，格式化器认为其空白是有意义的。
-- `"strict"`：对所有元素而言，内容首尾的空白都被视为有意义。
-
-  若存在空白，格式化器至少应保留一个空白字符。
-  否则，若不存在空白，则不应在 `>` 之后或 `<` 之前添加任何空白。换句话说，若没有空白，文本内容应紧贴标签。
-
-  文本紧贴标签的示例：
-  ```html
-  <b
-     >content</b
-  >
-  ```
-- `"ignore"`：空白被视为无意义。格式化器可以自行决定删除或添加空白。
+- `"css"`：对于浏览器默认以内联方式显示的元素，将空白视为有意义。
+- `"strict"`：对每个元素而言，开头和结尾的空白都被视为有意义。已有的空白至少保留一个字符，缺失的空白不会被添加。
+- `"ignore"`：将空白视为无意义，允许格式化器添加或删除空白。仅当空白不会影响渲染输出时才使用此项。
 
 ### `html.formatter.indentScriptAndStyle`
 
-<div style="display: none">indentScriptAndStyle, indent script, indent style</div>
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-*自 2.3 起：仅影响 `.vue` 和 `.svelte` 文件*
-
-是否对 Vue 和 Svelte 文件中 `<script>` 与 `<style>` 标签的内容进行缩进。目前不适用于普通 HTML 文件。
-
-> 默认值：`false`
-
-设为 true 时，`<script>` 和 `<style>` 标签的内容将相对标签缩进一级。
-
-<Code lang="vue" title="foo.vue" ins={3} code={"<script>\n\n  import Bar from \"./Bar.vue\";\n</script>"} />
+控制 HTML、Vue、Svelte 和 Astro 文件中 `<script>` 和 `<style>` 标签的内容是否缩进一级。
 
 ### `html.formatter.selfCloseVoidElements`
 
-<div style="display: none">selfCloseVoidElements, void elements, self closing elements</div>
+**类型：** `"never" | "always"`<br />
+**默认值：** `"never"`
 
-空元素是否应采用自闭合写法。默认为 never。
+控制 HTML 空元素（例如 `<img>` 和 `<input>`）在 `>` 之前是否包含斜杠：
 
-> 默认值：`"never"`
-
-- `"never"`：格式化器会移除空元素中的斜杠 `/`。
-- `"always"`：始终在空元素中添加斜杠 `/`。
+- `"never"`：移除斜杠，例如 `<img src="image.png">`。
+- `"always"`：添加斜杠，例如 `<img src="image.png" />`。
 
 ### `html.formatter.trailingNewline`
 
-是否在文件末尾添加尾部换行符。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认为 true。
+控制格式化后的文件是否以换行结尾。
 
-<Aside type="danger">
+与其他语言专属的结尾换行设置不同，此选项不会继承 `formatter.trailingNewline`。
 
-**强烈不建议**将此选项设为 `false`，因为它可能会给其他工具带来许多问题：
-- https://thoughtbot.com/blog/no-newline-at-end-of-file
-- https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804
-- https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files
+<Aside type="caution" title="保持结尾换行处于启用状态">
 
-禁用尾部换行的风险自负。
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
 
 </Aside>
 
 ### `html.linter.enabled`
 
-为 HTML 文件启用 Biome 的 Linter。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+为 HTML 及其扩展语言启用或禁用 Linter。
 
 ### `html.assist.enabled`
 
-为 HTML 文件启用 Biome 的 Assist 辅助操作。
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-> 默认值：`true`
+为 HTML 及其扩展语言启用或禁用 Assist 辅助操作。
 
-## `overrides`
+## `markdown`
 
-一个模式列表。
+**类型：** `{ parser?: object, formatter?: object, linter?: object }`
 
-使用该配置可以针对特定文件更改工具的行为。
+应用于 Markdown 文件的选项。
 
-当某个文件匹配到某个 override 模式时，该模式中指定的配置将覆盖顶层配置。
+### `markdown.parser.frontmatter`
 
-模式的顺序很重要。如果一个文件*可以*匹配三个模式，只会使用第一个。
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-### `overrides.<ITEM>.includes`
+启用 Markdown 文件中的 frontmatter 解析。启用后，开头的 `---` 会开启 frontmatter 块：
 
-用于应用自定义设置的文件所对应的 [glob 模式](https://en.wikipedia.org/wiki/Glob_(programming)) 列表。
+```md
+---
+title: Blog post
+description: Description
+---
+```
 
-<Code lang="jsonc" title="biome.jsonc" code={"{\n  \"overrides\": [{\n    \"includes\": [\"scripts/*.js\"],\n    // 仅应用于 includes 字段所指定文件的设置。\n  }]\n}"} />
+Biome 会将 frontmatter 作为 YAML 进行格式化和 Lint：
 
-### `overrides.<ITEM>.formatter`
+<Code lang="diff" title="file.md" code={"---\n-file:   \"Lorem ipsum\"\n+file: \"Lorem ipsum\"\n---"} />
 
-包含[顶层 formatter](#formatter)配置的选项，但不含 `ignore` 和 `include`。
+### `markdown.parser.gfm`
 
-#### 示例
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-例如，可以为 glob 路径 `generated/**` 匹配的文件修改格式化器的 `lineWidth`、`indentStyle`：
+启用 GitHub Flavored Markdown（GFM）语法，该语法增加了任务列表项、删除线和表格：
 
-<Code lang="json" title="biome.json" code={"{\n  \"formatter\": {\n    \"lineWidth\": 100\n  },\n  \"overrides\": [\n    {\n      \"includes\": [\"generated/**\"],\n      \"formatter\": {\n        \"lineWidth\": 160,\n        \"indentStyle\": \"space\"\n      }\n    }\n  ]\n}"} />
+```md
+- [ ] This is a disabled task
+- [x] This is an enabled task
 
-### `overrides.<ITEM>.linter`
+~~strikethrough~~
 
-包含[顶层 linter](#linter)配置的选项，但不含 `ignore` 和 `include`。
+| Foo   | Bar   |
+|-------|-------|
+| Lorem | Ipsum |
+```
 
-#### 示例
+### `markdown.parser.cjkFriendlyEmphasis`
 
-你可以对特定 glob 路径禁用某些规则，并对其他 glob 路径禁用 Linter：
+**类型：** `boolean`<br />
+**默认值：** `false`
 
-<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"enabled\": true,\n    \"rules\": {\n      \"recommended\": true\n    }\n  },\n  \"overrides\": [\n    {\n      \"includes\": [\"lib/**\"],\n      \"linter\": {\n        \"rules\": {\n          \"suspicious\": {\n            \"noDebugger\": \"off\"\n          }\n        }\n      }\n    },\n    {\n      \"includes\": [\"shims/**\"],\n      \"linter\": {\n        \"enabled\": false\n      }\n    }\n  ]\n}"} />
+识别直接紧邻中文、日文或韩文文本的粗体、斜体和删除线标记。
 
-### `overrides.<ITEM>.javascript`
+标准 Markdown 不会把 `**テスト。**テスト` 视为粗体文本，因为结束的 `**` 位于标点符号和字母之间，且周围没有空格。不在单词之间加空格的语言经常遇到这种情况。启用后，Biome 会遵循
+[CommonMark 对 CJK 友好的修正](https://github.com/tats-u/markdown-cjk-friendly/blob/main/specification.md)
+并将此类文本视为粗体或斜体。该选项适用于 `*`、`_` 和 `~~` 标记。
+在变体选择符（一种不可见字符，用于为它前面的字符选择字形样式）之后，Biome 会根据选择符之前的字符来判定标记。
 
-包含[顶层 javascript](#javascript)配置的选项。允许你针对特定文件覆盖 JavaScript 专属设置。
+该选项还可能改变并非紧邻中文、日文或韩文文本的标记，因为现在能够开启或结束格式的标记，可能会在同一段落、标题或表格单元格中成为另一个标记的配对。例如，标准 Markdown 会把 `**テスト。**テスト a**` 中的 `テスト a` 显示为粗体。启用该选项后，`テスト。` 会显示为粗体，而最后一个 `**` 会按原样显示。
 
-#### 示例
+格式化器和 Linter 都采用这种文档解读方式。仅当渲染 Markdown 的工具同样支持这些修正时才启用该选项。否则，Biome 会把渲染器显示为字面 `**` 的部分文本当作粗体，而格式化可能会改变渲染器的显示结果。例如，该选项会把变体选择符后面的 `__` 视为粗体标记，格式化器会将其改写为 `**`；即使渲染器原本把 `__` 按字面显示，标准 Markdown 也会把改写后的 `**` 显示为粗体。
 
-你可以更改特定文件夹中 JavaScript 文件的格式化行为：
+### `markdown.formatter.enabled`
 
-<Code lang="json" title="biome.json" code={"{\n  \"formatter\": {\n    \"lineWidth\": 120\n  },\n  \"javascript\": {\n    \"formatter\": {\n      \"quoteStyle\": \"single\"\n    }\n  },\n  \"overrides\": [\n    {\n      \"includes\": [\"lib/**\"],\n      \"javascript\": {\n        \"formatter\": {\n          \"quoteStyle\": \"double\"\n        }\n      }\n    }\n  ]\n}"} />
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-### `overrides.<ITEM>.json`
+为 Markdown 启用或禁用格式化器。
 
-包含[顶层 json](#json)配置的选项。允许你针对特定文件覆盖 JSON 专属设置。
+### `markdown.formatter.formatEmbeds`
 
-#### 示例
+**类型：** `boolean`<br />
+**默认值：** `true`
 
-你可以为特定 JSON 文件启用解析特性：
+使用代码所属语言的格式化器，格式化围栏代码块、frontmatter 和 HTML 块内部的代码。默认值为 `true`。
 
-<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"enabled\": true,\n    \"rules\": {\n      \"recommended\": true\n    }\n  },\n  \"overrides\": [\n    {\n      \"includes\": [\".vscode/**\"],\n      \"json\": {\n        \"parser\": {\n          \"allowComments\": true,\n          \"allowTrailingCommas\": true\n        }\n      }\n    }\n  ]\n}"} />
+存在语法错误的块会原样保留，Biome 仍会格式化文件的其余部分。
 
-### `overrides.<ITEM>.[language]`
+当此选项为 `false` 时，Biome 会按原样保留每个块。
 
-包含顶层语言配置的选项。允许你针对特定文件覆盖语言专属设置。
+### `markdown.formatter.indentStyle`
+
+**类型：** `"tab" | "space"`<br />
+**默认值：** `"tab"`
+
+选择缩进风格：
+
+- `"tab"`：使用制表符缩进。
+- `"space"`：使用空格缩进。
+
+### `markdown.formatter.indentWidth`
+
+**类型：** `integer`<br />
+**默认值：** `2`
+
+设置缩进宽度，范围为 `0` 到 `24`。
+
+### `markdown.formatter.lineEnding`
+
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
+
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
+
+### `markdown.formatter.lineWidth`
+
+**类型：** `integer`<br />
+**默认值：** `80`
+
+设置期望的最大行宽，范围为 `1` 到 `320`。
+
+### `markdown.formatter.proseWrap`
+
+**类型：** `"preserve" | "always" | "never"`<br />
+**默认值：** `"preserve"`
+
+控制 Biome 如何折行段落：
+
+- `"preserve"`：按原样保留每个段落的换行。
+- `"always"`：将每个段落折行，以适应配置的 `lineWidth`。
+- `"never"`：无论配置的 `lineWidth` 如何，都将每个段落合并为单行。
+
+例如，给定以下段落：
+
+<Code lang="md" title="file.md" code={"Lorem ipsum dolor sit amet, consectetur adipiscing elit."} />
+
+使用 `"always"` 且 `lineWidth` 为 `30` 时，Biome 会将该段落折行：
+
+<Code lang="md" title="file.md" code={"Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit."} />
+
+使用 `"never"` 时，Biome 会把已折行的段落合并为单行：
+
+<Code lang="diff" title="file.md" code={"-Lorem ipsum dolor sit amet,\n-consectetur adipiscing elit.\n+Lorem ipsum dolor sit amet, consectetur adipiscing elit."} />
+
+### `markdown.formatter.trailingNewline`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+控制格式化后的文件是否以换行结尾。
+
+<Aside type="caution" title="保持结尾换行处于启用状态">
+
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
+
+</Aside>
+
+### `markdown.linter.enabled`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+为 Markdown 启用或禁用 Linter。
+
+### `markdown.analyzeEmbeds`
+
+**类型：** `boolean`<br />
+**默认值：** `false`
+
+使用代码所属语言的规则和操作，对围栏代码块、frontmatter 和 HTML 块内部的代码运行 Linter 和 Assist 辅助操作。
+
+## `yaml`
+
+**类型：** `{ formatter?: object }`
+
+应用于 YAML 文件的选项。
+
+### `yaml.formatter.enabled`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+为 YAML 启用或禁用格式化器。
+
+### `yaml.formatter.indentWidth`
+
+**类型：** `integer`<br />
+**默认值：** `2`
+
+设置缩进宽度，范围为 `0` 到 `24`。
+
+### `yaml.formatter.lineEnding`
+
+**类型：** `"lf" | "crlf" | "cr" | "auto"`<br />
+**默认值：** `"lf"`
+
+选择换行符序列：
+
+- `"lf"`：换行符 Line Feed（`\n`），常用于 Linux 和 macOS。
+- `"crlf"`：回车符加换行符（`\r\n`），常用于 Windows。
+- `"cr"`：回车符（`\r`），极少使用。
+- `"auto"`：在 Windows 上使用 CRLF，在其他平台上使用 LF。
+
+### `yaml.formatter.lineWidth`
+
+**类型：** `integer`<br />
+**默认值：** `80`
+
+设置期望的最大行宽，范围为 `1` 到 `320`。
+
+### `yaml.formatter.quoteStyle`
+
+**类型：** `"single" | "double"`<br />
+**默认值：** `"double"`
+
+选择 YAML 字符串字面量的期望引号风格：
+
+- `"single"`：优先使用单引号。
+- `"double"`：优先使用双引号。
+
+当另一种引号可以避免额外的转义时，Biome 可能会使用它。
+
+### `formatter.bracketSpacing`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+控制受支持的单行结构中大括号内的空格。受影响的结构因语言而异。
+
+### `yaml.formatter.trailingNewline`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+控制格式化后的文件是否以换行结尾。
+
+<Aside type="caution" title="保持结尾换行处于启用状态">
+
+强烈不建议将此选项设为 `false`。没有末尾换行的文件可能引发与[文本处理工具](https://unix.stackexchange.com/questions/345548/how-to-cat-files-together-adding-missing-newlines-at-end-of-some-files)的[兼容性问题](https://thoughtbot.com/blog/no-newline-at-end-of-file)，并产生[令人困惑的版本控制输出](https://callmeryan.medium.com/no-newline-at-end-of-file-navigating-gits-warning-for-android-developers-af14e73dd804)。
+
+</Aside>
+
+### `yaml.linter.enabled`
+
+**类型：** `boolean`<br />
+**默认值：** `true`
+
+为 YAML 启用或禁用 Linter。
 
 ## Glob 语法参考
 
-glob 模式用于匹配文件和文件夹的路径。Biome 在 glob 中支持以下语法：
+Biome 使用 glob 模式来匹配相对于配置目录的文件和目录路径。模式区分大小写，并使用 `/` 作为路径分隔符。
 
-- `*` 匹配零个或多个字符。它不能匹配路径分隔符 `/`。
-- `**` 递归匹配目录和文件。该序列必须作为完整的路径组件使用，
-  因此 `**a` 和 `b**` 都无效，会导致报错。连续超过两个 `*` 字符的序列
-  同样无效。
-- `[...]` 匹配方括号内的任意字符。
-  也可以按 Unicode 顺序指定字符范围，例如
-  `[0-9]` 表示 0 到 9（含两端）之间的任意字符。
-- `[!...]` 是 `[...]` 的取反，即匹配**不**在方括号内的任意字符。
-- 如果整个 glob 以 `!` 开头，则为所谓的否定模式。仅当路径 _不_ 匹配该 glob 时，
-  它才会命中。否定模式不能单独使用，只能作为常规 glob 的 _例外_。
-- 判断文件是否被包含时，Biome 也会考虑其父文件夹。这意味着，如果你想
-  _包含_ 某个文件夹中的所有文件，需要使用 `/**` 后缀来匹配这些文件。但如果想
-  _忽略_ 某个文件夹中的所有文件，则无需 `/**` 后缀。我们建议忽略文件夹时
-  不带尾部的 `/**`，以避免不必要的遍历，
-  也避免 Biome 从被忽略的文件夹中加载 `biome.json` 或
-  `.gitignore` 文件的风险。
+| 语法 | 含义 | 示例 |
+| --- | --- | --- |
+| `*` | 匹配单个路径段内的字符 | `src/*.js` |
+| `**` | 匹配零个或多个完整的路径段 | `**/*.js` |
+| `{a,b}` | 匹配任意一个备选项 | `**/*.{js,ts}` |
+| `\` | 转义特殊字符，使其按字面匹配。在 JSON 配置文件中写作 `\\`。 | `file\\?.js` |
+| `!pattern` | 排除匹配的路径 | `!**/*.test.js` |
+| `!!pattern` | 在 `files.includes` 中强制忽略匹配的路径 | `!!**/dist` |
 
-一些示例：
+模式按顺序求值，最后一个匹配的模式生效。例如，以下模式包含 JavaScript 文件，排除测试文件，然后再次包含 `src/special.test.js`：
 
-- `dist/**` 匹配 `dist/` 文件夹及其内部的所有文件。
-- `!dist` 忽略 `dist/` 文件夹及其内部的所有文件。
-- `**/test/**` 匹配任意名为 `test` 的文件夹下的所有文件，无论其位于何处。
-  例如 `dist/test`、`src/test`。
-- `**/*.js` 匹配所有文件夹中以 `.js` 扩展名结尾的文件。
+```json
+["**/*.js", "!**/*.test.js", "src/special.test.js"]
+```
 
-<Aside type="caution">
+<Aside type="tip">
 
-glob 模式可以用在 Biome 配置文件中，也可以在命令行中指定。
-当你在命令行中指定 glob 时，它由你的 shell 而非 Biome 解释。不同 shell
-支持的 glob 语法可能略有差异。例如，某些 shell 不支持
-递归模式 `**`。
+请以正向模式开头，因为仅包含排除项的列表不会选择任何文件。
+
+</Aside>
+
+`files.includes` 同时适用于文件和目录，而其他 `includes` 设置只为特定功能筛选文件。这会影响目录排除的写法：
+
+| 目标 | `files.includes` | 其他 `includes` 设置 |
+| --- | --- | --- |
+| 排除根目录 `dist` | `!dist` | `!dist/**` |
+| 排除任意深度的 `dist` 目录 | `!**/dist` | `!**/dist/**` |
+| 强制忽略任意深度的 `dist` 目录 | `!!**/dist` | 不支持 |
+
+`!!` 前缀只会在 `files.includes` 中创建强制忽略模式。在其他 `includes` 设置中，它的行为与普通的 `!` 排除相同。详情请参阅[通过配置排除文件](/configuration/configure-biome#exclude-files-via-configuration)。
+
+Biome 有意采用了有限制的 glob 语法，少数预期功能并不受支持：
+
+| 语法 | 行为 |
+| --- | --- |
+| `?` | 不支持作为通配符 |
+| `[abc]` 和 `[0-9]` | 不支持字符类 |
+| `{{a,b},c}` | 不支持嵌套备选项 |
+| `a**`、`**a` 和 `***` | `**` 必须占据整个路径段 |
+| `**/**` | 不支持连续的 globstar |
+
+<Aside type="caution" title="CLI glob 取决于你的 shell">
+
+Biome 不会将 CLI 参数解释为 glob。未加引号的 glob 之所以仍然有效，可能是因为你的 shell 在 Biome 运行之前将其展开成了文件路径。
+
+shell 的支持情况各不相同，因此对于基于 glob 的选择，请优先使用 `includes` 配置。
 
 </Aside>

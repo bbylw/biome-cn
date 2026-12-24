@@ -1,0 +1,23 @@
+---
+/**
+ * 语言支持图例：与上游相同的四种状态，文案随站内中文化。
+ */
+import LanguageSupportStatus from './LanguageSupportStatus.astro';
+
+interface Props { title?: string; labels?: Record<string, string> }
+const { title = '图例', labels = {} } = Astro.props;
+const items = [
+  { id: 'supported', label: labels.supported ?? '已支持' },
+  { id: 'experimental', label: labels.experimental ?? '实验性' },
+  { id: 'inProgress', label: labels.inProgress ?? '开发中' },
+  { id: 'notStarted', label: labels.notStarted ?? '未开始' },
+] as const;
+---
+<ul class="ls-legend" aria-label={title}>
+  {items.map(it => (
+    <li>
+      <LanguageSupportStatus status={it.id} decorative={true} />
+      <span>{it.label}</span>
+    </li>
+  ))}
+</ul>

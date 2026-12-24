@@ -54,7 +54,7 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
 const jsonLdHtml = JSON.stringify(jsonLdBlocks).replace(/</g, '\\u003c');
 
 const NAV = [
-  { href: '/guides/getting-started/', label: '文档' },
+  { href: '/installation/quick-start/', label: '文档' },
   { href: '/reference/cli/', label: '命令行' },
   { href: '/reference/configuration/', label: '配置' },
   { href: '/internals/philosophy/', label: '项目理念' },
@@ -181,11 +181,11 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
           <div>
             <h2>文档</h2>
             <ul>
-              <li><a href="/guides/getting-started/">入门指南</a></li>
-              <li><a href="/guides/migrate-eslint-prettier/">从 ESLint 和 Prettier 迁移</a></li>
-              <li><a href="/formatter/">格式化器</a></li>
-              <li><a href="/linter/">Linter</a></li>
-              <li><a href="/assist/">Assist 辅助操作</a></li>
+              <li><a href="/installation/quick-start/">快速开始</a></li>
+              <li><a href="/installation/migrate-from-other-tools/">从 ESLint 和 Prettier 迁移</a></li>
+              <li><a href="/guides/formatter/">格式化器</a></li>
+              <li><a href="/guides/linter/">Linter</a></li>
+              <li><a href="/guides/assist/">Assist 辅助操作</a></li>
             </ul>
           </div>
           <div>
@@ -194,8 +194,8 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
               <li><a href="/reference/cli/">命令行接口</a></li>
               <li><a href="/reference/configuration/">配置选项</a></li>
               <li><a href="/reference/diagnostics/">诊断信息</a></li>
-              <li><a href="/editors/introduction/">编辑器集成</a></li>
-              <li><a href="/recipes/continuous-integration/">持续集成配方</a></li>
+              <li><a href="/configuration/editors/">编辑器集成</a></li>
+              <li><a href="/configuration/continuous-integration/">持续集成</a></li>
             </ul>
           </div>
           <div>
@@ -212,7 +212,7 @@ const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
         <div class="footer__bar">
           <span>本站是社区中文站，与 Biome 团队无隶属关系。</span>
           <span>正文译自 <a href="https://github.com/biomejs/website" rel="noopener">biomejs/website</a>，按 MIT 与 Apache-2.0 许可使用。</span>
-          <span>译文基于 Biome 2.5.13 的官方文档。</span>
+          <span>译文基于 Biome 2.6.12 的官方文档。</span>
         </div>
       </div>
     </footer>

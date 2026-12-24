@@ -1,0 +1,198 @@
+---
+title: 与你的 VCS 集成
+description: 让 Biome 跳过你的 VCS 忽略的文件，仅检查你更改或暂存的文件，并在 Git 钩子中运行 Biome。
+anchors: ["use-the-ignore-file","process-only-changed-files","process-only-staged-files","run-biome-in-git-hooks","write-your-own-hook","lefthook","husky","lint-staged","git-format-staged","pre-commit"]
+toc: [{"level":2,"text":"使用忽略文件","id":"use-the-ignore-file"},{"level":2,"text":"仅处理已更改的文件","id":"process-only-changed-files"},{"level":2,"text":"仅处理已暂存的文件","id":"process-only-staged-files"},{"level":2,"text":"在 Git 钩子中运行 Biome","id":"run-biome-in-git-hooks"},{"level":3,"text":"编写你自己的钩子","id":"write-your-own-hook"},{"level":3,"text":"Lefthook","id":"lefthook"},{"level":3,"text":"Husky","id":"husky"},{"level":3,"text":"pre-commit","id":"pre-commit"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+import Steps from "@/components/mdx/Steps.astro";
+
+VCS（版本控制系统）集成为 Biome 提供只有 VCS 才能提供的**额外**功能，例如读取你的忽略文件以及找出你更改过的文件。Biome 仅支持 Git，并且该集成需要**主动启用**。
+
+要启用该集成，请在 Biome 配置文件中设置 [`vcs.enabled`](/reference/configuration#vcsenabled) 和 [`vcs.clientKind`](/reference/configuration#vcsclientkind)：
+
+<Code lang="json" title="biome.json" code={"{\n  \"vcs\": {\n    \"enabled\": true,\n    \"clientKind\": \"git\"\n  }\n}"} />
+
+该配置本身不会改变**任何内容**。请按照以下小节的说明，主动启用你需要的功能。
+
+## 使用忽略文件
+
+启用 `vcs.useIgnoreFile`，让 Biome 忽略项目的 VCS 忽略文件以及 `.ignore` 文件中列出的所有文件和目录。
+
+对于 Git 仓库，Biome 会读取 `.gitignore` 文件和位于 `.git/info/exclude` 的 Git 本地排除文件。在关联的工作树（linked worktrees）中，Biome 会从公共 Git 目录读取 `.git/info/exclude`，与 Git 自身的行为一致。
+
+<Code lang="json" title="biome.json" ins="5" code={"{\n  \"vcs\": {\n    \"enabled\": true,\n    \"clientKind\": \"git\",\n    \"useIgnoreFile\": true\n  }\n}"} />
+
+## 仅处理已更改的文件
+
+`--changed` 选项**仅**处理从一个修订版本到另一个修订版本之间发生**更改**的文件。它仅在 CLI 中可用。
+
+首先，在配置文件的 `vcs.defaultBranch` 字段中设置默认分支：
+
+<Code lang="json" title="biome.json" ins="6" code={"{\n  \"vcs\": {\n    \"enabled\": true,\n    \"clientKind\": \"git\",\n    \"useIgnoreFile\": true,\n    \"defaultBranch\": \"main\"\n  }\n}"} />
+
+然后，在命令中添加 `--changed` 选项。Biome 会向 VCS 询问 `main` 分支与你当前修订版本之间有哪些文件发生更改，并仅处理这些文件：
+
+<PackageManagerBiomeCommand command="check --changed" />
+
+`--changed` 仅比较已提交的更改。它不包含已暂存或未暂存的更改，因此适用于持续集成（CI）。如果要在本地提交前检查更改，请改用[仅处理已暂存的文件](#process-only-staged-files)。
+
+<Aside type="caution">
+
+Biome 不检查代码中实际改动了什么，因此哪怕只是向文件添加空格或换行，也会将其标记为“已更改”。
+
+`--changed` 同时作用于格式化器和 Linter。Biome 仅处理存在差异的文件，不会检查从这些文件导入的下游文件。如果你在某个文件中更改了导出的类型，可能仍需要运行一次完整的 Lint，以捕获其他文件中的相关错误。
+
+</Aside>
+
+要与另一个分支比较，请使用 `--since` 选项。它会**优先于** `vcs.defaultBranch`。例如，要针对 `next` 分支检查你的更改：
+
+<PackageManagerBiomeCommand command="check --changed --since=next" />
+
+## 仅处理已暂存的文件
+
+在提交更改之前，你可以检查已添加到索引的文件（也称为已暂存文件）的格式化和 Lint，而无需在整个项目上运行 Biome。
+
+要仅处理你即将提交的文件，请向命令传入 `--staged` 选项：
+
+<PackageManagerBiomeCommand command="check --staged" />
+
+如果要同时格式化、Lint、整理导入并应用安全修复，请添加 `--write`：
+
+<PackageManagerBiomeCommand command="check --write --staged" />
+
+`--staged` 选项在 `ci` 命令中不可用，因为你在 CI 期间通常不会提交更改。要在每次提交前运行它，请[使用 Git 钩子](#run-biome-in-git-hooks)。
+
+## 在 Git 钩子中运行 Biome
+
+[Git 钩子](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks)会在 Git 命令运行期间执行脚本，例如在提交或推送前对你暂存的文件进行格式化和 Lint。你可以自己编写钩子脚本，也可以从常见的钩子管理器中调用 Biome。
+
+本节中的大多数示例还会传入两个标志：
+
+- `--files-ignore-unknown=true` 跳过 Biome 不支持的文件，因此钩子能够处理 Biome 当前及后续版本支持的所有文件类型。
+- `--no-errors-on-unmatched` 在未处理任何文件时阻止报错，例如当你仅暂存了 Biome 忽略的文件时。
+
+### 编写你自己的钩子
+
+Shell 脚本在不同平台上的行为可能不同，因此使用 [Lefthook](#lefthook) 或 [pre-commit](#pre-commit) 这类专用工具更可靠。
+
+要在每次提交前检查已暂存的文件，请将该脚本保存为 `.git/hooks/pre-commit`：
+
+<Code lang="shell" title=".git/hooks/pre-commit" code={"#!/bin/sh\nset -eu\n\nnpx @biomejs/biome check --staged --files-ignore-unknown=true --no-errors-on-unmatched"} />
+
+如果还要应用安全修复并暂存它们：
+
+<Code lang="shell" title=".git/hooks/pre-commit" code={"#!/bin/sh\nset -eu\n\nif git status --short | grep --quiet '^MM'; then\n  printf '%s\\n' \"ERROR: Some staged files have unstaged changes\" >&2\n  exit 1;\nfi\n\nnpx @biomejs/biome check --write --staged --files-ignore-unknown=true --no-errors-on-unmatched\n\ngit update-index --again"} />
+
+如果已暂存的文件同时还有未暂存的更改，该钩子会失败，因为 `git update-index --again` 会将这些更改连同修复一起暂存。
+
+### Lefthook
+
+[Lefthook](https://github.com/evilmartians/lefthook) 是一个快速、跨平台且无依赖的钩子管理器。
+
+<Steps>
+  1. [安装 Lefthook](https://github.com/evilmartians/lefthook#install)，例如通过 npm。
+
+  2. 在你的 Git 仓库根目录创建 `lefthook.yml`。此配置会在每次提交前检查格式化和 Lint：
+
+     
+     <Code lang="yaml" title="lefthook.yml" code={"pre-commit:\n  commands:\n    check:\n      run: npx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}"} />
+     
+
+  3. 运行 `lefthook install` 来设置钩子。
+</Steps>
+
+要在每次提交前格式化、Lint 并应用安全修复，请添加 `--write`。此时，`stage_fixed: true` 会将修复后的文件重新添加到暂存区：
+
+<Code lang="yaml" title="lefthook.yml" ins="--write, 5" code={"pre-commit:\n  commands:\n    check:\n      run: npx @biomejs/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}\n      stage_fixed: true"} />
+
+如果改为在每次推送前检查格式化和 Lint，请使用 `pre-push` 钩子和 `{push_files}` 占位符：
+
+<Code lang="yaml" title="lefthook.yml" code={"pre-push:\n  commands:\n    check:\n      run: npx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true {push_files}"} />
+
+要仅处理部分文件，请向命令添加 Lefthook 的 `glob`，例如 `glob: "*.{js,ts,jsx,tsx}"`。此时你不需要 `--files-ignore-unknown=true`。
+
+<Aside type="note" title="输出中的原始转义序列">
+
+如果你使用的 Lefthook 版本早于 `v2.1.6`，并且在终端中看到原始 ANSI 转义序列，请升级 Lefthook、配置 Lefthook 的颜色或设置 `NO_COLOR`。你也可以向 Biome 传入 `--colors=off`。
+
+</Aside>
+
+### Husky
+
+[Husky](https://github.com/typicode/husky) 是 JavaScript 生态中广泛使用的钩子管理器。Husky 不会隐藏未暂存的更改，也无法提供已暂存文件的列表，因此常与 [lint-staged](#lint-staged) 或 [git-format-staged](#git-format-staged) 一起使用。
+
+如果你的项目包含 `package.json`，可以通过 `scripts.prepare` 在每次安装依赖包时设置 Husky 钩子：
+
+<Code lang="json" title="package.json" code={"{\n  \"scripts\": {\n    \"prepare\": \"husky\"\n  }\n}"} />
+
+#### lint-staged
+
+[lint-staged](https://github.com/lint-staged/lint-staged) 对已暂存的文件运行命令，是 JavaScript 生态中最常用的工具之一。
+
+<Steps>
+  1. 添加以下 Husky 钩子：
+
+     
+     <Code lang="shell" title=".husky/pre-commit" code={"lint-staged"} />
+     
+
+  2. 在 `package.json` 中配置 lint-staged。此配置会格式化、Lint、整理导入，并对 Biome 支持的每个已暂存文件应用安全修复：
+
+     
+     <Code lang="json" title="package.json" code={"{\n  \"lint-staged\": {\n    \"*\": [\n      \"biome check --write --no-errors-on-unmatched --files-ignore-unknown=true\"\n    ]\n  }\n}"} />
+     
+</Steps>
+
+lint-staged 会运行数组中的每个命令，因此每一项都会增加一个步骤，而不是提供备选方案。要改变钩子的行为，请调整命令：
+
+- 移除 `--write`，仅报告格式化和 Lint 问题，而不更改文件。
+- 添加 `--unsafe`，同时应用不安全修复。
+- 添加 `--assist-enabled=false`，在格式化和应用安全修复时不运行 Assist 辅助操作（例如整理导入）。
+- 使用 `biome format --write` 仅进行格式化，或使用 `biome lint --write` 仅进行 Lint 并应用安全修复。
+- 将 `"*"` 替换为 `"*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,css}"` 这样的 glob 模式，以仅处理部分文件。此时你不需要 `--files-ignore-unknown=true`。
+
+请在每个命令中保留 `--no-errors-on-unmatched`，这样在未处理任何文件时钩子不会失败。
+
+#### git-format-staged
+
+与 Lefthook、pre-commit 和 lint-staged 不同，[git-format-staged](https://github.com/hallettj/git-format-staged) 内部不使用 `git stash`。这避免了未暂存的更改与更新后的已暂存更改发生冲突时需要人工介入。请参阅 [git-format-staged 与其他工具的对比](https://github.com/hallettj/git-format-staged#comparisons-to-similar-utilities)。
+
+要在每次提交前检查格式化和 Lint：
+
+<Code lang="shell" title=".husky/pre-commit" code={"git-format-staged --formatter 'biome check --files-ignore-unknown=true --no-errors-on-unmatched --stdin-file-path=\"{}\"' '*'"} />
+
+要在每次提交前格式化、Lint 并应用安全修复：
+
+<Code lang="shell" title=".husky/pre-commit" code={"git-format-staged --formatter 'biome check --write --files-ignore-unknown=true --no-errors-on-unmatched --stdin-file-path=\"{}\"' '*'"} />
+
+### pre-commit
+
+[pre-commit](https://pre-commit.com/) 是适用于任何语言项目的钩子管理器。Biome 在 [biomejs/pre-commit](https://github.com/biomejs/pre-commit) 仓库中提供四个钩子：
+
+| 钩子 ID | 描述 |
+| --- | --- |
+| `biome-ci` | 检查格式化、导入排序和 Lint 规则。 |
+| `biome-check` | 对已提交的文件进行格式化、整理导入、Lint 并应用安全修复。 |
+| `biome-format` | 格式化已提交的文件。 |
+| `biome-lint` | 对已提交的文件进行 Lint 并应用安全修复。 |
+
+<Steps>
+  1. [安装 pre-commit](https://pre-commit.com/index.html#install)。
+
+  2. 在你的项目根目录创建 `.pre-commit-config.yaml`。此配置使用 `biome-check` 钩子，每次运行 `git commit` 时都会执行 `biome check --write`：
+
+     <Code title=".pre-commit-config.yaml" lang="yaml" code={"repos:\n  - repo: https://github.com/biomejs/pre-commit\n    rev: \"v2.6.12\"\n    hooks:\n      - id: biome-check"} />
+
+     该仓库的每个标签都会安装版本号相同的 Biome 版本。要升级到最新版本，请运行 `pre-commit autoupdate`。
+
+  3. 在你的仓库中运行 `pre-commit install`。
+</Steps>
+
+如果你的项目已经将 Biome 作为 npm 包安装，那么每次升级 Biome 时都必须同时更新 `package.json` 和 `.pre-commit-config.yaml`。为避免这种情况，请改用[本地钩子](https://pre-commit.com/index.html#repository-local-hooks)，而不是 Biome 提供的钩子。例如，如果你使用 npm：
+
+<Code lang="yaml" title=".pre-commit-config.yaml" code={"repos:\n  - repo: local\n    hooks:\n      - id: local-biome-check\n        name: biome check\n        entry: npx @biomejs/biome check --write --files-ignore-unknown=true --no-errors-on-unmatched\n        language: system\n        types: [text]\n        files: \"\\\\.(jsx?|tsx?|c(js|ts)|m(js|ts)|d\\\\.(ts|cts|mts)|jsonc?|css)$\""} />
+
+`files` 选项是可选的，因为 `--files-ignore-unknown=true` 已经让 Biome 跳过它不支持的文件。

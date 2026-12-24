@@ -1,0 +1,107 @@
+---
+title: Assist 辅助操作
+description: 使用 Biome 的 Assist 辅助操作自动排序导入、键和属性。
+anchors: ["apply-assist-actions","sort-imports","configure-assist-actions","enable-an-action","disable-an-action","action-options","apply-actions-differently-to-some-files","apply-actions-to-only-some-files","disable-assist-actions","skip-an-action-in-part-of-a-file","coming-from-other-tools"]
+toc: [{"level":2,"text":"应用 Assist 辅助操作","id":"apply-assist-actions"},{"level":2,"text":"排序导入","id":"sort-imports"},{"level":2,"text":"配置 Assist 辅助操作","id":"configure-assist-actions"},{"level":3,"text":"启用操作","id":"enable-an-action"},{"level":3,"text":"停用操作","id":"disable-an-action"},{"level":3,"text":"操作选项","id":"action-options"},{"level":3,"text":"对部分文件采用不同的操作配置","id":"apply-actions-differently-to-some-files"},{"level":3,"text":"只对部分文件应用操作","id":"apply-actions-to-only-some-files"},{"level":3,"text":"禁用 Assist 辅助操作","id":"disable-assist-actions"},{"level":2,"text":"在文件的部分区域跳过操作","id":"skip-an-action-in-part-of-a-file"},{"level":2,"text":"从其他工具迁移","id":"coming-from-other-tools"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+Assist 辅助操作可以让代码更整洁，例如排序导入或对象的键。与 Lint 规则不同，它们不查找缺陷或不良实践：每个操作都附带修复，而且该修复可以安全应用。Biome 共有 **13** 个 Assist 辅助操作。
+
+## 应用 Assist 辅助操作
+
+`biome check` 会报告已启用的操作将改动的代码，如果发现任何此类代码就会失败。加上 `--write` 即可应用这些操作：
+
+<PackageManagerBiomeCommand command="check --write" />
+
+如果只想应用 Assist 辅助操作，而不进行格式化或 Lint，可以在该次运行中禁用其他工具：
+
+<PackageManagerBiomeCommand command="check --write --formatter-enabled=false --linter-enabled=false" />
+
+如果希望在主动要求时才应用 Assist 辅助操作，并且未应用时不失败，请传入 `--enforce-assist=false`：
+
+<PackageManagerBiomeCommand command="check --enforce-assist=false" />
+
+有关 `check` 命令的每个选项，请参阅 [CLI 参考](/reference/cli#biome-check)。
+
+<Aside type="tip" title="保存时应用操作">
+
+Assist 辅助操作在编辑器中效果最好，因为每次保存时都可以运行。要在保存时排序导入，请参阅[配置编辑器](/configuration/editors)。
+
+其他操作也以相同方式通过各自的代码操作工作，你可以在每个操作的文档页面找到对应的代码操作，例如 [`useSortedKeys`](/assist/actions/use-sorted-keys) 的 `source.action.useSortedKeys.biome`。
+
+</Aside>
+
+## 排序导入
+
+最常见的 Assist 辅助操作是 [`organizeImports`](/assist/actions/organize-imports)。它默认启用，并且会：
+
+- 按导入和导出来源的“距离”排序，从 URL 和包到相对路径。
+- 合并来自同一模块的导入。
+- 排序每个导入内部的名称。
+
+<Code lang="ts" title="example.ts" code={"// 之前\nimport { b, a } from \"./utils\";\nimport fs from \"node:fs\";\nimport { c } from \"./utils\";\nimport React from \"react\";\n\n// 之后\nimport fs from \"node:fs\";\nimport React from \"react\";\nimport { a, b, c } from \"./utils\";"} />
+
+Biome 绝不会把导入移到其他代码之后。被其他语句分隔的导入，或被注释加上空行分隔的导入，会分开排序；但单独的空行不会拆分它们。要自定义顺序，例如把你自己的包放到单独的分组中，请参阅 [`organizeImports`](/assist/actions/organize-imports) 的选项。
+
+## 配置 Assist 辅助操作
+
+Assist 辅助操作在 `biome.json` 文件的 `assist.actions` 下配置，分组方式与 [Assist 辅助操作列表](/assist/actions) 中一致。目前所有操作都属于 `source` 分组。
+
+### 启用操作
+
+有些操作（例如 `organizeImports`）默认启用。将操作设为 `"on"` 即可启用：
+
+<Code lang="json" title="biome.json" ins="5" code={"{\n  \"assist\": {\n    \"actions\": {\n      \"source\": {\n        \"useSortedKeys\": \"on\"\n      }\n    }\n  }\n}"} />
+
+### 停用操作
+
+将操作设为 `"off"` 即可停用：
+
+<Code lang="json" title="biome.json" ins="5" code={"{\n  \"assist\": {\n    \"actions\": {\n      \"source\": {\n        \"organizeImports\": \"off\"\n      }\n    }\n  }\n}"} />
+
+### 操作选项
+
+有些操作接受选项。要设置选项，请把 `"on"` 替换为一个包含 `level` 和 `options` 字段的对象：
+
+<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"actions\": {\n      \"source\": {\n        \"useSortedKeys\": {\n          \"level\": \"on\",\n          \"options\": {\n            \"sortOrder\": \"lexicographic\"\n          }\n        }\n      }\n    }\n  }\n}"} />
+
+每个操作的文档页面都会列出它支持的选项。
+
+### 对部分文件采用不同的操作配置
+
+要为部分文件配置不同的操作，请使用 [`overrides`](/configuration/configure-biome#use-different-settings-for-some-files)。例如，加载 polyfill 的文件可能需要让导入保持原始顺序：
+
+<Code lang="json" title="biome.json" code={"{\n  \"overrides\": [\n    {\n      \"includes\": [\"src/polyfills.ts\"],\n      \"assist\": {\n        \"actions\": {\n          \"source\": {\n            \"organizeImports\": \"off\"\n          }\n        }\n      }\n    }\n  ]\n}"} />
+
+### 只对部分文件应用操作
+
+要跳过你不希望改动的文件（例如生成的代码），请用 [`assist.includes`](/reference/configuration#assistincludes) 排除它们：
+
+<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"includes\": [\"**\", \"!**/generated/**\"]\n  }\n}"} />
+
+格式化器和 Linter 仍会处理这些文件。如果要从所有工具中排除某个文件，请改用 [`files.includes`](/reference/configuration#filesincludes)。
+
+### 禁用 Assist 辅助操作
+
+如果另一个工具已经在排序你的导入（例如 ESLint 或 Prettier 插件），并且你暂时想保留它，请通过 [`assist.enabled`](/reference/configuration#assistenabled) 禁用 Assist 辅助操作：
+
+<Code lang="json" title="biome.json" code={"{\n  \"assist\": {\n    \"enabled\": false\n  }\n}"} />
+
+此后 Biome 将停止应用 Assist 辅助操作，CLI 和编辑器中都一样，而格式化器和 Linter 会继续工作。
+
+## 在文件的部分区域跳过操作
+
+如果某个操作不应作用于某些代码，例如键按特定视觉顺序排列的对象，请在其上方添加抑制注释：
+
+<Code lang="js" title="example.js" ins="1" code={"// biome-ignore assist/source/useSortedKeys: 键按照视觉顺序排列\nconst layout = { top: 0, right: 0, bottom: 0, left: 0 };"} />
+
+[抑制列表](/guides/suppressions)指南介绍了编写这些注释的所有方式。
+
+## 从其他工具迁移
+
+Assist 辅助操作替代了其他工具中排序代码的规则，例如 ESLint 的 `sort-imports` 和 `sort-keys`，或 `eslint-plugin-import` 与 `eslint-plugin-perfectionist` 的导入排序规则。要找到替代你所使用规则的操作，请查看[操作来源](/assist/actions#action-sources)。
+
+切换时，请关闭原有工具中的该规则，以免两个工具以不同方式重排同一段代码。

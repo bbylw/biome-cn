@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
 
 const QUICK = [
-  { href: '/guides/getting-started/', k: '入门指南', p: '安装、生成配置、跑第一条命令' },
+  { href: '/installation/quick-start/', k: '快速开始', p: '安装、生成配置、跑第一条命令' },
   { href: '/reference/cli/', k: '命令行接口', p: '命令与选项全表' },
   { href: '/reference/configuration/', k: '配置选项', p: 'biome.json 的每一项' },
-  { href: '/linter/', k: 'Linter', p: '规则分组与修复方式' },
+  { href: '/guides/linter/', k: 'Linter', p: '规则分组与修复方式' },
 ];
 ---
 <Base title="页面不存在 · Biome" path="/404/" noindex>
@@ -14,9 +14,9 @@ const QUICK = [
     <div class="wrap nf__in">
       <div class="nf__mark" aria-hidden="true"><Brand size={54} tone="ink" /></div>
       <h1>这个路径下没有文档</h1>
-      <p class="nf__p">链接可能过期，或者你要找的是规则详情页。规则说明目前以上方英文站为准，站内提供规则来源对照表。</p>
+      <p class="nf__p">链接可能过期，或者你要找的是规则详情页。逐条规则的说明目前以上方英文站为准，站内提供规则分组与领域说明。</p>
       <div class="nf__cta">
-        <a class="btn btn--primary" href="/guides/getting-started/">从入门指南开始</a>
+        <a class="btn btn--primary" href="/installation/quick-start/">从快速开始</a>
         <a class="btn btn--ghost" href="https://biomejs.dev/linter/rules/" rel="noopener">查规则详情页</a>
       </div>
       <ul class="nf__list">

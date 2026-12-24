@@ -1,8 +1,8 @@
 ---
 title: CLI
 description: Biome CLI 中可用的命令、参数和选项。
-anchors: ["commands","biome-version","biome-upgrade","biome-rage","--daemon-logs","--formatter","--linter","biome-start","biome-stop","biome-check","--write---fix","--unsafe","--formatter-enabledtruefalse","--linter-enabledtruefalse","--assist-enabledtruefalse","--enforce-assisttruefalse","--profile-rules","--stdin-file-pathpath","--staged","--changed","--sinceref","--onlygroupruledomainactionplugin","--skipgroupruledomainactionplugin","--watch","biome-lint","--write---fix-2","--unsafe-2","--suppress","--reasonstring","--onlygroupruledomainplugin","--skipgroupruledomainplugin","--stdin-file-pathpath-2","--staged-2","--changed-2","--sinceref-2","--profile-rules-2","--watch-2","biome-format","--stdin-file-pathpath-3","--write---fix-3","--staged-3","--changed-3","--sinceref-3","--watch-3","biome-ci","--formatter-enabledtruefalse-2","--linter-enabledtruefalse-2","--assist-enabledtruefalse-2","--enforce-assisttruefalse-2","--changed-4","--sinceref-4","--threadsnumber","--onlygroupruledomainactionplugin-2","--skipgroupruledomainactionplugin-2","biome-init","--jsonc","biome-lsp-proxy","biome-migrate","--write---fix-4","biome-migrate-prettier","biome-migrate-eslint","biome-search","-l---languagecssjavascriptjson","biome-explain","biome-clean","global-flags","-h---help","-v---version","--colorsoffforce","--use-server","--verbose","--config-pathpath","--max-diagnosticsnonenumber","--skip-parse-errors","--no-errors-on-unmatched","--error-on-warnings","--diagnostic-levelinfowarnerror","--reporterformat","--reporter-filepath","shared-flags","daemon-server-flags","--watcher-kindpollingrecommendednone","--watcher-polling-intervalnumber","json-parser-flags","--json-parse-allow-commentstruefalse","--json-parse-allow-trailing-commastruefalse","configuration-flags","--vcs-enabledtruefalse","--vcs-client-kindgit","--vcs-use-ignore-filetruefalse","--vcs-rootpath","--vcs-default-branchbranch","--files-max-sizenumber","--files-ignore-unknowntruefalse","--format-with-errorstruefalse","--indent-styletabspace","--indent-widthnumber","--line-endinglfcrlfcrauto","--line-widthnumber","--attribute-positionmultilineauto","--bracket-same-linetruefalse","--bracket-spacingtruefalse","--delimiter-spacingtruefalse","--expandautoalwaysnever","--trailing-newlinetruefalse","--use-editorconfigtruefalse","--jsx-everywheretruefalse","--javascript-formatter-enabledtruefalse","--jsx-quote-styledoublesingle","--quote-propertiespreserveas-needed","--trailing-commasalles5none","--semicolonsalwaysas-needed","--arrow-parenthesesalwaysas-needed","--javascript-formatter-indent-styletabspace","--javascript-formatter-indent-widthnumber","--javascript-formatter-line-endinglfcrlfcrauto","--javascript-formatter-line-widthnumber","--javascript-formatter-quote-styledoublesingle","--javascript-formatter-attribute-positionmultilineauto","--javascript-formatter-bracket-spacingtruefalse","--javascript-formatter-delimiter-spacingtruefalse","--javascript-formatter-expandautoalwaysnever","--javascript-formatter-operator-linebreakbeforeafter","--javascript-formatter-trailing-newlinetruefalse","--javascript-linter-enabledtruefalse","--javascript-assist-enabledtruefalse","--json-formatter-enabledtruefalse","--json-formatter-indent-styletabspace","--json-formatter-indent-widthnumber","--json-formatter-line-endinglfcrlfcrauto","--json-formatter-line-widthnumber","--json-formatter-trailing-commasnoneall","--json-formatter-expandautoalwaysnever","--json-formatter-bracket-spacingtruefalse","--json-formatter-delimiter-spacingtruefalse","--json-formatter-trailing-newlinetruefalse","--json-linter-enabledtruefalse","--json-assist-enabledtruefalse","--css-parse-css-modulestruefalse","--css-parse-tailwind-directivestruefalse","--css-formatter-enabledtruefalse","--css-formatter-indent-styletabspace","--css-formatter-indent-widthnumber","--css-formatter-line-endinglfcrlfcrauto","--css-formatter-line-widthnumber","--css-formatter-quote-styledoublesingle","--css-formatter-delimiter-spacingtruefalse","--css-formatter-trailing-newlinetruefalse","--css-linter-enabledtruefalse","--css-assist-enabledtruefalse","--graphql-formatter-enabledtruefalse","--graphql-formatter-indent-styletabspace","--graphql-formatter-indent-widthnumber","--graphql-formatter-line-endinglfcrlfcrauto","--graphql-formatter-line-widthnumber","--graphql-formatter-quote-styledoublesingle","--graphql-formatter-trailing-newlinetruefalse","--graphql-linter-enabledtruefalse","--graphql-assist-enabledtruefalse","--grit-formatter-enabledtruefalse","--grit-formatter-indent-styletabspace","--grit-formatter-indent-widthnumber","--grit-formatter-line-endinglfcrlfcrauto","--grit-formatter-line-widthnumber","--grit-formatter-trailing-newlinetruefalse","--grit-linter-enabledtruefalse","--grit-assist-enabledtruefalse","--html-formatter-enabledtruefalse","--html-formatter-indent-styletabspace","--html-formatter-indent-widthnumber","--html-formatter-line-endinglfcrlfcrauto","--html-formatter-line-widthnumber","--html-formatter-attribute-positionmultilineauto","--html-formatter-bracket-same-linetruefalse","--html-formatter-whitespace-sensitivitycssstrictignore","--html-formatter-indent-script-and-styletruefalse","--html-formatter-self-close-void-elementsalwaysnever","--html-formatter-trailing-newlinetruefalse","--html-linter-enabledtruefalse","--html-assist-enabledtruefalse","logging-flags","--log-filepath","--log-prefix-namestring","--log-pathpath","--log-levelnonetracingdebuginfowarnerror","--log-kindprettycompactjson"]
-toc: [{"level":2,"text":"命令","id":"commands"},{"level":2,"text":"biome version","id":"biome-version"},{"level":2,"text":"biome upgrade","id":"biome-upgrade"},{"level":2,"text":"biome rage","id":"biome-rage"},{"level":2,"text":"biome start","id":"biome-start"},{"level":2,"text":"biome stop","id":"biome-stop"},{"level":2,"text":"biome check","id":"biome-check"},{"level":2,"text":"biome lint","id":"biome-lint"},{"level":2,"text":"biome format","id":"biome-format"},{"level":2,"text":"biome ci","id":"biome-ci"},{"level":2,"text":"biome init","id":"biome-init"},{"level":2,"text":"biome lsp-proxy","id":"biome-lsp-proxy"},{"level":2,"text":"biome migrate","id":"biome-migrate"},{"level":2,"text":"biome search","id":"biome-search"},{"level":2,"text":"biome explain","id":"biome-explain"},{"level":2,"text":"biome clean","id":"biome-clean"},{"level":2,"text":"全局选项","id":"global-flags"},{"level":2,"text":"共享选项","id":"shared-flags"},{"level":3,"text":"守护进程服务器选项","id":"daemon-server-flags"},{"level":3,"text":"JSON 解析器选项","id":"json-parser-flags"},{"level":3,"text":"配置选项","id":"configuration-flags"},{"level":3,"text":"日志选项","id":"logging-flags"}]
+anchors: ["commands","biome-version","biome-upgrade","biome-rage","--daemon-logs","--formatter","--linter","biome-start","biome-stop","biome-check","--write---fix","--unsafe","--formatter-enabledtruefalse","--linter-enabledtruefalse","--assist-enabledtruefalse","--enforce-assisttruefalse","--profile-rules","--stdin-file-pathpath","--staged","--changed","--sinceref","--onlygroupruledomainactionplugin","--skipgroupruledomainactionplugin","--watch","biome-lint","--write---fix-2","--unsafe-2","--suppress","--reasonstring","--onlygroupruledomainplugin","--skipgroupruledomainplugin","--stdin-file-pathpath-2","--staged-2","--changed-2","--sinceref-2","--profile-rules-2","--watch-2","biome-format","--stdin-file-pathpath-3","--write---fix-3","--staged-3","--changed-3","--sinceref-3","--watch-3","biome-ci","--formatter-enabledtruefalse-2","--linter-enabledtruefalse-2","--assist-enabledtruefalse-2","--enforce-assisttruefalse-2","--changed-4","--sinceref-4","--threadsnumber","--onlygroupruledomainactionplugin-2","--skipgroupruledomainactionplugin-2","biome-init","--jsonc","biome-inspect","biome-inspect-plugins","biome-inspect-config","biome-inspect-file","biome-lsp-proxy","biome-migrate","--write---fix-4","biome-migrate-prettier","biome-migrate-eslint","biome-migrate-stylelint","biome-search","-l---languagecssjavascriptjson","biome-explain","biome-clean","global-flags","-h---help","-v---version","--colorsoffforce","--use-server","--verbose","--config-pathpath","--max-diagnosticsnonenumber","--skip-parse-errors","--no-errors-on-unmatched","--error-on-warnings","--diagnostic-levelinfowarnerror","--reporterformat","--reporter-filepath","shared-flags","daemon-server-flags","--watcher-kindpollingrecommendednone","--watcher-polling-intervalnumber","json-parser-flags","--json-parse-allow-commentstruefalse","--json-parse-allow-trailing-commastruefalse","configuration-flags","--vcs-enabledtruefalse","--vcs-client-kindgit","--vcs-use-ignore-filetruefalse","--vcs-rootpath","--vcs-default-branchbranch","--files-max-sizenumber","--files-ignore-unknowntruefalse","--format-with-errorstruefalse","--indent-styletabspace","--indent-widthnumber","--line-endinglfcrlfcrauto","--line-widthnumber","--attribute-positionmultilineauto","--bracket-same-linetruefalse","--bracket-spacingtruefalse","--delimiter-spacingtruefalse","--expandautoalwaysnever","--trailing-newlinetruefalse","--use-editorconfigtruefalse","--jsx-everywheretruefalse","--javascript-formatter-enabledtruefalse","--jsx-quote-styledoublesingle","--quote-propertiespreserveas-needed","--trailing-commasalles5none","--semicolonsalwaysas-needed","--arrow-parenthesesalwaysas-needed","--javascript-formatter-indent-styletabspace","--javascript-formatter-indent-widthnumber","--javascript-formatter-line-endinglfcrlfcrauto","--javascript-formatter-line-widthnumber","--javascript-formatter-quote-styledoublesingle","--javascript-formatter-attribute-positionmultilineauto","--javascript-formatter-bracket-spacingtruefalse","--javascript-formatter-delimiter-spacingtruefalse","--javascript-formatter-expandautoalwaysnever","--javascript-formatter-operator-linebreakbeforeafter","--javascript-formatter-trailing-newlinetruefalse","--javascript-linter-enabledtruefalse","--javascript-assist-enabledtruefalse","--json-formatter-enabledtruefalse","--json-formatter-indent-styletabspace","--json-formatter-indent-widthnumber","--json-formatter-line-endinglfcrlfcrauto","--json-formatter-line-widthnumber","--json-formatter-trailing-commasnoneall","--json-formatter-expandautoalwaysnever","--json-formatter-bracket-spacingtruefalse","--json-formatter-delimiter-spacingtruefalse","--json-formatter-trailing-newlinetruefalse","--json-linter-enabledtruefalse","--json-assist-enabledtruefalse","--css-parse-css-modulestruefalse","--css-parse-tailwind-directivestruefalse","--css-formatter-enabledtruefalse","--css-formatter-indent-styletabspace","--css-formatter-indent-widthnumber","--css-formatter-line-endinglfcrlfcrauto","--css-formatter-line-widthnumber","--css-formatter-quote-styledoublesingle","--css-formatter-delimiter-spacingtruefalse","--css-formatter-trailing-newlinetruefalse","--css-linter-enabledtruefalse","--css-assist-enabledtruefalse","--graphql-formatter-enabledtruefalse","--graphql-formatter-indent-styletabspace","--graphql-formatter-indent-widthnumber","--graphql-formatter-line-endinglfcrlfcrauto","--graphql-formatter-line-widthnumber","--graphql-formatter-quote-styledoublesingle","--graphql-formatter-trailing-newlinetruefalse","--graphql-linter-enabledtruefalse","--graphql-assist-enabledtruefalse","--grit-formatter-enabledtruefalse","--grit-formatter-indent-styletabspace","--grit-formatter-indent-widthnumber","--grit-formatter-line-endinglfcrlfcrauto","--grit-formatter-line-widthnumber","--grit-formatter-trailing-newlinetruefalse","--grit-linter-enabledtruefalse","--grit-assist-enabledtruefalse","--html-formatter-enabledtruefalse","--html-formatter-indent-styletabspace","--html-formatter-indent-widthnumber","--html-formatter-line-endinglfcrlfcrauto","--html-formatter-line-widthnumber","--html-formatter-attribute-positionmultilineauto","--html-formatter-bracket-same-linetruefalse","--html-formatter-whitespace-sensitivitycssstrictignore","--html-formatter-indent-script-and-styletruefalse","--html-formatter-self-close-void-elementsalwaysnever","--html-formatter-trailing-newlinetruefalse","--html-linter-enabledtruefalse","--html-assist-enabledtruefalse","logging-flags","--log-filepath","--log-prefix-namestring","--log-pathpath","--log-levelnonetracingdebuginfowarnerror","--log-kindprettycompactjson"]
+toc: [{"level":2,"text":"命令","id":"commands"},{"level":2,"text":"biome version","id":"biome-version"},{"level":2,"text":"biome upgrade","id":"biome-upgrade"},{"level":2,"text":"biome rage","id":"biome-rage"},{"level":2,"text":"biome start","id":"biome-start"},{"level":2,"text":"biome stop","id":"biome-stop"},{"level":2,"text":"biome check","id":"biome-check"},{"level":2,"text":"biome lint","id":"biome-lint"},{"level":2,"text":"biome format","id":"biome-format"},{"level":2,"text":"biome ci","id":"biome-ci"},{"level":2,"text":"biome init","id":"biome-init"},{"level":2,"text":"biome inspect","id":"biome-inspect"},{"level":2,"text":"biome lsp-proxy","id":"biome-lsp-proxy"},{"level":2,"text":"biome migrate","id":"biome-migrate"},{"level":2,"text":"biome search","id":"biome-search"},{"level":2,"text":"biome explain","id":"biome-explain"},{"level":2,"text":"biome clean","id":"biome-clean"},{"level":2,"text":"全局选项","id":"global-flags"},{"level":2,"text":"共享选项","id":"shared-flags"},{"level":3,"text":"守护进程服务器选项","id":"daemon-server-flags"},{"level":3,"text":"JSON 解析器选项","id":"json-parser-flags"},{"level":3,"text":"配置选项","id":"configuration-flags"},{"level":3,"text":"日志选项","id":"logging-flags"}]
 ---
 import Aside from "@/components/mdx/Aside.astro";
 import TabItem from "@/components/mdx/TabItem.astro";
@@ -28,7 +28,7 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
 		yarn exec biome check .
 		```
 	</TabItem>
-	<TabItem label="Native binary">
+	<TabItem label="standalone" icon="seti:shell">
 		```shell
 		biome check .
 		```
@@ -54,10 +54,15 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
   * [`biome format`](#biome-format)
   * [`biome ci`](#biome-ci)
   * [`biome init`](#biome-init)
+  * [`biome inspect`](#biome-inspect)
+  * [`biome inspect plugins`](#biome-inspect-plugins)
+  * [`biome inspect config`](#biome-inspect-config)
+  * [`biome inspect file`](#biome-inspect-file)
   * [`biome lsp-proxy`](#biome-lsp-proxy)
   * [`biome migrate`](#biome-migrate)
   * [`biome migrate prettier`](#biome-migrate-prettier)
   * [`biome migrate eslint`](#biome-migrate-eslint)
+  * [`biome migrate stylelint`](#biome-migrate-stylelint)
   * [`biome search`](#biome-search)
   * [`biome explain`](#biome-explain)
   * [`biome clean`](#biome-clean)
@@ -74,7 +79,7 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
 
 将 Biome 升级到最新稳定版本。
 
-该命令会根据当前的安装方式升级 Biome 二进制文件：
+该命令会根据当前 Biome 二进制文件的安装方式对其进行升级：
 
 - **Standalone**：就地升级独立二进制文件到最新稳定版本。
 - **Homebrew**：如果 Biome 是通过 Homebrew 安装的，该命令会运行 `brew upgrade biome`。
@@ -97,7 +102,7 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
 
 #### `--daemon-logs`
 
-在报告中包含最新的守护进程日志。如果 CLI 未连接到守护进程服务器，该选项还会探测正在运行的 Biome 守护进程实例。
+包含最新的守护进程服务器日志。如果 CLI 未连接到守护进程服务器，该选项还会查找正在运行的 Biome 守护进程服务器实例。
 
 #### `--formatter`
 
@@ -109,7 +114,7 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
 
 ## `biome start`
 
-启动 Biome 守护进程服务器，用于与第三方客户端（如编辑器扩展）集成。
+启动 Biome 守护进程服务器，用于与第三方客户端（例如编辑器扩展）集成。
 
 该命令还接受相关的[共享选项](#shared-flags)。
 
@@ -119,7 +124,7 @@ Biome CLI 既可以通过项目的包管理器运行，也可以作为不依赖 
 
 ## `biome check`
 
-对指定文件执行格式化、Lint 和 Assist 辅助操作检查。
+对指定文件检查格式化、Lint 和 Assist 辅助操作。
 
 可选的 `PATH` 参数接受一个或多个文件或目录路径。若省略，Biome 会检查当前工作目录中的文件。
 
@@ -137,7 +142,7 @@ biome check ./src
 
 #### `--unsafe`
 
-允许 `--write` 或 `--fix` 应用不安全修复及 Assist 辅助操作。
+允许 `--write` 或 `--fix` 应用不安全修复和 Assist 辅助操作。
 
 #### `--formatter-enabled=<true|false>`
 
@@ -165,7 +170,7 @@ biome check --assist-enabled=true
 
 #### `--enforce-assist=<true|false>`
 
-强制执行 Assist 辅助操作，若必需的操作未被应用，命令将失败。默认为 `true`。
+强制执行 Assist 辅助操作，如果必需的操作未被应用，命令将失败。默认为 `true`。
 
 ```shell
 biome check --enforce-assist=false
@@ -203,7 +208,7 @@ biome check --changed --since=main
 
 #### `--only=<GROUP|RULE|DOMAIN|ACTION|PLUGIN>`
 
-仅运行指定的 Lint 规则、Assist 辅助操作、规则与操作分组或规则域（domain）。若所选规则的严重性等级为 `off`，Biome 会将推荐规则设置为 `error`，其他规则设置为 `warn`。`plugin` 分组仅运行分析器插件。
+仅运行指定的 Lint 规则、Assist 辅助操作、规则和操作分组或规则域（domain）。若所选规则的严重性等级为 `off`，Biome 会将推荐规则设置为 `error`，其他规则设置为 `warn`。`plugin` 分组仅运行分析器插件。
 
 ```shell
 biome check --only=correctness/noUnusedVariables --only=suspicious --only=test --only=plugin
@@ -211,7 +216,7 @@ biome check --only=correctness/noUnusedVariables --only=suspicious --only=test -
 
 #### `--skip=<GROUP|RULE|DOMAIN|ACTION|PLUGIN>`
 
-跳过指定的 Lint 规则、Assist 辅助操作、规则与操作分组或规则域（domain）。匹配的 Lint 规则会被设置为 `off`。该选项优先于 `--only`。`plugin` 分组会跳过分析器插件。
+跳过指定的 Lint 规则、Assist 辅助操作、规则和操作分组或规则域（domain）。匹配的 Lint 规则会被设置为 `off`。该选项优先于 `--only`。`plugin` 分组会跳过分析器插件。
 
 ```shell
 biome check --skip=correctness/noUnusedVariables --skip=suspicious --skip=project --skip=plugin
@@ -393,7 +398,7 @@ biome ci --assist-enabled=true
 
 #### `--enforce-assist=<true|false>`
 
-强制执行 Assist 辅助操作，若必需的操作未被应用，命令将失败。默认为 `true`。
+强制执行 Assist 辅助操作，如果必需的操作未被应用，命令将失败。默认为 `true`。
 
 ```shell
 biome ci --enforce-assist=false
@@ -413,7 +418,7 @@ biome ci --changed --since=main
 
 #### `--threads=NUMBER`
 
-设置使用的线程数。这在资源有限的环境（如 CI）中很有用。
+设置使用的线程数。这在资源有限的环境（例如 CI）中很有用。
 
 ```shell
 biome ci --threads=4
@@ -423,7 +428,7 @@ biome ci --threads=4
 
 #### `--only=<GROUP|RULE|DOMAIN|ACTION|PLUGIN>`
 
-仅运行指定的 Lint 规则、Assist 辅助操作、规则与操作分组或规则域（domain）。若所选规则的严重性等级为 `off`，Biome 会将推荐规则设置为 `error`，其他规则设置为 `warn`。`plugin` 分组仅运行分析器插件。
+仅运行指定的 Lint 规则、Assist 辅助操作、规则和操作分组或规则域（domain）。若所选规则的严重性等级为 `off`，Biome 会将推荐规则设置为 `error`，其他规则设置为 `warn`。`plugin` 分组仅运行分析器插件。
 
 ```shell
 biome ci --only=correctness/noUnusedVariables --only=suspicious --only=test --only=plugin
@@ -431,7 +436,7 @@ biome ci --only=correctness/noUnusedVariables --only=suspicious --only=test --on
 
 #### `--skip=<GROUP|RULE|DOMAIN|ACTION|PLUGIN>`
 
-跳过指定的 Lint 规则、Assist 辅助操作、规则与操作分组或规则域（domain）。匹配的 Lint 规则会被设置为 `off`。该选项优先于 `--only`。`plugin` 分组会跳过分析器插件。
+跳过指定的 Lint 规则、Assist 辅助操作、规则和操作分组或规则域（domain）。匹配的 Lint 规则会被设置为 `off`。该选项优先于 `--only`。`plugin` 分组会跳过分析器插件。
 
 ```shell
 biome ci --skip=correctness/noUnusedVariables --skip=suspicious --skip=project --skip=plugin
@@ -447,6 +452,83 @@ biome ci --skip=correctness/noUnusedVariables --skip=suspicious --skip=project -
 
 创建 `biome.jsonc` 而不是 `biome.json`。
 
+## `biome inspect`
+
+检查 Biome 的状态，而不修改文件。
+
+该命令还接受[全局选项](#global-flags)，并且需要指定以下子命令之一。
+
+<h3>子命令</h3>
+
+#### `biome inspect plugins`
+
+列出配置启用的插件规则，并按插件分组。
+
+每条规则都会显示是配置直接列出，还是通过预设引入。仅适用于部分文件的规则会单独列出，并附带它们的 `includes` glob。Biome 会定位插件文件，但不会编译或运行它们，因此该命令不会报告语法错误或运行时故障。
+
+##### 选项
+
+###### `--path=PATH`
+
+仅列出适用于 `PATH` 的规则，判断依据是 `overrides` 和插件的 `includes`。不考虑嵌套的配置文件和忽略文件。
+
+```shell
+biome inspect plugins --path=src/app.ts
+```
+
+#### `biome inspect config`
+
+显示最终解析后的配置，包括 `extends` 和匹配的 `overrides`。
+
+未提供 `KEY` 时，该命令会打印完整配置。提供一个以点分隔的配置键，可以查看特定的值或对象。
+
+```shell
+biome inspect config
+biome inspect config formatter.lineWidth
+biome inspect config linter.rules.suspicious.noDebugger
+biome inspect config plugins.1
+```
+
+##### 参数
+
+###### `KEY`
+
+可选的、以点分隔的配置键，例如 `formatter.lineWidth`。使用数字可以访问数组项。
+
+##### 选项
+
+###### `--path=PATH`
+
+为 `PATH` 计算匹配的 `overrides`。
+
+```shell
+biome inspect config --path=src/app.test.ts
+```
+
+#### `biome inspect file`
+
+提供关于文件的开发信息。默认情况下，它会打印具体语法树（CST）。
+
+`PATH` 为必填项，必须指向要检查的文件。
+
+```shell
+biome inspect file path/to/file.ts
+```
+
+##### 选项
+
+###### `--ast`
+
+打印抽象语法树（AST）。
+
+###### `--ir`
+
+打印格式化器的中间表示（IR），如果受支持。
+
+###### `--semantic`
+
+打印该文件的语义信息，如果可用。
+
 ## `biome lsp-proxy`
 
 确保 Biome 守护进程服务器正在运行，然后在守护进程服务器与标准输入输出之间转发语言服务器协议消息。
@@ -455,7 +537,7 @@ biome ci --skip=correctness/noUnusedVariables --skip=suspicious --skip=project -
 
 ## `biome migrate`
 
-预览破坏性变更所要求的配置更新。`prettier` 和 `eslint` 子命令则用于从这些工具导入设置。
+预览破坏性变更所要求的配置更新。`prettier`、`eslint` 和 `stylelint` 子命令则用于从这些工具导入设置。
 
 默认情况下，该命令会显示建议的更改而不修改文件。使用 `--write` 可应用这些更改。
 
@@ -489,9 +571,25 @@ biome ci --skip=correctness/noUnusedVariables --skip=suspicious --skip=project -
 
 在迁移中包含 nursery（实验分组）规则。
 
+#### `biome migrate stylelint`
+
+从当前工作目录导入 Stylelint 配置和忽略设置到 Biome 配置。
+
+`stylelint` 子命令接受这些附加选项：
+
+##### 选项
+
+###### `--include-inspired`
+
+在迁移中包含受 Stylelint 规则启发的 Biome 规则。
+
+###### `--include-nursery`
+
+在迁移中包含 nursery（实验分组）规则。
+
 ## `biome search`
 
-实验性功能：查找匹配 [GritQL 模式](https://docs.grit.io/language/patterns) 的代码，可选择限制为特定文件或目录。
+实验性功能：查找匹配 [GritQL 模式](https://docs.grit.io/language/patterns)的代码，可以选择限制为特定文件或目录。
 
 必需的 `PATTERN` 参数是要查找的 GritQL 查询。不支持重写查询，因为 `biome search` 是只读的。
 
@@ -568,7 +666,7 @@ biome explain daemon-logs
 
 #### `--config-path=PATH`
 
-设置配置文件的路径，或 Biome 应在其中查找 `biome.json` 或 `biome.jsonc` 的目录。此选项会禁用默认配置文件解析。
+设置配置文件的路径，或 Biome 应在其中查找 `biome.json` 或 `biome.jsonc` 的目录。此选项会禁用默认的配置文件解析。
 
 使用 **`BIOME_CONFIG_PATH`** 环境变量。
 

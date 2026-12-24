@@ -1,0 +1,197 @@
+---
+title: 配置你的编辑器
+description: 安装 Biome 扩展，在你的编辑器中直接获得诊断信息、格式化和修复。
+anchors: ["vs-code","format-files-with-biome","format-on-save","fix-and-sort-imports-on-save","zed","format-files-with-biome-2","format-on-save-2","fix-and-sort-imports-on-save-2","intellij","format-files-with-biome-3","format-on-save-3","fix-and-sort-imports-on-save-3","helix","format-files-with-biome-4","format-on-save-4","fix-and-sort-imports-on-save-4","apply-project-settings","other-editors"]
+toc: [{"level":2,"text":"VS Code","id":"vs-code"},{"level":3,"text":"使用 Biome 格式化文件","id":"format-files-with-biome"},{"level":3,"text":"保存时格式化","id":"format-on-save"},{"level":3,"text":"保存时修复并排序导入","id":"fix-and-sort-imports-on-save"},{"level":2,"text":"Zed","id":"zed"},{"level":3,"text":"使用 Biome 格式化文件","id":"format-files-with-biome-2"},{"level":3,"text":"保存时格式化","id":"format-on-save-2"},{"level":3,"text":"保存时修复并排序导入","id":"fix-and-sort-imports-on-save-2"},{"level":2,"text":"IntelliJ","id":"intellij"},{"level":3,"text":"使用 Biome 格式化文件","id":"format-files-with-biome-3"},{"level":3,"text":"保存时格式化","id":"format-on-save-3"},{"level":3,"text":"保存时修复并排序导入","id":"fix-and-sort-imports-on-save-3"},{"level":2,"text":"Helix","id":"helix"},{"level":3,"text":"使用 Biome 格式化文件","id":"format-files-with-biome-4"},{"level":3,"text":"保存时格式化","id":"format-on-save-4"},{"level":3,"text":"保存时修复并排序导入","id":"fix-and-sort-imports-on-save-4"},{"level":3,"text":"应用项目设置","id":"apply-project-settings"},{"level":2,"text":"其他编辑器","id":"other-editors"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import Steps from "@/components/mdx/Steps.astro";
+
+Biome 自带语言服务器，因此编辑器扩展可以让你在输入或保存代码时，获得与 CLI 相同的诊断信息、格式化和 Assist 辅助操作。
+
+Biome 团队维护 VS Code、Zed 和 IntelliJ 的扩展。Helix 直接连接到 Biome 的语言服务器，[其他编辑器](#other-editors)的扩展则由社区维护。
+
+<Aside type="tip">
+
+如果你正从 ESLint 和 Prettier 迁移，请禁用或卸载它们的扩展。两个格式化器在保存时同时运行会争抢同一个文件。
+
+</Aside>
+
+## VS Code
+
+[VS Code](https://code.visualstudio.com/) 是由 Microsoft 构建的代码编辑器。它的引擎也为 VSCodium 和 Cursor 等其他编辑器提供支持。
+
+从 Visual Studio Marketplace 安装 [Biome 扩展](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)，或者直接从编辑器内安装：
+
+<Steps>
+  1. 打开扩展视图（视图菜单或 <kbd>Ctrl</kbd>/<kbd title="Cmd">⌘</kbd>+<kbd title="Shift">⇧</kbd>+<kbd>X</kbd>）。
+  2. 搜索 **Biome**。
+  3. 选择 **Install**。
+</Steps>
+
+VSCodium、Cursor 及其他衍生编辑器则从 [Open VSX 注册表](https://open-vsx.org/extension/biomejs/biome)安装该扩展。
+
+### 使用 Biome 格式化文件
+
+要将 Biome 设为默认格式化器，请打开一个[受支持的文件](/introduction/language-support)，然后：
+
+<Steps>
+  1. 打开命令面板（视图菜单或 <kbd>Ctrl</kbd>/<kbd title="Cmd">⌘</kbd>+<kbd title="Shift">⇧</kbd>+<kbd>P</kbd>）。
+  2. 选择 **Format Document With...**
+  3. 选择 **Configure Default Formatter**。
+  4. 选择 **Biome**。
+</Steps>
+
+然后运行 **Format Document** 格式化整个文件，或运行 **Format Selection** 格式化选中的代码。
+
+### 保存时格式化
+
+要在保存文件时格式化，请将 VS Code 的 [`editor.formatOnSave`](vscode://settings/editor.formatOnSave) 设置设为 `true`：
+
+<Code lang="json" title=".vscode/settings.json" code={"{\n  \"editor.formatOnSave\": true\n}"} />
+
+### 保存时修复并排序导入
+
+要在保存文件时应用修复并排序导入，请将 Biome 的代码操作添加到 VS Code 的 [`editor.codeActionsOnSave`](vscode://settings/editor.codeActionsOnSave) 设置中：
+
+<Code lang="json" title=".vscode/settings.json" code={"{\n  \"editor.codeActionsOnSave\": {\n    \"source.fixAll.biome\": \"explicit\",\n    \"source.organizeImports.biome\": \"explicit\"\n  }\n}"} />
+
+`source.fixAll.biome` 会应用[安全修复](/guides/linter#safe-fixes)，`source.organizeImports.biome` 会排序导入。你可以只启用其中一个。
+
+要在保存时应用[不安全修复](/guides/linter#unsafe-fixes)，请[将该规则的代码修复设为安全](/guides/linter#configure-the-code-fix)。要手动应用修复，请选中诊断信息并点击 **Quick Fix**。
+
+关于该扩展的所有设置，请参见 [VS Code 扩展参考](/reference/vscode)。
+
+## Zed
+
+[Zed](https://zed.dev/) 是一款为速度和协作打造的代码编辑器。
+
+要安装 Biome 扩展：
+
+<Steps>
+  1. 打开命令面板（视图菜单或 <kbd>Ctrl</kbd>/<kbd title="Cmd">⌘</kbd>+<kbd title="Shift">⇧</kbd>+<kbd>P</kbd>）。
+  2. 选择 **zed: extensions**。
+  3. 搜索 **Biome**。
+  4. 选择 **Install**。
+</Steps>
+
+### 使用 Biome 格式化文件
+
+要使用 Biome 格式化文件，请将它设为所支持的每种语言的格式化器：
+
+<Code lang="json5" title=".zed/settings.json" code={"{\n  \"languages\": {\n    \"Astro\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"CSS\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"GraphQL\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"HTML\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"JSON\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"JSONC\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"JSX\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"JavaScript\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"Svelte\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"TSX\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"TypeScript\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n    \"Vue.js\": { \"formatter\": { \"language_server\": { \"name\": \"biome\" } } },\n  }\n}"} />
+
+然后从命令面板运行 **editor: format** 来格式化文件。
+
+<Aside type="caution" title="按语言设置 Biome">
+
+不要把 Biome 设为全局格式化器。全局设置可能会破坏 Biome 不支持的语言。请参见[避免全局设置](/reference/zed#avoid-global-settings)。
+
+</Aside>
+
+### 保存时格式化
+
+Zed 默认只对部分语言在保存时格式化，例如 Astro 和 GraphQL。要在保存每个文件时都进行格式化，请将 Zed 的 [`format_on_save`](https://zed.dev/docs/configuring-zed#format-on-save) 设置设为 `"on"`：
+
+<Code lang="json5" title=".zed/settings.json" code={"{\n  \"format_on_save\": \"on\"\n}"} />
+
+### 保存时修复并排序导入
+
+要在保存文件时应用修复并排序导入，请将 Biome 的代码操作添加到 `code_actions_on_format`。Zed 每次格式化文件时都会运行这些操作，因此只有在开启 `format_on_save` 时，它们才会在保存时运行：
+
+<Code lang="json5" title=".zed/settings.json" code={"{\n  \"languages\": {\n    \"JavaScript\": {\n      \"formatter\": { \"language_server\": { \"name\": \"biome\" } },\n      \"code_actions_on_format\": {\n        \"source.fixAll.biome\": true,\n        \"source.organizeImports.biome\": true\n      }\n    },\n    \"TypeScript\": {\n      \"formatter\": { \"language_server\": { \"name\": \"biome\" } },\n      \"code_actions_on_format\": {\n        \"source.fixAll.biome\": true,\n        \"source.organizeImports.biome\": true\n      }\n    },\n    \"TSX\": {\n      \"formatter\": { \"language_server\": { \"name\": \"biome\" } },\n      \"code_actions_on_format\": {\n        \"source.fixAll.biome\": true,\n        \"source.organizeImports.biome\": true\n      }\n    }\n  }\n}"} />
+
+`source.fixAll.biome` 会应用[安全修复](/guides/linter#safe-fixes)，`source.organizeImports.biome` 会排序导入。你可以只启用其中一个。
+
+要在保存时应用[不安全修复](/guides/linter#unsafe-fixes)，请[将该规则的代码修复设为安全](/guides/linter#configure-the-code-fix)。
+
+关于该扩展的所有设置，请参见 [Zed 扩展参考](/reference/zed)。
+
+## IntelliJ
+
+[IntelliJ IDEA](https://www.jetbrains.com/idea/) 是 JetBrains 构建的 IDE。它与其他 JetBrains IDE（例如 WebStorm）共用同一平台，Biome 插件在所有这些 IDE 中都能使用。
+
+从 JetBrains Marketplace 安装 [Biome 插件](https://plugins.jetbrains.com/plugin/22761-biome)，或者直接从 IDE 内安装：
+
+<Steps>
+  1. 前往 **Settings**。
+  2. 从左侧菜单选择 **Plugins**。
+  3. 选择 **Marketplace** 标签页。
+  4. 搜索 **Biome** 并选择 **Install**。
+  5. 重启 IDE 以激活插件。
+</Steps>
+
+也可以改为从磁盘安装插件：
+
+<Steps>
+  1. 从插件页面的 **Versions** 标签页下载插件的 `.zip`。
+  2. 打开 IDE 设置，然后选择 **Plugins**。
+  3. 选择设置按钮，然后选择 **Install Plugin from Disk...**
+</Steps>
+
+插件的选项位于 IDE 设置的 **Biome** 页面。在设置中搜索 **Biome** 即可找到它。
+
+### 使用 Biome 格式化文件
+
+在 **Biome** 设置页面中，选择 **Enable LSP-based code formatting**。之后，**Reformat Code** 操作（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd>，macOS 上为 <kbd title="Option">⌥</kbd>+<kbd title="Shift">⇧</kbd>+<kbd title="Cmd">⌘</kbd>+<kbd>L</kbd>）就会使用 Biome 格式化文件。
+
+### 保存时格式化
+
+在 **Biome** 设置页面中，选择 **Run format on save**。
+
+### 保存时修复并排序导入
+
+在 **Biome** 设置页面中，选择 **Run safe fixes on save** 以应用[安全修复](/guides/linter#safe-fixes)，选择 **Sort import on save** 以排序导入。你可以只启用其中一个。
+
+你也可以从 **Tools** > **Actions on Save** 中开启这些选项，它们在那里显示为 **Run Biome format**、**Run Biome apply safe fixes** 和 **Run Biome sort import**。
+
+要在保存时应用[不安全修复](/guides/linter#unsafe-fixes)，请[将该规则的代码修复设为安全](/guides/linter#configure-the-code-fix)。要手动应用修复，请将光标放在诊断信息上并按下 <kbd>Alt</kbd>+<kbd>Enter</kbd>（macOS 上为 <kbd title="Option">⌥</kbd>+<kbd>⏎</kbd>）。
+
+## Helix
+
+[Helix](https://helix-editor.com/) 不需要扩展。它通过 `biome lsp-proxy` 命令连接到 Biome，该命令在标准输入和输出之上充当语言服务器。
+
+### 使用 Biome 格式化文件
+
+在你的 `languages.toml` 文件中，将 Biome 定义为语言服务器，然后把它添加到你想让 Biome 处理的每种语言中。请在该语言的其他语言服务器中禁用格式化，这样只有 Biome 会格式化该语言：
+
+<Code lang="toml" title="languages.toml" code={"[language-server.biome]\ncommand = \"biome\"\nargs = [\"lsp-proxy\"]\n\n[[language]]\nname = \"javascript\"\nlanguage-servers = [ { name = \"typescript-language-server\", except-features = [ \"format\" ] }, \"biome\" ]\n\n[[language]]\nname = \"typescript\"\nlanguage-servers = [ { name = \"typescript-language-server\", except-features = [ \"format\" ] }, \"biome\" ]"} />
+
+然后运行 `:format` 来格式化文件。
+
+要将 Biome 用于其他语言，例如 JSON 或 CSS，请为其添加一个 `[[language]]` 块。请参见 [Biome 支持的语言](/introduction/language-support)以及 Language Server Protocol 定义的[语言标识符](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocumentItem)。
+
+### 保存时格式化
+
+要在保存文件时格式化，请为每种语言将 `auto-format` 设为 `true`：
+
+<Code lang="toml" title="languages.toml" ins="4" code={"[[language]]\nname = \"typescript\"\nlanguage-servers = [ { name = \"typescript-language-server\", except-features = [ \"format\" ] }, \"biome\" ]\nauto-format = true"} />
+
+### 保存时修复并排序导入
+
+Helix 没有在保存时运行代码操作的设置。要应用修复或排序导入，请按下 <kbd>Space</kbd> <kbd>a</kbd> 打开代码操作，然后选择 Biome 操作。
+
+### 应用项目设置
+
+要让 Helix 应用项目专属设置，请将 Biome 的配置文件添加到 `roots` 字段。Helix 随后会根据这些文件是否存在来检测项目根目录：
+
+<Code lang="toml" title="languages.toml" ins="3" code={"[[language]]\nname = \"typescript\"\nroots = [\"biome.json\", \"biome.jsonc\", \"package.json\"]\nlanguage-servers = [ { name = \"typescript-language-server\", except-features = [ \"format\" ] }, \"biome\" ]"} />
+
+你还可以在 `[language-server.biome.config.biome.inlineConfig]` 下向 Biome 传递[内联配置](/reference/language-server#inline_config)。
+
+## 其他编辑器
+
+以下扩展由社区维护：
+
+- **[Vim](https://www.vim.org/)**：[ALE](https://github.com/dense-analysis/ale) 支持 Biome。请按照它的安装说明操作。
+- **[Neovim](https://neovim.io/)**：安装 [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/) 并按照 [Biome 说明](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#biome)操作。[ALE](https://github.com/dense-analysis/ale) 也支持 Biome，另有适用于 [coc.nvim](https://github.com/neoclide/coc.nvim) 的 [coc-biome](https://github.com/fannheyward/coc-biome)。
+- **[Sublime Text](https://www.sublimetext.com/)**：按照 [LSP-biome](https://github.com/sublimelsp/LSP-biome) 的安装说明操作。
+- **[Emacs](https://www.gnu.org/software/emacs/)**：安装 [lsp-mode](https://github.com/emacs-lsp/lsp-mode)，然后按照 [lsp-biome](https://github.com/cxa/lsp-biome) 的安装说明操作。
+- **[Nova](https://nova.app)**：安装 [Biome 扩展](https://extensions.panic.com/extensions/besya/besya.biome/)并按照其说明操作。
+
+<Aside type="note">
+
+某个编辑器的扩展没有列在这里？欢迎提交 pull request 将它加入列表。
+
+</Aside>

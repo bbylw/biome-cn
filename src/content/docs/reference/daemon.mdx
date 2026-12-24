@@ -1,14 +1,14 @@
 ---
-title: 守护进程方法
-description: 客户端可以使用的守护进程方法列表。
+title: 守护进程请求
+description: 编辑器扩展等客户端可以在 Biome 守护进程上调用的 JSON-RPC 方法。
 anchors: ["custom-methods","biomefile_features","biomeupdate_settings","biomeopen_project","biomescan_project","biomeopen_file","biomechange_file","biomeclose_file","biomefile_exists","biomeis_path_ignored","biomeupdate_module_graph","biomeget_syntax_tree","biomecheck_file_size","biomeget_file_content","biomeget_control_flow_graph","biomeget_formatter_ir","biomeget_type_info","biomeget_registered_types","biomeget_semantic_model","biomeget_module_graph","biomepull_diagnostics","biomeprocess_file","biomepull_actions","biomepull_diagnostics_and_actions","biomeformat_file","biomeformat_range","biomeformat_on_type","biomefix_file","biomerename","biomeparse_pattern","biomesearch_pattern","biomedrop_pattern"]
 toc: [{"level":2,"text":"自定义方法","id":"custom-methods"},{"level":3,"text":"biome/filefeatures","id":"biomefile_features"},{"level":3,"text":"biome/updatesettings","id":"biomeupdate_settings"},{"level":3,"text":"biome/openproject","id":"biomeopen_project"},{"level":3,"text":"biome/scanproject","id":"biomescan_project"},{"level":3,"text":"biome/openfile","id":"biomeopen_file"},{"level":3,"text":"biome/changefile","id":"biomechange_file"},{"level":3,"text":"biome/closefile","id":"biomeclose_file"},{"level":3,"text":"biome/fileexists","id":"biomefile_exists"},{"level":3,"text":"biome/ispathignored","id":"biomeis_path_ignored"},{"level":3,"text":"biome/updatemodulegraph","id":"biomeupdate_module_graph"},{"level":3,"text":"biome/getsyntaxtree","id":"biomeget_syntax_tree"},{"level":3,"text":"biome/checkfilesize","id":"biomecheck_file_size"},{"level":3,"text":"biome/getfilecontent","id":"biomeget_file_content"},{"level":3,"text":"biome/getcontrolflowgraph","id":"biomeget_control_flow_graph"},{"level":3,"text":"biome/getformatterir","id":"biomeget_formatter_ir"},{"level":3,"text":"biome/gettypeinfo","id":"biomeget_type_info"},{"level":3,"text":"biome/getregisteredtypes","id":"biomeget_registered_types"},{"level":3,"text":"biome/getsemanticmodel","id":"biomeget_semantic_model"},{"level":3,"text":"biome/getmodulegraph","id":"biomeget_module_graph"},{"level":3,"text":"biome/pulldiagnostics","id":"biomepull_diagnostics"},{"level":3,"text":"biome/processfile","id":"biomeprocess_file"},{"level":3,"text":"biome/pullactions","id":"biomepull_actions"},{"level":3,"text":"biome/pulldiagnosticsandactions","id":"biomepull_diagnostics_and_actions"},{"level":3,"text":"biome/formatfile","id":"biomeformat_file"},{"level":3,"text":"biome/formatrange","id":"biomeformat_range"},{"level":3,"text":"biome/formatontype","id":"biomeformat_on_type"},{"level":3,"text":"biome/fixfile","id":"biomefix_file"},{"level":3,"text":"biome/rename","id":"biomerename"},{"level":3,"text":"biome/parsepattern","id":"biomeparse_pattern"},{"level":3,"text":"biome/searchpattern","id":"biomesearch_pattern"},{"level":3,"text":"biome/droppattern","id":"biomedrop_pattern"}]
 ---
 import Aside from "@/components/mdx/Aside.astro";
 
-Biome 守护进程使用 [JSON-RPC](https://www.jsonrpc.org/specification)，这是一种轻量级的 RPC（远程过程调用）协议，第三方客户端（例如编辑器扩展）都可以利用它。
+Biome 守护进程使用 [JSON-RPC](https://www.jsonrpc.org/specification)，这是一种轻量级的远程过程调用协议，用于与第三方客户端（例如编辑器扩展）通信。本页列出这些客户端可以调用的方法。要启动守护进程，请参阅[使用二进制文件运行守护进程](/reference/language-server#use-the-daemon-with-the-binary)。
 
-客户端使用以下 JSON 载荷发送请求，其中 `method` 是本页面列出的方法之一。下面是一个 `biome/open_project` 请求的示例：
+客户端使用以下 JSON 载荷发送请求，其中 `method` 是本页列出的方法之一。例如，一个 `biome/open_project` 请求如下所示：
 
 ```json
 {
@@ -22,13 +22,13 @@ Biome 守护进程使用 [JSON-RPC](https://www.jsonrpc.org/specification)，这
 }
 ```
 
-<Aside type="caution">
+<Aside type="caution" title="不受语义化版本约束">
 
 这些方法不属于语义化版本约定，可能会在不另行通知的情况下发生变化。
 
 </Aside>
 
-[//]: # (Start-custom-methods)
+[//]: # "Start-custom-methods"
 ## 自定义方法
 
 ### `biome/file_features`
@@ -38,6 +38,10 @@ Biome 守护进程使用 [JSON-RPC](https://www.jsonrpc.org/specification)，这
 ```ts
 interface SupportsFeatureParams {
 	features: FeatureName;
+	/**
+	 * 控制忽略检查是否也涵盖包含该文件的目录。
+	 */
+	ignoreKind: IgnoreKind;
 	inlineConfig?: Configuration;
 	/**
 	 * 不应启用的功能
@@ -114,14 +118,14 @@ interface OpenProjectResult {
 ```ts
 interface ScanProjectParams {
 	/**
-	 * 强制扫描该文件夹，即使它已经在监视之中。
+	 * 强制扫描该文件夹，即使它已经在被监视中。
 	 */
 	force: boolean;
 	projectKey: number;
 	scanKind: ScanKind;
 	verbose?: boolean;
 	/**
-	 * 监视器是否应监视此路径。如果监视器已经在监视此路径，则不执行任何操作。
+	 * 扫描是否应监视其遍历的每个文件夹。引用文件扫描仅监视包含已索引依赖项的文件夹。
 	 */
 	watch: boolean;
 }
@@ -241,9 +245,9 @@ interface PathIsIgnoredParams {
 	 */
 	features: FeatureName;
 	/**
-	 * 控制忽略检查应如何执行
+	 * 控制忽略检查是否也涵盖包含该路径的目录。
 	 */
-	ignoreKind?: IgnoreKind;
+	ignoreKind: IgnoreKind;
 	/**
 	 * 该路径是否为目录。当调用方已从文件系统遍历中了解文件类型时，用于跳过 stat 调用。
 	 */
@@ -753,4 +757,4 @@ interface DropPatternParams {
 
 返回 `void`。
 
-[//]: # (End-custom-methods)
+[//]: # "End-custom-methods"

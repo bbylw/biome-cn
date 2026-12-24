@@ -11,19 +11,19 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
-    "@astrojs/mdx": "^8.0.1",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.2",
-    "shiki": "^4.4.3",
-    "unist-util-visit": "^5.0.0"
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "shiki": "^4.8.2",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@phosphor-icons/web": "^2.1.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   }
 }

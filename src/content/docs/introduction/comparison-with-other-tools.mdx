@@ -1,0 +1,148 @@
+---
+title: 与其他工具的比较
+description: Biome 与 Prettier、ESLint 和 Oxc 的对比。
+anchors: ["biome-vs-prettier","output-and-compatibility","performance","language-support","formatting-differences","unquoted-object-properties","assignments-in-computed-keys","trailing-commas-in-arrow-function-type-parameters","parentheses-around-non-null-assertions","code-with-syntax-errors","biome-vs-eslint","rules-and-compatibility","performance-2","configuration-and-plugins","type-aware-linting","biome-vs-oxc","scope-and-compatibility","performance-and-architecture","language-support-2","type-aware-linting-2"]
+toc: [{"level":2,"text":"Biome 与 Prettier 的对比","id":"biome-vs-prettier"},{"level":3,"text":"输出与兼容性","id":"output-and-compatibility"},{"level":3,"text":"性能","id":"performance"},{"level":3,"text":"语言支持","id":"language-support"},{"level":3,"text":"格式化差异","id":"formatting-differences"},{"level":2,"text":"Biome 与 ESLint 的对比","id":"biome-vs-eslint"},{"level":3,"text":"规则与兼容性","id":"rules-and-compatibility"},{"level":3,"text":"性能","id":"performance-2"},{"level":3,"text":"配置与插件","id":"configuration-and-plugins"},{"level":3,"text":"类型感知 Lint","id":"type-aware-linting"},{"level":2,"text":"Biome 与 Oxc 的对比","id":"biome-vs-oxc"},{"level":3,"text":"范围与兼容性","id":"scope-and-compatibility"},{"level":3,"text":"性能与架构","id":"performance-and-architecture"},{"level":3,"text":"语言支持","id":"language-support-2"},{"level":3,"text":"类型感知 Lint","id":"type-aware-linting-2"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+
+Biome 可以同时替代你的格式化器和 Linter。下面看看它在兼容性、性能和语言支持方面与 Prettier、ESLint 和 Oxc 的对比。
+
+## Biome 与 Prettier 的对比
+
+[Prettier](https://prettier.io/) 是 Web 领域使用最广泛的格式化器，Biome 的格式化器在设计上可直接替代它。
+
+### 输出与兼容性
+
+Biome 的格式化器在 97% 的情况下与 Prettier 的输出一致。它赢得了由 Prettier 创始人之一 Christopher Chedeau 发起的 [Prettier 挑战](/blog/biome-wins-prettier-challenge/)。
+
+两者输出存在一些差异，这些差异是有意为之。你可以在下面的[格式化差异](#formatting-differences)中找到它们。
+
+Biome 的默认选项也与 Prettier 不同。例如，Biome 使用制表符缩进，而 Prettier 使用空格。
+
+<Aside type="tip" title="快速迁移">
+
+在项目中运行 `biome migrate prettier`，即可将你的 Prettier 配置文件转换为 `biome.json` 配置文件。详情请参阅[从其他工具迁移](/installation/migrate-from-other-tools#migrate-from-prettier)。
+
+</Aside>
+
+### 性能
+
+根据[官方基准测试](https://github.com/biomejs/benchmark#results)，Biome 的格式化速度约为 Prettier 的 25 倍。
+
+在格式化速度会拖慢你的环节，这种性能差异尤其明显：保存时格式化、提交前钩子，以及检查整个仓库的 CI 任务。
+
+### 语言支持
+
+Prettier 和 Biome 开箱即用的语言集合不同。Prettier 对 HTML 以及 Vue、Angular 等 HTML 超级语言的支持更稳定，并且拥有庞大的社区插件生态。
+
+详情请参阅 [Prettier 的文档](https://prettier.io/docs/)和 [Biome 的语言支持](/introduction/language-support)页面。
+
+### 格式化差异
+
+在少数情况下，Biome 会故意以不同于 Prettier 的方式格式化代码，通常是为了更一致。你不太可能遇到其中的大多数，但它们解释了为什么迁移后可能会有几行代码发生变化。
+
+#### 未加引号的对象属性
+
+两个格式化器都会移除合法标识符属性名上的引号。Prettier 只对 ES5 中合法的标识符这样做，而 Biome 对如今合法的任何标识符都这样做：
+
+<Code lang="js" title="example.js" ins="5" del="4" code={"const obj = {\n  a: true,\n  b: true,\n  \"𐊧\": true, // Prettier\n  𐊧: true, // Biome\n};"} />
+
+#### 计算键中的赋值
+
+在对象字面量中，Prettier 会给计算键中的赋值加上括号，但在类中不会。两种情况下 Biome 都不会加括号：
+
+<Code lang="js" title="example.js" ins="3" del="2" code={"a = {\n  [(x = 0)]: 1, // Prettier\n  [x = 0]: 1, // Biome\n};\n\nclass C {\n  [x = 0] = 1;\n}"} />
+
+#### 箭头函数类型参数中的尾随逗号
+
+在 `.tsx` 文件中，类型参数列表有时需要尾随逗号，以免被误认为 JSX 元素。即使默认类型已经让代码没有歧义，Prettier 也会加上这个逗号。Biome 只在需要时才添加：
+
+<Code lang="tsx" title="example.tsx" ins="2" del="1" code={"<T = unknown,>() => {}; // Prettier\n<T = unknown>() => {}; // Biome"} />
+
+#### 非空断言周围的括号
+
+在 TypeScript 中，`(a?.b)!`、`(a?.b!)` 和 `a?.b!` 含义相同。Prettier 会保留括号，并把 `!` 移到括号外。Biome 会移除括号，让这三者写法一致：
+
+<Code lang="ts" title="example.ts" ins="2" del="1" code={"(a?.b)! // Prettier\na?.b! // Biome"} />
+
+#### 含语法错误的代码
+
+Biome 的解析器比 Prettier 更严格。它会报告 Prettier 接受的错误，例如重复的类修饰符、函数外的 `return`，或对可选链赋值。
+
+当一段代码包含此类错误时，Biome 会原样保留它而不进行格式化，因为格式化无效代码可能改变其含义。Prettier 则会把它当作有效代码来格式化，并可能悄悄丢弃其中一部分：
+
+<Code lang="ts" title="example.ts" ins="3, 7" del="2, 6" code={"class Foo {\n  private a = 1; // Prettier\n  private public a  = 1; // Biome\n}\n\na?.b = c; // Prettier\n(a?.b) = c; // Biome"} />
+
+修复错误后，Biome 会正常格式化该代码。
+
+## Biome 与 ESLint 的对比
+
+[ESLint](https://eslint.org/) 是 JavaScript 的标准 Linter，背后有十年的规则和插件积累。Biome 的 Linter 从中借鉴了很多，但并不是作为它的直接替代品构建的。
+
+### 规则与兼容性
+
+Biome 内置 **903** 条规则，其中大部分移植自 ESLint 及其流行插件，如 `eslint-plugin-react`、`eslint-plugin-jsx-a11y`、`eslint-plugin-import` 和 `eslint-plugin-unicorn`。你可以在[规则来源](/linter/rules#rule-sources)中找到每条 Biome 规则的原出处。
+
+Biome 团队会精心审核每条 Lint 规则，每条规则都遵循[规则支柱](/introduction/why-biome#informative-and-actionable)。因此，有些规则与 ESLint 中的对应规则名称不同、支持的选项更少，或行为略有差异，这是为了在跨语言时提供更一致的体验。
+
+规则名使用 `camelCase`，而不是 ESLint 的 `kebab-case`；Biome 经常选择不同的名称，以更清楚地表达规则的意图。例如，ESLint 的 `eqeqeq` 在 Biome 中叫作 `noDoubleEquals`。
+
+<Aside type="tip" title="快速迁移">
+
+在项目中运行 `biome migrate eslint`，即可将你的 ESLint 配置转换为 `biome.json` 配置文件。详情请参阅[从其他工具迁移](/installation/migrate-from-other-tools#migrate-from-eslint)。
+
+</Aside>
+
+### 性能
+
+根据[官方基准测试](https://github.com/biomejs/benchmark#results)，Biome 的 Lint 速度约为 ESLint 的 15 倍。
+
+在 Lint 速度会拖慢你的环节，这种性能差异尤其明显：在你输入时实时跟上的诊断信息，以及检查整个仓库的 CI 任务。
+
+### 配置与插件
+
+在典型的 ESLint 配置中，你需要把解析器、TypeScript 插件、框架和库插件，以及用于兼容 Prettier 的 `eslint-config-prettier` 串联起来。
+
+Biome 只需要 `@biomejs/biome`，以及可选的 `biome.json` 配置文件，用于更精细的控制。
+
+ESLint 有一个 Biome 无法运行的 JavaScript 插件生态。作为替代，你可以用 [GritQL](/guides/plugins) 编写 Biome 插件，它是一种匹配代码并报告诊断信息的模式语言；也可以用 [JavaScript](/guides/plugins#create-a-javascript-plugin) 和 Biome 自己的插件 API 来编写。
+
+### 类型感知 Lint
+
+ESLint 需要 `typescript-eslint` 和 TypeScript 编译器才能进行类型感知 Lint。Biome 自带一组[类型感知规则](/linter/domains#types)，不依赖 `typescript` 包。
+
+类型感知规则在 Biome 的 [v2 版本](/blog/biome-v2/)中引入。规则数量比 `typescript-eslint` 少得多，但覆盖范围在不断扩大。
+
+## Biome 与 Oxc 的对比
+
+[Oxc](https://oxc.rs/) 是一组用 Rust 编写的 JavaScript 工具集合：解析器、Linter（`oxlint`）、格式化器（`oxfmt`）、转换器和压缩器。它的灵感来自 Rome，也就是 Biome 分叉自的那个项目，因此两者都追求为 Web 提供快速的原生工具。
+
+### 范围与兼容性
+
+Oxc 采取了与 Biome 不同的思路：它的每个工具都是某个现有工具的替代品，并拥有各自的配置文件。
+
+Oxlint 使用与 ESLint 相同的规则名和选项，其 alpha 插件 API 也与 ESLint 兼容，因此大多数现有 ESLint 插件开箱即用。Oxfmt 与 Prettier 的输出一致，并通过了 Prettier 的 JavaScript 和 TypeScript 一致性测试。
+
+Biome 的工具都放在同一个包里，共享同一个配置文件。它的格式化器兼容 Prettier，Linter 移植了大多数 ESLint 规则，但 Biome 更为主张自己的设计：它修改了一些规则和格式化选项，以在整条工具链中提供更一体化的体验。
+
+### 性能与架构
+
+两个项目都很快。在 [Oxc 的官方基准测试](https://oxc.rs/docs/guide/benchmarks.html)中，Oxc 的解析器比 Biome 的快 5 倍，Oxfmt 比 Biome 的格式化器快 3 倍。两个项目都比 Prettier 和 ESLint 快很多倍。
+
+部分差异来自设计选择。Biome 的解析器生成一棵[具体语法树](/internals/architecture/#parser-and-cst)，并被设计成[具有韧性和可恢复性](/internals/architecture/#resilient-and-recoverable-parser)，这牺牲了一些速度，但让 Biome 能在代码仍有语法错误时格式化和 Lint，从而让你边输入边得到反馈。
+
+### 语言支持
+
+Oxlint 的定位只是 JavaScript 和 TypeScript 的 Linter，而 Biome 还会 Lint CSS、SCSS、JSON、GraphQL、HTML、YAML 和 Markdown。
+
+Oxfmt 和 Biome 开箱即支持的语言集合不同。Oxfmt 总体支持更多语言，因为它对尚未原生实现的那些语言捆绑了 Prettier。Biome 支持的每一种语言都是原生实现的。
+
+详情请参阅 [Oxfmt 语言支持](https://oxc.rs/docs/guide/usage/formatter/language-support.html)和 [Biome 语言支持](/introduction/language-support)页面。
+
+### 类型感知 Lint
+
+Oxlint 通过 `oxlint-tsgolint` 包加入类型感知 Lint。它基于 `typescript-go` 构建，包含了 `typescript-eslint` 的大多数类型感知规则。
+
+Biome 自行推断类型，不需要安装 TypeScript。它的类型感知规则数量比 Oxlint 少得多，但覆盖范围在不断扩大。

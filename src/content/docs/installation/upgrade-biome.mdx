@@ -1,0 +1,88 @@
+---
+title: 升级 Biome
+description: 将 Biome 升级到新版本、查看每个主版本的升级指南，并了解每种发布类型可能带来的变化。
+anchors: ["upgrade-via-cli","automate-upgrades","upgrade-guides","versioning","patch-release","minor-release","major-release","why-pinning-the-version-is-important"]
+toc: [{"level":2,"text":"通过 CLI 升级","id":"upgrade-via-cli"},{"level":2,"text":"自动化升级","id":"automate-upgrades"},{"level":2,"text":"升级指南","id":"upgrade-guides"},{"level":2,"text":"版本管理","id":"versioning"},{"level":3,"text":"补丁版本","id":"patch-release"},{"level":3,"text":"次版本","id":"minor-release"},{"level":3,"text":"主版本","id":"major-release"},{"level":3,"text":"为什么版本锁定很重要","id":"why-pinning-the-version-is-important"}]
+---
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+import PackageManagerCommand from "@/components/mdx/PackageManagerCommand.astro";
+import Steps from "@/components/mdx/Steps.astro";
+
+本页说明如何在项目中升级 Biome，列出每个主版本的升级指南，并介绍每种发布类型可能带来的变化。每个版本的所有变更请参阅[变更日志](/internals/changelog)。
+
+## 通过 CLI 升级
+
+<Steps>
+
+1. 使用与安装时相同的方法安装 Biome 的最新版本：
+
+   <PackageManagerCommand
+     npm={["i -D -E @biomejs/biome@latest"]}
+     pnpm={["add -D -E @biomejs/biome@latest"]}
+     yarn={["add -D -E @biomejs/biome@latest"]}
+     bun={["add -D -E @biomejs/biome@latest"]}
+     deno={["add -D npm:@biomejs/biome@latest"]}
+     standalone={"biome upgrade"}
+   />
+
+   当你运行 `biome upgrade` 时，Biome 会检测它是通过 Homebrew 安装的还是以普通二进制文件安装的，并相应地升级。如果检测有误，请设置 [`BIOME_DISTRIBUTION` 环境变量](/reference/environment-variables#biome_distribution)。如果你通过 Winget 或 pacman 安装 Biome，请改用相应的工具更新。
+
+2. 运行 [`migrate`](/reference/cli#biome-migrate) 命令以更新配置：
+
+   <PackageManagerBiomeCommand command="migrate --write" />
+
+3. 检查命令的输出。`migrate` 命令会更新你的配置以*缓解*可能的破坏性变更，但在某些情况下你需要执行一些手动步骤。如果是这样，命令会向你指出这些步骤。
+
+</Steps>
+
+## 自动化升级
+
+如果你使用 [Renovate](https://docs.renovatebot.com/) 更新依赖，它还能让 Biome 配置文件中的 `$schema` 版本保持最新。将 [`customManagers:biomeVersions`](https://docs.renovatebot.com/presets-customManagers/#custommanagersbiomeversions) 预设添加到 Renovate 配置的 `extends` 列表中：
+
+<Code lang="json" title="renovate.json" code={"{\n  \"$schema\": \"https://docs.renovatebot.com/renovate-schema.json\",\n  \"extends\": [\"customManagers:biomeVersions\"]\n}"} />
+
+## 升级指南
+
+每个主版本都附有一份升级指南，说明其破坏性变更以及如何更新你的项目：
+
+- [升级到 v2](/installation/upgrade-to-biome-v2)
+
+## 版本管理
+
+Biome 遵循[语义化版本](https://semver.org/)。即使是补丁版本也可能改变格式化或 Lint 结果，因此请在项目中[锁定 Biome 的精确版本](#why-pinning-the-version-is-important)。
+
+由于 Biome 是一个工具链，某项变更属于主版本、次版本还是补丁版本并不总是那么明确。Biome 团队按以下方式划分变更。
+
+### 补丁版本
+
+补丁版本修复缺陷并进行内部改进。它们会增加版本号的最后一位，例如从 `2.6.7` 到 `2.6.8`。你不需要修改配置，但格式化或 Lint 结果仍可能略有变化。
+
+补丁版本包含以下变更：
+
+* 修复 Lint 规则中的误报，以及不正确的代码建议。
+* 修复会产生无效代码或改变程序行为的格式化问题。
+* 进行内部变更，例如重构和性能改进。
+
+### 次版本
+
+次版本新增功能。它们会增加版本号的中间一位，例如从 `2.5.3` 到 `2.6.0`。次版本可能会报告新的 Lint 错误，例如在新增推荐规则时。
+
+次版本包含以下变更：
+
+* 新增规则，或将规则从 *nursery* 分组提升到稳定分组。
+* 支持新的语言特性。
+* 新增默认情况下不会改变结果的配置选项。
+
+### 主版本
+
+主版本包含可能需要更新配置的破坏性变更。它们会增加版本号的第一位，例如从 `1.9.4` 到 `2.0.0`。每个主版本都附有一份[升级指南](#upgrade-guides)。
+
+主版本包含以下变更：
+
+* 以会改变结果的方式修改配置选项或其默认值。
+* 修改 Biome 的公共 API。
+
+### 为什么版本锁定很重要
+
+对 Lint 规则和格式化布局的修复可能导致你的脚本失败，即使是补丁版本也可能产生略有不同的格式化或 Lint 结果。请在 `package.json` 中保存 Biome 的*精确*版本，而不是使用范围运算符，这样每位团队成员和你的 CI 环境都会使用同一版本，脚本也不会意外失败。

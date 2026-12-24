@@ -4,7 +4,7 @@ const require = createRequire('C:/Users/bbylw/.pwl/noop.js');
 const { chromium } = require('playwright-core');
 const BASE = process.env.SHOT_BASE || 'http://127.0.0.1:' + (process.env.PORT || 8199);
 
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/formatter/', '/guides/getting-started/', '/linter/domains/', '/reference/cli/', '/reference/configuration/', '/assist/javascript/actions/', '/internals/people-and-credits/', '/recipes/gritql-plugins/', '/nope/'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/guides/formatter/', '/installation/quick-start/', '/linter/domains/', '/reference/cli/', '/reference/configuration/', '/guides/assist/', '/internals/people-and-credits/', '/recipes/gritql-plugins/', '/nope/'];
 const W = Number(process.env.W || 390);
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });

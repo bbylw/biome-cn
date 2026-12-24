@@ -38,9 +38,9 @@
 
 **Biome 是一个[快速的格式化工具](https://github.com/biomejs/benchmark#formatting)**，适用于 _JavaScript_、_TypeScript_、_JSX_、_JSON_ 等，与 _Prettier_ 的兼容性达到了 **[97%](https://algora.io/challenges/prettier)**。
 
-**Biome 是一个[高性能的 Linter](https://github.com/biomejs/benchmark#linting)**，适用于 _JavaScript_、_TypeScript_、_JSX_ 等，包含了来自 ESLint、typescript-eslint 和[其他来源](https://github.com/biomejs/biome/discussions/3)的 **[500 余项规则](https://biomejs.dev/zh-cn/linter/javascript/rules/)**。它**输出详细且有上下文诊断信息**，能帮助你优化代码，成为一名更好的程序员！
+**Biome 是一个[高性能的 Linter](https://github.com/biomejs/benchmark#linting)**，适用于 _JavaScript_、_TypeScript_、_JSX_ 等，包含了来自 ESLint、typescript-eslint 和[其他来源](https://github.com/biomejs/biome/discussions/3)的 **[900 余项规则](https://biomejs.dev/linter/rules/)**。它**输出详细且有上下文诊断信息**，能帮助你优化代码，成为一名更好的程序员！
 
-**Biome** 从一开始就设计为[在编辑器中交互式使用](https://biomejs.dev/zh-cn/editors/first-party-extensions/)。它可以在你编写代码时格式化并检查出不规范的代码。
+**Biome** 从一开始就设计为[在编辑器中交互式使用](https://biomejs.dev/zh-cn/configuration/editors/)。它可以在你编写代码时格式化并检查出不规范的代码。
 
 ### 安装
 
@@ -68,7 +68,7 @@ npx @biomejs/biome ci ./src
 
 ## 文档
 
-查看我们的[主页][biomejs]以了解更多关于 Biome 的信息，或者直接前往[入门指南][getting-started]开始使用 Biome。
+查看我们的[主页][biomejs]以了解更多关于 Biome 的信息，或者直接前往[快速开始][getting-started]开始使用 Biome。
 
 ## 更多信息
 
@@ -76,7 +76,7 @@ npx @biomejs/biome ci ./src
 
 **Biome** 旨在支持[所有主要的现代网络开发语言][language-support]。
 
-**Biome** [不需要 Node.js](https://biomejs.dev/zh-cn/guides/manual-installation/) 就可以运行。
+**Biome** [不需要 Node.js](https://biomejs.dev/zh-cn/installation/install-biome/) 就可以运行。
 
 **Biome** 有一流的 LSP 支持，具有精密的解析器，可以完全保真地表示源文本，并具有顶级的错误恢复能力。
 
@@ -183,5 +183,5 @@ npx @biomejs/biome ci ./src
 
 [biomejs]: https://biomejs.dev/zh-cn/
 [biome-philosophy]: https://biomejs.dev/zh-cn/internals/philosophy/
-[language-support]: https://biomejs.dev/zh-cn/internals/language-support/
-[getting-started]: https://biomejs.dev/zh-cn/guides/getting-started/
+[language-support]: https://biomejs.dev/zh-cn/introduction/language-support/
+[getting-started]: https://biomejs.dev/zh-cn/installation/quick-start/

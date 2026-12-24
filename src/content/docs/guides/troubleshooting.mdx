@@ -1,0 +1,117 @@
+---
+title: 故障排查
+description: 查明 Biome 为什么运行缓慢、占用大量内存或行为不符合预期。
+anchors: ["biome-is-slow","ignore-build-output","check-for-project-rules","profile-type-inference","find-the-slow-files","biome-uses-a-lot-of-memory","check-what-biome-sees","debug-your-editor","find-the-daemon-logs","record-the-lsp-trace-in-vs-code","report-a-problem"]
+toc: [{"level":2,"text":"Biome 运行缓慢","id":"biome-is-slow"},{"level":3,"text":"忽略构建输出","id":"ignore-build-output"},{"level":3,"text":"检查项目规则","id":"check-for-project-rules"},{"level":3,"text":"分析类型推断","id":"profile-type-inference"},{"level":3,"text":"找出缓慢的文件","id":"find-the-slow-files"},{"level":2,"text":"Biome 占用大量内存","id":"biome-uses-a-lot-of-memory"},{"level":2,"text":"检查 Biome 看到了什么","id":"check-what-biome-sees"},{"level":2,"text":"调试你的编辑器","id":"debug-your-editor"},{"level":3,"text":"查找守护进程日志","id":"find-the-daemon-logs"},{"level":3,"text":"在 VS Code 中记录 LSP 跟踪","id":"record-the-lsp-trace-in-vs-code"},{"level":2,"text":"报告问题","id":"report-a-problem"}]
+---
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+
+Biome 的设计目标是快速运行，并且无需太多配置。当它没有做到时，原因通常是它不应该查看的文件夹，或者某条规则需要比其他规则做更多工作。
+
+## Biome 运行缓慢
+
+大多数变慢是因为 Biome 处理的文件超出了必要范围，或者是因为某条规则需要分析整个项目。请按顺序尝试以下步骤，并在每一步之后检查情况是否有改善。
+
+### 忽略构建输出
+
+`dist/` 或 `build/` 等文件夹通常包含你不需要检查的大型压缩文件。在 [`files.includes`](/reference/configuration#filesincludes) 中用[强制忽略模式](/reference/configuration#glob-syntax-reference)排除它们，该模式以 `!!` 开头：
+
+<Code lang="json" title="biome.json" code={"{\n  \"files\": {\n    \"includes\": [\"**\", \"!!**/dist\", \"!!**/build\"]\n  }\n}"} />
+
+与普通的 `!` 模式不同，`!!` 模式还会阻止 Biome 在后台为这些文件建立索引。
+
+### 检查项目规则
+
+有些规则需要关于整个项目的信息，例如检测导入循环、无法解析的导入或未处理的 Promise。启用其中之一时，Biome 会先扫描你的项目及其依赖，这可能会让大型代码库的处理速度慢上数倍。
+
+这些规则属于 [`project`](/linter/domains#project) 和 [`types`](/linter/domains#types) 规则域。尝试禁用这些规则域，看看它们是否是原因：
+
+<Code lang="json" title="biome.json" code={"{\n  \"linter\": {\n    \"domains\": {\n      \"project\": \"none\",\n      \"types\": \"none\"\n    }\n  }\n}"} />
+
+如果这有帮助，但你想保留这些规则，那么变慢很可能来自扫描你的依赖。作为测试，请在 `files.includes` 中用 `"!!**/node_modules"` 强制忽略 `node_modules`。
+
+之后来自依赖的类型信息将不再可用，因此只忽略引发问题的那一个依赖。接下来的几节会帮你找到它。
+
+### 分析类型推断
+
+如果变慢来自 [`types`](/linter/domains#types) 规则域，请向 `lint` 或 `check` 传入 `--profile-type-inference`，查看 Biome 在类型推断上花了多长时间。该标志从 Biome v2.6 起可用。
+
+<PackageManagerBiomeCommand command="lint --profile-type-inference" />
+
+报告按文件对结果分组，并且只列出每个文件中最耗时的操作。要查看所有操作，再传入 `--verbose`。输出很长，因此请一次只分析一个文件：
+
+<PackageManagerBiomeCommand command="lint --profile-type-inference --verbose src/slow-file.ts" />
+
+### 找出缓慢的文件
+
+如果上面的步骤没有帮助，请记录一份跟踪来查看哪些文件耗时最长。用以下标志运行任意命令：
+
+<PackageManagerBiomeCommand command="lint --log-level=tracing --log-kind=json --log-file=tracing.json" />
+
+这会把每个步骤的耗时信息写入 `tracing.json`。该文件可能很大，因此可以使用 [`jq`](https://jqlang.org/) 这类工具来筛选。例如，列出 Biome 分析每个文件所花的时间：
+
+```shell
+jq 'select(.span.name == "pull_diagnostics") | { path: .span.path, time_busy: .["time.busy"] }' tracing.json > slowest.json
+```
+
+将 `pull_diagnostics` 替换为其他步骤即可调查该步骤：
+
+| 步骤 | 衡量内容 |
+| --- | --- |
+| `pull_diagnostics` | 对文件进行 Lint 和分析。 |
+| `format_file` | 格式化文件。 |
+| `open_file_internal` | 打开并解析文件。它的 `reason` 字段会告诉你文件为什么被打开。 |
+| `update_module_graph_internal` | 为项目规则索引文件。 |
+
+一旦知道哪些文件较慢，就排除它们，或者[报告问题](#report-a-problem)，让 Biome 团队来调查。
+
+## Biome 占用大量内存
+
+如果你的编辑器中 Biome 进程占用大量内存，你很可能启用了来自 [`project`](/linter/domains#project) 或 [`types`](/linter/domains#types) 规则域的规则。
+
+为了理解你的类型，Biome 会读取依赖（包括依赖的依赖）的类型定义（`.d.ts` 文件）。这是必要的，因为一个库可能暴露来自另一个你并未直接安装的包的类型。
+
+要减少内存占用，请按照 [Biome 运行缓慢](#biome-is-slow)中的相同步骤操作。
+
+## 检查 Biome 看到了什么
+
+当 Biome 的行为不符合你的预期时，例如它忽略了某个文件或某条规则，`rage` 命令会打印 Biome 实际使用的配置和环境：
+
+<PackageManagerBiomeCommand command="rage --linter --formatter" />
+
+要逐步查看 Biome 做了什么，请使用 [`BIOME_LOG_FILE` 和 `BIOME_LOG_LEVEL`](/reference/environment-variables#biome_log_level) 环境变量将日志写入文件：
+
+```shell
+BIOME_LOG_FILE=biome-debug.log BIOME_LOG_LEVEL=debug biome check .
+```
+
+## 调试你的编辑器
+
+如果问题只发生在编辑器中，请查看编辑器所用 Biome 进程的日志。
+
+### 查找守护进程日志
+
+Biome 守护进程（编辑器扩展会连接到它）把日志保存在名为 `biome-logs` 的文件夹中。该文件夹的位置取决于你的操作系统：
+
+- Linux: `~/.cache/biome`
+- Windows: `C:\Users\<UserName>\AppData\Local\biomejs\biome\cache`
+- macOS: `/Users/<UserName>/Library/Caches/dev.biomejs.biome`
+
+在其他操作系统上，该文件夹位于系统的临时目录中。要打印准确路径，请运行：
+
+<PackageManagerBiomeCommand command="explain daemon-logs" />
+
+Biome 每小时轮换一次日志文件。要把这些日志包含在缺陷报告中，请在 `rage` 命令中添加 `--daemon-logs`。
+
+### 在 VS Code 中记录 LSP 跟踪
+
+当你向 VS Code 扩展报告问题时，Biome 团队可能会要求你提供 LSP 跟踪。将 [`biome.lsp.trace.server`](/reference/vscode#biomelsptraceserver) 设置设为 `verbose`，并重复触发问题的操作。跟踪会出现在 [Output](vscode://workbench/panel) 面板中，位于 `Biome LSP trace (xxx)` 选项下。
+
+## 报告问题
+
+如果你仍然无法解决，请[提交 issue](https://github.com/biomejs/biome/issues/new/choose)并包含：
+
+- `biome rage --linter --formatter` 的输出。
+- 如果可以分享，提供一个能复现问题的仓库链接。
+- 对于性能问题，提供项目中的文件数量和你测得的耗时。

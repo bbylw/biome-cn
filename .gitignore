@@ -8,3 +8,7 @@ pipeline/work/
 pipeline/manifest.json
 .DS_Store
 *.tsbuildinfo
+pipeline/meta.json
+pipeline/meta/
+pipeline/parts.json
+pipeline/source.json

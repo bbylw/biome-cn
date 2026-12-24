@@ -12,12 +12,12 @@ const SHOTS = [
   ['/reference/configuration/', 'configuration-code', 'light', 1440, 1400],
   ['/reference/diagnostics/', 'diagnostics', 'dark', 1440, 200],
   ['/internals/people-and-credits/', 'people', 'light', 1440, 0],
-  ['/assist/javascript/actions/', 'assist-actions', 'light', 1440, 0],
+  ['/guides/assist/', 'assist', 'light', 1440, 0],
   ['/linter/domains/', 'domains', 'dark', 1440, 0],
   ['/', 'home-mob', 'light', 390, 0],
-  ['/guides/getting-started/', 'gs-mob', 'dark', 390, 0],
-  ['/formatter/differences-with-prettier/', 'diff-table', 'light', 1440, 0],
-  ['/recipes/git-hooks/', 'hooks', 'light', 1440, 300],
+  ['/installation/quick-start/', 'qs-mob', 'dark', 390, 0],
+  ['/introduction/comparison-with-other-tools/', 'diff-table', 'light', 1440, 0],
+  ['/configuration/integrate-with-vcs/', 'hooks', 'light', 1440, 300],
 ];
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--force-prefers-reduced-motion'] });

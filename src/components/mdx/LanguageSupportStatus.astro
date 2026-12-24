@@ -1,0 +1,26 @@
+---
+/**
+ * 官方 LanguageSupportStatus 的站内实现：统一用 Phosphor 图标与站内色板，
+ * 语义与上游一致（supported / experimental / inProgress / notStarted）。
+ */
+type StatusId = 'supported' | 'experimental' | 'inProgress' | 'notStarted';
+interface Props { status?: StatusId; label?: string; decorative?: boolean }
+const { status = 'supported', label, decorative = false } = Astro.props;
+
+const STATUS: Record<StatusId, { glyph: string; text: string; cls: string }> = {
+  supported: { glyph: 'ph-check-circle', text: '已支持', cls: 'ok' },
+  experimental: { glyph: 'ph-warning', text: '实验性', cls: 'warn' },
+  inProgress: { glyph: 'ph-clock', text: '开发中', cls: 'wip' },
+  notStarted: { glyph: 'ph-x-circle', text: '未开始', cls: 'off' },
+};
+const s = STATUS[status] ?? STATUS.supported;
+const text = label ?? s.text;
+---
+<span
+  class:list={['ls-status', `ls-status--${s.cls}`]}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : text}
+  title={decorative ? undefined : text}
+>
+  <span class:list={['ph', s.glyph]} aria-hidden="true"></span>
+</span>

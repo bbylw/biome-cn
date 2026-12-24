@@ -1,0 +1,204 @@
+---
+title: 插件
+description: 当 Biome 的内置规则不够用时，使用社区提供的插件，或用 GritQL 或 JavaScript 编写你自己的 Lint 规则。
+anchors: ["community-plugins","create-a-gritql-plugin","report-a-diagnostic","suggest-a-fix","lint-other-languages","learn-more-about-gritql","create-a-javascript-plugin","report-a-diagnostic-2","suggest-a-fix-2","run-a-plugin-on-some-files","load-a-plugin-from-a-shared-configuration","check-which-plugins-run","silence-a-plugin"]
+toc: [{"level":2,"text":"社区插件","id":"community-plugins"},{"level":2,"text":"创建 GritQL 插件","id":"create-a-gritql-plugin"},{"level":3,"text":"报告诊断信息","id":"report-a-diagnostic"},{"level":3,"text":"建议修复","id":"suggest-a-fix"},{"level":3,"text":"Lint 其他语言","id":"lint-other-languages"},{"level":3,"text":"进一步了解 GritQL","id":"learn-more-about-gritql"},{"level":2,"text":"创建 JavaScript 插件","id":"create-a-javascript-plugin"},{"level":3,"text":"报告诊断信息","id":"report-a-diagnostic-2"},{"level":3,"text":"建议修复","id":"suggest-a-fix-2"},{"level":2,"text":"对部分文件运行插件","id":"run-a-plugin-on-some-files"},{"level":2,"text":"从共享配置加载插件","id":"load-a-plugin-from-a-shared-configuration"},{"level":2,"text":"查看哪些插件会运行","id":"check-which-plugins-run"},{"level":2,"text":"抑制插件","id":"silence-a-plugin"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+import Steps from "@/components/mdx/Steps.astro";
+
+当你的项目存在没有内置规则能够覆盖的约定时，例如禁止某个函数或某个导入，插件可以强制执行该约定。你可以[使用社区提供的插件](#community-plugins)，也可以用以下两种格式之一编写自己的插件：
+
+- **[GritQL](#create-a-gritql-plugin)** 插件通过展示代码的样子来描述你要查找的代码。它们只需要很少的代码，Biome 也能把其内存占用控制在较低水平。但它们会在每个文件上运行，即使模式无法匹配，并且不能使用语义模型或文件路径等信息。
+- **[JavaScript](#create-a-javascript-plugin)** 插件是 JavaScript 或 TypeScript 模块。它们可以使用语法树、语义模型和文件路径，但实现同样一条规则所需的代码比 GritQL 多得多。Biome 无法限制它们使用的内存，而且慢插件会拖慢所有使用 Biome 的人。
+
+[语言支持](/introduction/language-support)表显示了每种格式支持哪些语言。
+
+## 社区插件
+
+社区插件是包含 GritQL 或 JavaScript 规则的 npm 包。要使用某个插件，请安装该包，并在 `plugins` 中启用它的规则，具体做法见[发布包](/guides/publish-packages#publish-plugin-rules)。
+
+| 插件 | 说明 | 链接 |
+| --- | --- | --- |
+| `biome-plugin-padding` | 定义规则来控制相邻 JavaScript 和 TypeScript 语句之间的空行，并让 Biome 自动添加或删除这些空行。这是 ESLint Stylistic 的 @stylistic/padding-line-between-statements 的 Biome 替代方案。 | [仓库](https://github.com/Alexandrsv/biome-plugin-padding) |
+| `biome-plugin-boundaries` | 设置哪些文件夹可以导入哪些文件夹，并在文件违反规则时收到错误。 | [仓库](https://github.com/bbehjoo/biome-plugin-boundaries) |
+
+要将你的插件添加到此列表，请提交一个 pull request，将其添加到 [`src/content/plugins.yaml`](https://github.com/biomejs/website/edit/main/src/content/plugins.yaml)。
+
+<Aside type="caution" title="第三方插件">
+
+Biome 团队不维护这些插件，也不对其内容负责。
+
+</Aside>
+
+## 创建 GritQL 插件
+
+GritQL 插件使用 [GritQL](/reference/gritql) 编写，这是一种用于查找和重写代码的模式语言。
+
+<Steps>
+
+1. **编写插件**。在项目的任意位置创建一个扩展名为 `.grit` 的文件。下面这个插件会报告每次对 `Object.assign()` 的调用：
+
+    
+    <Code lang="grit" title="no-object-assign.grit" code={"`$fn($args)` where {\n    $fn <: `Object.assign`,\n    register_diagnostic(\n        span = $fn,\n        message = \"Prefer object spread instead of `Object.assign()`\"\n    )\n}"} />
+    
+
+    反引号之间的模式会匹配与它形式相似的代码，`$fn` 和 `$args` 会捕获对应位置的任意内容。
+
+2. **在配置中启用它**。将该文件的路径添加到 `biome.json` 文件顶层的 `plugins` 列表中：
+
+    
+    <Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\"./no-object-assign.grit\"]\n}"} />
+    
+
+3. **运行 Linter**。插件会作为 `biome lint` 和 `biome check` 的一部分运行，其诊断信息与其他诊断信息看起来一样：
+
+    ```text
+    src/config.ts:12:17 plugin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      ✖ Prefer object spread instead of `Object.assign()`
+
+        11 │ export function createConfig(config: Partial<Config>) {
+      > 12 │   return resolve(Object.assign({}, DEFAULTS, config));
+           │                  ^^^^^^^^^^^^^
+        13 │ }
+    ```
+
+</Steps>
+
+### 报告诊断信息
+
+`register_diagnostic()` 会在模式匹配时报告一条诊断信息。它接受四个参数：
+
+- `span`（必填）：要高亮的代码，通常是在模式中捕获的变量。
+- `message`（必填）：要显示的消息。
+- `severity`：`"hint"`、`"info"`、`"warn"` 或 `"error"` 之一。默认值为 `"error"`。
+- `fix_kind`：插件的修复是 `"safe"` 还是 `"unsafe"`。参见[建议修复](#suggest-a-fix)。
+
+插件还可以使用 GritQL 的任何[内置函数](https://docs.grit.io/language/functions#built-in-functions)。
+
+### 建议修复
+
+插件可以使用 `=>` 运算符重写它匹配到的代码：
+
+<Code lang="grit" title="no-console-log.grit" code={"`console.log($msg)` as $call where {\n    register_diagnostic(\n        span = $call,\n        message = \"Use console.info instead of console.log.\",\n        severity = \"warn\",\n        fix_kind = \"safe\"\n    ),\n    $call => `console.info($msg)`\n}"} />
+
+插件修复的工作方式与[内置规则的修复](/guides/linter#fix-problems-automatically)相同：
+
+- 不使用 `--write` 时，Biome 会显示修复，但不会应用它。
+- 使用 `--write` 时，Biome 会应用标记为 `fix_kind = "safe"` 的修复。
+- 使用 `--write --unsafe` 时，Biome 也会应用不安全修复。
+
+如果省略 `fix_kind`，该修复会被视为不安全。
+
+### Lint 其他语言
+
+默认情况下，GritQL 插件匹配 JavaScript 和 TypeScript 代码。要改为匹配 CSS 或 JSON，请在文件顶部声明语言：
+
+<Code lang="grit" title="no-explicit-colors.grit" code={"language css;\n\n`$selector { $props }` where {\n    $props <: contains `color: $color` as $rule,\n    not $selector <: r\"\\.color-.*\",\n    register_diagnostic(\n        span = $rule,\n        message = \"Don't set explicit colors. Use `.color-*` classes instead.\"\n    )\n}"} />
+
+### 进一步了解 GritQL
+
+更多示例（例如禁止 `forEach` 或硬编码颜色）请参见 [GritQL 插件示例](/recipes/gritql-plugins)。你也可以阅读 [GritQL 参考](/reference/gritql)，了解如何编写模式、使用变量和条件，以及在代码片段不够精确时直接匹配 Biome 的语法节点。
+
+## 创建 JavaScript 插件
+
+<Aside type="caution">
+
+JavaScript 插件目前处于 **Developer Preview**（开发者预览）阶段。补丁版本中可能会发生破坏性变更，并且有些功能尚缺失。请在 [JavaScript 插件跟踪 issue](https://github.com/biomejs/biome/issues/11420) 中分享你的反馈。
+
+</Aside>
+
+JavaScript 插件是导出 Lint 规则的 JavaScript 或 TypeScript 模块。它们适用于 JavaScript、TypeScript 及其变体（例如 JSX）。
+
+<Steps>
+
+1. **编写插件**。在项目的任意位置创建一个扩展名为 `.js` 或 `.ts` 的文件。如果你用 TypeScript 编写，请安装提供类型的 `@biomejs/runtime` 包。下面这个插件会报告每次对 `Object.assign()` 的调用：
+
+    
+    <Code lang="ts" title="no-object-assign.ts" code={"import { ast, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\";\n\nexport const noObjectAssign = defineRule({\n  query: ast(\"JS_CALL_EXPRESSION\"),\n  run(node) {\n    const callee = node.callee;\n    if (callee?.text === \"Object.assign\") {\n      registerDiagnostic(callee, \"error\", \"Prefer object spread instead of `Object.assign()`\");\n    }\n  },\n});"} />
+    
+
+    `defineRule()` 根据 `query` 和 `run` 函数创建规则。`query` 用于选择要检查的语法节点，`run` 函数则由 Biome 为每个选中的节点调用。要查找语法节点的名称（例如 `JS_CALL_EXPRESSION`），请运行 [`biome inspect file`](/reference/cli#biome-inspect-file)，或打开 [Playground（在线试用）](/playground/) 的语法视图。
+
+2. **在配置中启用它**。将该文件的路径添加到 `biome.json` 文件顶层的 `plugins` 列表中：
+
+    
+    <Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\"./no-object-assign.ts\"]\n}"} />
+    
+
+3. **运行 Linter**。插件会作为 `biome lint` 和 `biome check` 的一部分运行，其诊断信息与其他诊断信息看起来一样：
+
+    ```text
+    src/config.ts:12:18 plugin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      ✖ Prefer object spread instead of `Object.assign()`
+
+        11 │ export function createConfig(config: Partial<Config>) {
+      > 12 │   return resolve(Object.assign({}, DEFAULTS, config));
+           │                  ^^^^^^^^^^^^^
+        13 │ }
+    ```
+
+</Steps>
+
+[JavaScript 插件 API](/reference/javascript-plugins)参考列出了查询、规则上下文、语义模型，以及用于检查节点种类和搜索语法树的辅助函数。
+
+### 报告诊断信息
+
+`registerDiagnostic()` 在节点上报告诊断信息。它接受四个参数：
+
+- 要高亮的节点；也可以传入 token 或 [trivia](/reference/javascript-plugins#trivia-apis) 片段，只高亮该部分。
+- 严重性等级，例如 `"information"`、`"warning"` 或 `"error"`。
+- 要显示的消息。
+- 可选的修复，将在下一节介绍。
+
+### 建议修复
+
+要建议修复，请使用 `createMutation()` 创建 mutation，向其中添加编辑操作，然后将它连同消息以及取值为 `"safe"` 或 `"unsafe"` 的 `kind` 一起传给 `registerDiagnostic()`。以下规则会移除 `debugger` 语句：
+
+<Code lang="ts" title="no-debugger.ts" code={"import { ast, createMutation, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\";\n\nexport const noDebugger = defineRule({\n  query: ast(\"JS_DEBUGGER_STATEMENT\"),\n  run(node) {\n    const mutation = createMutation(node);\n    mutation.removeNode(node);\n    registerDiagnostic(node, \"warning\", \"Unexpected debugger statement.\", {\n      mutation,\n      message: \"Remove the debugger statement.\",\n      kind: \"safe\",\n    });\n  },\n});"} />
+
+该修复的应用方式与 GritQL 插件和内置规则的修复相同：`--write` 应用安全修复，`--write --unsafe` 也会应用不安全修复。mutation 还可以替换节点和 token。`@biomejs/runtime` 包中的类型记录了每个方法。
+
+## 对部分文件运行插件
+
+默认情况下，插件会在 Biome Lint 的每个文件上运行。要将其限制为部分文件，请使用一个对象，其中包含 `path` 和一个由 [glob 模式](/reference/configuration#glob-syntax-reference)组成的 `includes` 列表：
+
+<Code lang="json" title="biome.json" code={"{\n  \"plugins\": [\n    {\n      \"path\": \"./react-plugin.grit\",\n      \"includes\": [\"src/components/**\"]\n    },\n    {\n      \"path\": \"./ts-only-plugin.grit\",\n      \"includes\": [\"src/**/*.ts\", \"!src/**/*.test.ts\"]\n    }\n  ]\n}"} />
+
+在此示例中，第一个插件只在 `src/components/` 中的文件上运行，第二个插件在 `src/` 中的 TypeScript 文件上运行，但测试文件除外。
+
+## 从共享配置加载插件
+
+当某个配置[扩展](/reference/configuration#extends)一个共享配置时，Biome 会从执行扩展的配置所在目录解析共享配置中的插件路径。若要改为加载随共享配置一起提供的插件，请将 `resolutionKind` 设置为 `"config"`：
+
+<Code lang="json" title="biome.shared.jsonc" code={"{\n  \"plugins\": [\n    {\n      \"path\": \"./plugins/no-object-assign.grit\",\n      \"resolutionKind\": \"config\"\n    }\n  ]\n}"} />
+
+然后扩展该共享配置：
+
+<Code lang="json" title="biome.json" code={"{\n  \"extends\": [\"./biome.shared.jsonc\"]\n}"} />
+
+现在 Biome 会从 `biome.shared.jsonc` 所在目录解析插件路径。`includes` glob 模式仍从 `biome.json` 所在目录解析。详情请参见 [`plugins.<ITEM>.resolutionKind`](/reference/configuration#pluginsitemresolutionkind)。
+
+要通过 npm 包共享插件和配置，请参见[发布包](/guides/publish-packages)。
+
+## 查看哪些插件会运行
+
+要列出你的配置启用的插件，以及每个插件运行的文件，请使用 [`biome inspect plugins`](/reference/cli#biome-inspect-plugins)。它还会显示每个 GritQL 插件的规则名称，你可以用该名称[抑制它](#silence-a-plugin)：
+
+<PackageManagerBiomeCommand command="inspect plugins" />
+
+传入 `--path` 可只列出适用于某个文件的插件。若只想运行你自己的插件（例如在编写插件时），请向 `lint` 或 `check` 传入 `--only=plugin`：
+
+<PackageManagerBiomeCommand command="lint --only=plugin" />
+
+## 抑制插件
+
+你可以像抑制内置规则那样，使用 `lint/plugin` 抑制注释来抑制插件的诊断信息。若只想抑制某一个插件，请添加它的名称：GritQL 插件使用去掉 `.grit` 扩展名的文件名，JavaScript 插件使用导出的规则名称：
+
+<Code lang="js" title="src/polyfills.js" ins="1" code={"// biome-ignore lint/plugin/no-object-assign: spread syntax is not available in this environment\nconst options = Object.assign({}, defaults, overrides);"} />
+
+要抑制所有插件，只写 `lint/plugin` 即可。其他类型的抑制注释请参见[抑制](/guides/suppressions#choose-what-to-ignore)。

@@ -1,11 +1,6 @@
 ---
 interface Props { title?: string; icon?: string; href?: string }
 const { title, icon, href } = Astro.props;
-const inner = <>
-  {icon && <span class={ICON(icon)} aria-hidden="true"></span>}
-  {title && <h4>{title}</h4>}
-  <slot />
-</>;
 function ICON(name: string) {
   return 'ph ' + (MAP[name] ?? MAP['circle']);
 }
@@ -25,6 +20,16 @@ const MAP: Record<string, string> = {
   circle: 'ph-circle',
 };
 ---
-{href
-  ? <a class="card" href={href}>{inner}</a>
-  : <div class="card">{inner}</div>}
+{href ? (
+  <a class="card" href={href}>
+    {icon && <span class={ICON(icon)} aria-hidden="true"></span>}
+    {title && <h4>{title}</h4>}
+    <slot />
+  </a>
+) : (
+  <div class="card">
+    {icon && <span class={ICON(icon)} aria-hidden="true"></span>}
+    {title && <h4>{title}</h4>}
+    <slot />
+  </div>
+)}

@@ -18,7 +18,7 @@ import Aside from "@/components/mdx/Aside.astro";
 - `homebrew`：通过运行 `brew upgrade biome` 来更新 Biome。
 - `standalone`：直接更新独立的 Biome 二进制文件。
 
-当 `biome upgrade` 无法正确检测 Biome 的安装方式时（例如自定义前缀下的 Homebrew 安装），使用此项。
+当 `biome upgrade` 无法正确检测 Biome 的安装方式时使用此项，例如自定义前缀下的 Homebrew 安装。
 
 ```shell
 BIOME_DISTRIBUTION=homebrew biome upgrade
@@ -67,7 +67,7 @@ BIOME_LOG_PREFIX_NAME=my-project.log biome start
 - `debug`：显示有助于调试的详细信息。
 - `tracing`：显示最详细的日志，包括 span 计时。
 
-在检查一个项目时，用它来查看 Biome 内部的 CLI 活动。
+在检查项目时，用它来查看 Biome 内部的 CLI 活动。
 
 ```shell
 BIOME_LOG_LEVEL=debug biome check .
@@ -119,7 +119,7 @@ BIOME_THREADS=2 biome ci .
 - `polling`：定期检查变更。这可能更慢，但在挂载或网络文件系统上可能效果更好。
 - `none`：禁用文件监视。守护进程和编辑器集成将不会检测到文件变更。
 
-当原生的文件通知不可靠时（例如在网络驱动器或挂载的文件系统上），使用 polling。
+当原生的文件通知不可靠时使用 polling，例如在网络驱动器或挂载的文件系统上。
 
 ```shell
 BIOME_WATCHER_KIND=polling biome start

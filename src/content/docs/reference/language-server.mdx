@@ -1,0 +1,171 @@
+---
+title: 语言服务器
+description: Biome 语言服务器的 LSP 方法与设置，以及在编辑器扩展中集成 Biome 的方式。
+anchors: ["supported-methods","extension-settings","require_configuration","configuration_path","inline_config","go_to_definition","integrate-biome-in-an-editor-extension","use-the-lsp-proxy","use-stdin","use-the-daemon-with-the-binary"]
+toc: [{"level":2,"text":"支持的方法","id":"supported-methods"},{"level":2,"text":"扩展设置","id":"extension-settings"},{"level":3,"text":"requireconfiguration","id":"require_configuration"},{"level":3,"text":"configurationpath","id":"configuration_path"},{"level":3,"text":"inlineconfig","id":"inline_config"},{"level":3,"text":"gotodefinition","id":"go_to_definition"},{"level":2,"text":"在编辑器扩展中集成 Biome","id":"integrate-biome-in-an-editor-extension"},{"level":3,"text":"使用 LSP 代理","id":"use-the-lsp-proxy"},{"level":3,"text":"使用 stdin","id":"use-stdin"},{"level":3,"text":"通过二进制文件使用守护进程","id":"use-the-daemon-with-the-binary"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+
+Biome 为[语言服务器协议（LSP）](https://microsoft.github.io/language-server-protocol/)提供一等支持。本页列出了 Biome 语言服务器的方法和设置，以及在编辑器扩展中集成 Biome 的方式。
+
+## 支持的方法
+
+Biome 语言服务器支持以下方法：
+- [`initialize`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#initialize)
+- [`initialized`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#initialized)
+- [`workspace/didChangeConfiguration`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_didChangeConfiguration)
+- [`workspace/didChangeWatchedFiles`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_didChangeWatchedFiles)
+- [`workspace/didChangeWorkspaceFolders`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_didChangeWorkspaceFolders)
+- [`textDocument/didOpen`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_didOpen)
+- [`textDocument/didChange`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_didChange)
+- [`textDocument/didSave`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_didSave)
+- [`textDocument/didClose`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_didClose)
+- [`textDocument/publishDiagnostics`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_publishDiagnostics)
+- [`textDocument/codeAction`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_codeAction)
+- [`codeAction/resolve`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#codeAction_resolve)
+- [`textDocument/formatting`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_formatting)
+- [`textDocument/rangeFormatting`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_rangeFormatting)
+- [`textDocument/onTypeFormatting`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_onTypeFormatting)
+- [`textDocument/definition`](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_definition)
+
+## 扩展设置
+
+Biome 语言服务器接受以下设置，编辑器扩展可以将其呈现给用户。
+
+<Aside type="note" title="面向扩展作者的设置">
+
+这些设置面向的是**扩展开发者**，而不是用户。扩展可以用不同的名称或格式将它们呈现给用户。
+
+例如，Zed 扩展会将 [`require_configuration`](#require_configuration) 设置映射为 `require_config_file`，后者定义在 JSONC 文件中。
+
+</Aside>
+
+### `require_configuration`
+
+**类型：** `boolean`<br />
+**默认值：** `false`
+
+要求语言服务器在分析文件之前先有配置文件。设为 `true` 时，在项目根目录出现 `biome.json` 文件之前，语言服务器不会分析任何文件（解析除外）。
+
+```json
+{
+  "require_configuration": true
+}
+```
+
+### `configuration_path`
+
+**类型：** `string`<br />
+**默认值：** `null`
+
+自定义配置文件的路径。该路径可以指向 `biome.json` 或 `biome.jsonc` 文件，也可以指向包含该文件的文件夹。
+
+路径可以是相对路径或绝对路径。语言服务器仅在提供该选项时才读取它。当配置位于项目的子文件夹中时，请使用此选项。
+
+```json
+{
+  "configuration_path": "./frontend/biome.json"
+}
+```
+
+### `inline_config`
+
+**类型：** `object`<br />
+**默认值：** `null`
+
+内联的 Biome 配置。其中的选项会覆盖从磁盘读取的任何 `biome.json` 文件中的选项，或默认选项。
+
+例如，即使你的 `biome.json` 启用了 `noConsole` 规则，你也可以在本地开发时将其关闭：
+
+```json
+{
+  "inline_config": {
+    "linter": {
+      "rules": {
+        "suspicious": {
+          "noConsole": "off"
+        }
+      }
+    }
+  }
+}
+```
+
+### `go_to_definition`
+
+**类型：** `boolean`<br />
+**默认值：** `false`
+
+使用 Biome 模块图启用 LSP 的 `textDocument/definition` 能力。
+
+支持：
+- 解析 JavaScript、TypeScript、JSX、TSX 以及类 HTML 文件中同一文件或另一文件里声明的变量定义。
+- 解析 JSX/TSX 文件和类 HTML 文件中使用的 CSS 类定义。
+- 解析 JSX/TSX 组件的定义。
+- 解析类 HTML 组件的定义。
+
+不在范围内：
+- 解析依赖中定义的变量。
+- 解析依赖中定义但未被项目导入的变量。
+
+## 在编辑器扩展中集成 Biome
+
+你可以通过三种方式在编辑器扩展中集成 Biome：通过 LSP 代理、通过标准输入，或通过连接到守护进程的 CLI。
+
+### 使用 LSP 代理
+
+`lsp-proxy` 命令会启动两个进程：
+
+- 守护进程，即 Biome 在后台派生的长期运行服务器，用于处理来自编辑器和 CLI 的请求。它执行所请求的操作。
+- 一个作为代理的服务器，位于客户端（编辑器）和守护进程之间。
+
+如果你的编辑器能够与服务器交互并发送 [JSON-RPC](https://www.jsonrpc.org/) 请求，请配置编辑器运行该命令。有关示例，请参阅 [Neovim Biome 扩展](https://github.com/neovim/nvim-lspconfig/blob/master/lua/lspconfig/configs/biome.lua)。
+
+### 使用 `stdin`
+
+如果你的编辑器不支持 LSP，请直接通过[标准输入](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin))调用 `biome` 二进制文件。
+
+以下命令接受标准输入：
+
+- [`format`](/reference/cli/#biome-format)
+- [`lint`](/reference/cli/#biome-lint)
+- [`check`](/reference/cli/#biome-check)
+
+Biome 会将新的输出（如果没有变化，则为原始输出）写入[标准输出](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_(stdout))，并将诊断信息写入[标准错误](https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr))。
+
+使用 `stdin` 时，你必须传入 `--stdin-file-path` 选项。该文件不需要存在于你的文件系统中，名称也可以任意。它的扩展名必须正确，因为 Biome 会依据扩展名决定如何处理输入。
+
+编辑器负责定位二进制文件并在需要时调用它。Biome 为每个受支持的操作系统和架构发布一个 npm 包：
+
+- `@biomejs/cli-darwin-arm64`
+- `@biomejs/cli-darwin-x64`
+- `@biomejs/cli-linux-arm64`
+- `@biomejs/cli-linux-x64`
+- `@biomejs/cli-win32-arm64`
+- `@biomejs/cli-win32-x64`
+
+二进制文件名为 `biome` 或 `biome.exe`，位于包的根目录中，例如 `@biomejs/cli-darwin-arm64/biome` 或 `@biomejs/cli-win32-x64/biome.exe`。
+
+语言服务器接受[设置](#extension-settings)，编辑器扩展可以将这些设置呈现给用户。
+
+### 通过二进制文件使用守护进程
+
+通过 CLI 调用二进制文件很高效，但你无法向用户提供[日志](/guides/troubleshooting#find-the-daemon-logs)。要在多条命令之间保持一个进程运行，请启动守护进程并通过它运行 CLI 命令。
+
+首先，使用 [`start`](/reference/cli#biome-start) 命令启动守护进程：
+
+```shell
+biome start
+```
+
+然后，为每条命令传入 `--use-server` 选项：
+
+```shell
+echo "console.log('')" | biome format --use-server --stdin-file-path=dummy.js
+```
+
+<Aside type="note" title="停止守护进程">
+
+如果你使用守护进程，你需要负责使用 [`stop`](/reference/cli#biome-stop) 命令重启和停止该进程，以避免产生幽灵进程。
+
+</Aside>

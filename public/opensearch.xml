@@ -3,5 +3,5 @@
   <ShortName>Biome 中文站文档</ShortName>
   <Description>搜索 Biome 中文文档：命令、配置项、规则与配方</Description>
   <Language>zh-CN</Language>
-  <Url type="text/html" template="https://biome.ndjp.net/guides/getting-started/?q={searchTerms}" />
+  <Url type="text/html" template="https://biome.ndjp.net/?q={searchTerms}" />
 </OpenSearchDescription>

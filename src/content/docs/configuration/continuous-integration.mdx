@@ -1,0 +1,58 @@
+---
+title: 添加到你的 CI 流水线
+description: 在每次推送和拉取请求时，使用 GitHub Actions 或 GitLab CI 运行 Biome。
+anchors: ["choose-between-biome-check-and-biome-ci","github-actions","install-your-dependencies","check-only-changed-files","review-pull-requests-with-reviewdog","gitlab-ci"]
+toc: [{"level":2,"text":"在 biome check 和 biome ci 之间选择","id":"choose-between-biome-check-and-biome-ci"},{"level":2,"text":"GitHub Actions","id":"github-actions"},{"level":3,"text":"安装你的依赖","id":"install-your-dependencies"},{"level":3,"text":"只检查已更改的文件","id":"check-only-changed-files"},{"level":3,"text":"使用 reviewdog 审查拉取请求","id":"review-pull-requests-with-reviewdog"},{"level":2,"text":"GitLab CI","id":"gitlab-ci"}]
+---
+import Code from "@/components/mdx/Code.astro";
+
+在流水线中运行 `biome ci`，在每次推送和拉取请求时检查格式化、Lint 和导入排序，并在 Biome 报告错误时使流水线失败。
+
+## 在 `biome check` 和 `biome ci` 之间选择
+
+两条命令都会运行所有检查，但 `biome ci` 面向 CI 环境。与 `biome check` 相比，`ci` 命令：
+
+- 没有 `--write` 或 `--fix` 选项。
+- 与特定 runner 的集成更好。例如在 GitHub 上，它会将诊断信息打印为 GitHub annotations。
+- 允许使用 `--threads` 控制线程数量。
+- 接受 [`--changed`](#check-only-changed-files)，但不接受 `--staged`，因为远程仓库没有暂存文件。
+
+`ci` 命令的所有选项请见 [CLI 参考](/reference/cli#biome-ci)。
+
+## GitHub Actions
+
+Biome 提供第一方的 [GitHub Action](https://github.com/marketplace/actions/setup-biome)，用于在你的 runner 中安装 Biome。以下工作流会在每次推送和拉取请求时运行 Biome：
+
+<Code lang="yaml" title=".github/workflows/biome.yml" code={"name: Code quality\n\non:\n  push:\n  pull_request:\n\njobs:\n  quality:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n      - name: Setup Biome\n        uses: biomejs/setup-biome@v2\n      - name: Run Biome\n        run: biome ci ."} />
+
+该 Action 会安装它在锁文件、`package.json` 或 Biome 配置的 `$schema` 字段中找到的 `@biomejs/biome` 版本，因此 CI 运行的版本与你的项目一致。如果没有找到版本，它会安装最新版本。要安装特定版本，请设置该 Action 的 `version` 输入。
+
+### 安装你的依赖
+
+如果你的 Biome 配置依赖某个包，例如因为它扩展了来自 `node_modules/` 的配置，请在 `Run Biome` 步骤之前配置 Node.js 并安装依赖：
+
+<Code lang="yaml" title=".github/workflows/biome.yml" code={"- name: Setup Node.js\n  uses: actions/setup-node@v4\n  with:\n    node-version: 22 # 或你偏好的版本\n    cache: \"npm\" # 或 'yarn'、'pnpm'\n- name: Install dependencies\n  run: npm ci # 或 yarn install --frozen-lockfile、pnpm install --frozen-lockfile"} />
+
+### 只检查已更改的文件
+
+启用 [VCS 集成](/configuration/integrate-with-vcs#process-only-changed-files)后，`--changed` 会将 Biome 限制为相对于默认分支有已提交更改的文件。暂存和未暂存的更改不包括在内。
+
+默认情况下，`actions/checkout` 只获取最新提交，因此 Biome 没有可用于比较的默认分支。设置 `fetch-depth: 0` 以获取完整历史：
+
+<Code lang="yaml" title=".github/workflows/biome.yml" ins="fetch-depth: 0, --changed" code={"- name: Checkout\n  uses: actions/checkout@v5\n  with:\n    fetch-depth: 0\n    persist-credentials: false\n- name: Setup Biome\n  uses: biomejs/setup-biome@v2\n- name: Run Biome\n  run: biome ci --changed ."} />
+
+### 使用 reviewdog 审查拉取请求
+
+社区维护的 [reviewdog-action-biome](https://github.com/marketplace/actions/run-biome-with-reviewdog) Action 会使用 [reviewdog](https://github.com/reviewdog/reviewdog) 运行 Biome，将诊断信息作为审查评论添加到拉取请求中，并为修复提供提交建议：
+
+<Code lang="yaml" title=".github/workflows/reviewdog.yml" code={"name: reviewdog\non: [pull_request]\njobs:\n  biome:\n    name: runner / Biome\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      pull-requests: write\n    steps:\n      - uses: actions/checkout@v5\n      - uses: mongolyy/reviewdog-action-biome@v1\n        with:\n          github_token: ${{ secrets.github_token }}\n          reporter: github-pr-review"} />
+
+## GitLab CI
+
+Biome 发布[官方 Docker 镜像](/installation/install-biome#docker)，GitLab CI 可以使用它们来运行任务。以下任务会在每个分支和合并请求上运行 Biome：
+
+<Code lang="yaml" title=".gitlab-ci.yml" code={"stages:\n  - quality\n\nbiome:\n  stage: quality\n  image:\n    name: ghcr.io/biomejs/biome:latest\n    entrypoint: [\"\"]\n  script:\n    - biome ci --reporter=default --reporter=gitlab --reporter-file=code-quality.json\n  artifacts:\n    reports:\n      codequality:\n        - code-quality.json\n  rules:\n    - if: $CI_COMMIT_BRANCH\n    - if: $CI_MERGE_REQUEST_ID"} />
+
+要与项目的 Biome 版本匹配，请将 `latest` 替换为版本标签，例如 `2.4.0`。
+
+[`gitlab` 报告器](/reference/cli#--reporterformat)会创建[代码质量报告](https://docs.gitlab.com/ci/testing/code_quality/)，因此 GitLab 会在你的合并请求中显示诊断信息。

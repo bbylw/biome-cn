@@ -8,7 +8,7 @@ import { GROUPS } from '../lib/nav.mjs';
 
 /** 三步上手：标签用「动词 + 宾语」，不用 Stage 1 / Step 2 这类空壳编号 */
 const STEPS = [
-  { k: '安装', c: 'npm install --save-dev --save-exact @biomejs/biome' },
+  { k: '安装', c: 'npm i -D -E @biomejs/biome' },
   { k: '初始化', c: 'npx @biomejs/biome init' },
   { k: '检查并修复', c: 'npx @biomejs/biome check --write ./src' },
 ];
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: biomejs/setup-biome@v2
         with:
-          version: 2.5.13
+          version: 2.6.12
       - run: biome ci .`;
 
 /**
@@ -32,9 +32,9 @@ jobs:
  */
 const GAUGE = [
   { n: '97%', l: 'Prettier 兼容', d: '格式化输出与 Prettier 的一致度', href: 'https://algora.io/challenges/prettier', src: '兼容度来源' },
-  { n: '545', l: 'Lint 规则', d: '来自 ESLint、typescript-eslint 与其他生态', href: '/linter/rules-sources/', src: '规则来源对照' },
-  { n: '10', l: 'Assist 操作', d: '整理导入、排序对象键与联合类型成员', href: '/assist/', src: '看 Assist' },
-  { n: '0', l: 'Node 依赖', d: '独立可执行文件，不装 Node.js 也能跑', href: '/guides/manual-installation/', src: '手工安装' },
+  { n: '903', l: 'Lint 规则', d: '来自 ESLint、typescript-eslint 与其他生态', href: 'https://biomejs.dev/linter/rules/', src: '查看规则' },
+  { n: '13', l: 'Assist 操作', d: '整理导入、排序对象键与联合类型成员', href: '/guides/assist/', src: '看 Assist' },
+  { n: '0', l: 'Node 依赖', d: '独立可执行文件，不装 Node.js 也能跑', href: '/installation/install-biome/#standalone-executable', src: '独立安装' },
 ];
 
 /**
@@ -43,19 +43,19 @@ const GAUGE = [
  */
 const LANES = [
   {
-    k: 'fmt', name: '格式化', cmd: 'biome format --write', href: '/formatter/', link: '看格式化文档',
+    k: 'fmt', name: '格式化', cmd: 'biome format --write', href: '/guides/formatter/', link: '看格式化文档',
     in: 'JavaScript、TypeScript、JSX、JSON、CSS、GraphQL、HTML、Markdown',
     body: '输出一致风格，默认与 Prettier 高度兼容。',
     out: '风格统一的源文件',
   },
   {
-    k: 'lint', name: 'Lint', cmd: 'biome lint --write', href: '/linter/', link: '看 Linter 文档',
+    k: 'lint', name: 'Lint', cmd: 'biome lint --write', href: '/guides/linter/', link: '看 Linter 文档',
     in: 'ESLint、typescript-eslint 与其他来源的规则',
     body: '诊断信息带上下文，并区分安全修复与不安全修复。',
     out: '带修复建议的诊断',
   },
   {
-    k: 'assist', name: 'Assist 辅助操作', cmd: 'biome check --write', href: '/assist/', link: '看 Assist 文档',
+    k: 'assist', name: 'Assist 辅助操作', cmd: 'biome check --write', href: '/guides/assist/', link: '看 Assist 文档',
     in: '整理导入、排序对象键与属性、联合类型与枚举成员排序',
     body: '这一类操作始终提供可用的代码修复。',
     out: '已排序的导入与键',
@@ -64,9 +64,9 @@ const LANES = [
 
 const EDITORS = [
   { icon: 'ph-code', name: 'VS Code', note: '第一方扩展，保存即格式化与修复', meta: 'biomejs.biome', href: '/reference/vscode/' },
-  { icon: 'ph-brackets-curly', name: 'IntelliJ 系列', note: '第一方插件，走 Language Server 协议', meta: 'JetBrains Marketplace', href: '/editors/first-party-extensions/' },
+  { icon: 'ph-brackets-curly', name: 'IntelliJ 系列', note: '第一方插件，走 Language Server 协议', meta: 'JetBrains Marketplace', href: '/configuration/editors/#intellij' },
   { icon: 'ph-terminal-window', name: 'Zed', note: '第一方扩展，格式化与代码操作', meta: 'zed: extensions', href: '/reference/zed/' },
-  { icon: 'ph-keyboard', name: 'Vim、Neovim、Sublime Text 等', note: '社区扩展与通用 LSP 客户端', meta: '第三方扩展', href: '/editors/third-party-extensions/' },
+  { icon: 'ph-keyboard', name: 'Vim、Neovim、Sublime Text 等', note: '社区扩展与通用 LSP 客户端', meta: '第三方扩展', href: '/configuration/editors/#other-editors' },
 ];
 
 const SWAP: [string, string, string][] = [
@@ -74,17 +74,19 @@ const SWAP: [string, string, string][] = [
   ['ESLint 的格式化类规则', 'biome format', 'fmt'],
   ['ESLint 与 typescript-eslint 的多数规则', 'biome lint', 'lint'],
   ['eslint-plugin-import 的排序能力', 'biome assist', 'assist'],
-  ['husky + lint-staged 的手写脚本', 'biome ci 与 Git Hooks 配方', 'assist'],
+  ['husky + lint-staged 的手写脚本', 'biome ci 与 Git Hooks 集成', 'assist'],
 ];
 
 /** 文档入口：篇数与入口都由侧栏 IA 推导，避免与真实页面数脱节 */
 const ENTRY: Record<string, { href: string; k: string; p: string }> = {
-  开始: { href: '/guides/getting-started/', k: '入门指南', p: '安装、生成 biome.json、跑第一条命令，以及编辑器与 CI 的接入。' },
-  核心能力: { href: '/formatter/', k: '核心能力', p: '格式化器、Linter、Assist 辅助操作与抑制注释的规则与选项。' },
-  编辑器: { href: '/editors/introduction/', k: '编辑器集成', p: '第一方与第三方扩展，VS Code 与 Zed 的设置项。' },
-  参考: { href: '/reference/cli/', k: '命令行与配置参考', p: '逐命令、逐选项的 CLI 手册，以及完整配置项与诊断信息。' },
-  配方: { href: '/recipes/continuous-integration/', k: '配方', p: 'CI、Git Hooks、GritQL 插件、徽章与 Renovate 的现成写法。' },
-  关于项目: { href: '/internals/philosophy/', k: '关于项目', p: '理念、架构、语言支持、版本管理与人员致谢。' },
+  简介: { href: '/introduction/why-biome/', k: '为什么选择 Biome', p: '设计取舍、与其他工具的对比，以及语言与功能支持范围。' },
+  安装: { href: '/installation/quick-start/', k: '安装与迁移', p: '包管理器与独立安装、从 ESLint 和 Prettier 迁移、升级到新版本。' },
+  配置: { href: '/configuration/configure-biome/', k: '配置与集成', p: 'biome.json 写法、编辑器接入、版本控制、CI 流水线与大型项目。' },
+  使用指南: { href: '/guides/formatter/', k: '核心能力', p: '格式化器、Linter、Assist 辅助操作、抑制注释、插件与故障排查。' },
+  规则与操作: { href: '/linter/domains/', k: '规则与领域', p: '按语言与领域组织的 Lint 规则和 Assist 操作分组。' },
+  参考文档: { href: '/reference/cli/', k: '参考文档', p: '逐命令的 CLI 手册、完整配置项、诊断、环境变量、GritQL 与编辑器扩展。' },
+  配方: { href: '/recipes/gritql-plugins/', k: '配方', p: 'GritQL 自定义插件与项目徽章的现成写法。' },
+  项目内部: { href: '/internals/philosophy/', k: '项目内部', p: '项目理念、架构设计与贡献者致谢。' },
 };
 const TOTAL_DOCS = GROUPS.reduce((n, g) => n + g.ids.length, 0);
 const DOC_INDEX = GROUPS.map(g => ({
@@ -98,7 +100,7 @@ const DOC_INDEX = GROUPS.map(g => ({
       <div class="wrap">
         <div class="hero__body">
           <div class="hero__say">
-            <p class="hero__kicker"><Brand size={13} /><span>Biome 中文文档</span><em>v2.5.13</em></p>
+            <p class="hero__kicker"><Brand size={13} /><span>Biome 中文文档</span><em>v2.6.12</em></p>
             <h1 class="hero__title">一条命令，<em>跑完</em>格式化与 Lint</h1>
             <p class="hero__lede">Rust 编写的高性能 Web 工具链，把格式化、Lint 与整理导入收敛到一套共享基座。不装 Node.js 也能运行。</p>
             <div class="term term--bare hero__install">
@@ -110,10 +112,10 @@ const DOC_INDEX = GROUPS.map(g => ({
               </div>
             </div>
             <div class="hero__cta">
-              <a class="btn btn--primary btn--arrow" href="/guides/getting-started/">阅读入门指南</a>
+              <a class="btn btn--primary btn--arrow" href="/installation/quick-start/">阅读快速开始</a>
               <a class="btn btn--ghost" href="https://biomejs.dev/playground/" rel="noopener">在 Playground 试用</a>
             </div>
-            <p class="install__hint mono">pnpm / bun / deno / yarn 写法见<a href="/guides/getting-started/">入门指南</a></p>
+            <p class="install__hint mono">pnpm / bun / deno / yarn 写法见<a href="/installation/quick-start/">快速开始</a></p>
           </div>
           <figure class="hero__art sheet">
             <figcaption class="sheet__head"><span>FIG. 01 / 工具链断面图</span><span>ARCHITECTURE</span></figcaption>
@@ -121,7 +123,7 @@ const DOC_INDEX = GROUPS.map(g => ({
             <div class="sheet__foot mono">
               <span>图名 / 工具链断面</span>
               <span>比例 / NTS</span>
-              <span>版本 / v2.5.13</span>
+              <span>版本 / v2.6.12</span>
             </div>
           </figure>
         </div>
@@ -172,7 +174,7 @@ const DOC_INDEX = GROUPS.map(g => ({
     <section class="band" aria-labelledby="run-h">
       <div class="wrap">
         <h2 class="sec-h" id="run-h">装上就跑，输出看得懂</h2>
-        <p class="sec-p">三步进入项目：安装并锁定版本、生成配置、跑检查。下面是 Biome 2.5.13 对一个含问题文件执行 <code>biome check</code> 的真实输出。</p>
+        <p class="sec-p">三步进入项目：安装并锁定版本、生成配置、跑检查。下面是 Biome 2.6.12 对一个含问题文件执行 <code>biome check</code> 的真实输出。</p>
         <div class="run" data-reveal>
           <ol class="run__steps">
             {STEPS.map(s => (
@@ -220,7 +222,7 @@ const DOC_INDEX = GROUPS.map(g => ({
           {SWAP.map(([from, to, lane]) => (
             <div class="swap__row"><span>{from}</span><i aria-hidden="true">→</i><code class={`cmd--${lane}`}><b class="dot" aria-hidden="true"></b>{to}</code></div>
           ))}
-          <a class="btn btn--ghost btn--sm" href="/guides/migrate-eslint-prettier/">看迁移步骤</a>
+          <a class="btn btn--ghost btn--sm" href="/installation/migrate-from-other-tools/">看迁移步骤</a>
         </div>
       </div>
     </section>
@@ -228,7 +230,7 @@ const DOC_INDEX = GROUPS.map(g => ({
     <section class="band" aria-labelledby="docs-h">
       <div class="wrap">
         <h2 class="sec-h" id="docs-h">{TOTAL_DOCS} 篇中文文档</h2>
-        <p class="sec-p">覆盖入门、核心能力、编辑器、参考、配方与项目内部机制。逐条规则的详情页仍以上游英文站为准，站内提供规则来源对照表。</p>
+        <p class="sec-p">覆盖简介、安装、配置、使用指南、参考文档、配方与项目内部机制。逐条规则的详情页仍以上游英文站为准，站内说明规则分组与领域。</p>
         <div class="index__grid">
           {DOC_INDEX.map((d, i) => (
             <a href={d.href} data-reveal style={`--reveal-i:${i % 3}`}>

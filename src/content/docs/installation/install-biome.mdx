@@ -1,0 +1,165 @@
+---
+title: 安装 Biome
+description: 安装 Biome 的所有方式，从包管理器到独立二进制文件。
+anchors: ["standalone-executable","supported-platforms","install-script","homebrew","winget","arch-linux","docker","github-release","upgrade-biome"]
+toc: [{"level":2,"text":"独立可执行文件","id":"standalone-executable"},{"level":3,"text":"支持的平台","id":"supported-platforms"},{"level":3,"text":"安装脚本","id":"install-script"},{"level":3,"text":"Homebrew","id":"homebrew"},{"level":3,"text":"Winget","id":"winget"},{"level":3,"text":"Arch Linux","id":"arch-linux"},{"level":3,"text":"Docker","id":"docker"},{"level":3,"text":"GitHub Release","id":"github-release"},{"level":2,"text":"升级 Biome","id":"upgrade-biome"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+import PackageManagerCommand from "@/components/mdx/PackageManagerCommand.astro";
+import TabItem from "@/components/mdx/TabItem.astro";
+import Tabs from "@/components/mdx/Tabs.astro";
+
+Biome 以 npm 包和独立可执行文件两种形式分发。如果你的项目已经有包管理器，就用它安装；如果你不使用 Node.js，或者 Biome 会是你保留 `package.json` 的唯一原因，就使用独立可执行文件。
+
+用包管理器将 `@biomejs/biome` 安装为开发依赖，或使用[安装脚本](#install-script)：
+
+<PackageManagerCommand
+  npm={["i -D -E @biomejs/biome"]}
+  pnpm={["add -D -E @biomejs/biome"]}
+  yarn={["add -D -E @biomejs/biome"]}
+  bun={["add -D -E @biomejs/biome"]}
+  deno={["add -D npm:@biomejs/biome"]}
+  standalone={"curl -fsSL https://biomejs.dev/install | bash"}
+  standaloneWindows={"irm https://biomejs.dev/install.ps1 | iex"}
+/>
+
+<Aside type="note" title="版本锁定">
+
+使用包管理器时，`-E` 标志会在你的 `package.json` 中锁定确切的版本，让每位贡献者和你的 CI 都运行同一版本的 Biome。请参阅[为什么锁定版本很重要](/installation/upgrade-biome#why-pinning-the-version-is-important)。
+
+</Aside>
+
+安装 Biome 后，通过包管理器运行它；如果你使用了安装脚本，则直接运行 `biome`。例如，`biome check` 会在你的项目上运行格式化器、Linter 和 Assist 辅助操作：
+
+<PackageManagerBiomeCommand command="check" />
+
+## 独立可执行文件
+
+独立可执行文件不需要 Node.js。安装后，直接以 `biome` 运行它。
+
+### 支持的平台
+
+选择与你的操作系统和架构匹配的二进制文件：
+
+| 平台             | `arm64`                        | `x64`              |
+| ---------------- | ------------------------------ | ------------------ |
+| Windows          | `win32-arm64`                  | `win32-x64`        |
+| macOS            | `darwin-arm64`（Apple 芯片）   | `darwin-x64`       |
+| Linux            | `linux-arm64`                  | `linux-x64`        |
+| Linux（musl）    | `linux-arm64-musl`             | `linux-x64-musl`   |
+| Android（Termux）| `android-arm64`                | `android-x64`      |
+
+<Aside type="note">
+
+在 Windows Subsystem for Linux（WSL）中使用 Linux 版本。
+
+</Aside>
+
+### 安装脚本
+
+安装脚本会下载最新的稳定版二进制文件，并将其添加到你的 `PATH`。使用本页顶部的[安装命令](#_top)中的 **macOS / Linux** 或 **Windows** 标签页运行它。在 macOS 和 Linux 上，它会安装到 `${XDG_BIN_HOME:-$HOME/.local/bin}`，在 Windows 上则安装到 `%LOCALAPPDATA%\Biome\bin`。
+
+<Aside type="tip">
+
+安装后你可能需要重启 shell 才能运行 `biome`。
+
+</Aside>
+
+要安装特定版本，请将版本号传给安装程序：
+
+<Tabs syncKey="install-script">
+  <TabItem label="bash">
+    
+
+```shell
+curl -fsSL https://biomejs.dev/install | bash -s -- --version 2.6.12
+```
+
+  </TabItem>
+  <TabItem label="PowerShell">
+    
+
+```powershell
+$env:BIOME_VERSION = "2.6.12"\nirm https://biomejs.dev/install.ps1 | iex
+```
+
+  </TabItem>
+</Tabs>
+
+安装程序还接受以下选项：
+
+| 目标 | bash | PowerShell |
+| --- | --- | --- |
+| 覆盖安装目录 | `BIOME_INSTALL_DIR` 环境变量 | `BIOME_INSTALL_DIR` 环境变量 |
+| 保持 shell 配置或 `PATH` 不变 | `--no-modify-path` | `-NoModifyPath` |
+| 重新安装已安装的版本 | `--force` | `-Force` |
+
+### Homebrew
+
+Biome 在 macOS 和 Linux 上可通过 [Homebrew 公式](https://formulae.brew.sh/formula/biome)获取：
+
+```shell
+brew install biome
+```
+
+### Winget
+
+Biome 在 Windows 上可通过 [Winget 仓库](https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/biomejs/biome)中由社区维护的包获取：
+
+```shell
+winget install biomejs.biome
+```
+
+### Arch Linux
+
+Biome 可通过 [Arch Linux Extra 仓库](https://archlinux.org/packages/extra/x86_64/biome)中由社区维护的包获取：
+
+```shell
+pacman -S biome
+```
+
+`extra` 仓库在 `/etc/pacman.conf` 中默认启用。如果它被禁用，请取消注释以下各行：
+
+<Code lang="ini" title="/etc/pacman.conf" code={"[extra]\nInclude = /etc/pacman.d/mirrorlist"} />
+
+### Docker
+
+Biome 为 `amd64`（`x64`）和 `arm64` 架构发布[官方 Docker 镜像](https://github.com/biomejs/docker/pkgs/container/biome)。每个主版本、次版本和补丁版本都有对应的标签：
+
+```text
+ghcr.io/biomejs/biome:{major}
+ghcr.io/biomejs/biome:{major}.{minor}
+ghcr.io/biomejs/biome:{major}.{minor}.{patch}
+```
+
+镜像的工作目录是 `/code`。将你的项目挂载到那里，并传入任意 Biome 命令：
+
+```shell
+docker run -v $(pwd):/code ghcr.io/biomejs/biome check
+docker run -v $(pwd):/code ghcr.io/biomejs/biome check --write
+```
+
+### GitHub Release
+
+从 GitHub 上的[最新发布版](https://github.com/biomejs/biome/releases)下载适用于你平台的二进制文件，并赋予它可执行权限：
+
+```shell
+# macOS（Apple 芯片）
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-darwin-arm64 -o biome
+chmod +x biome
+
+# Linux（x64）
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-linux-x64 -o biome
+chmod +x biome
+
+# Windows（x64，PowerShell）
+Invoke-WebRequest -Uri "https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-win32-x64.exe" -OutFile "biome.exe"
+```
+
+以 `./biome` 运行它，或将其移动到 `PATH` 中的目录，以便以 `biome` 运行。
+
+## 升级 Biome
+
+要将 Biome 升级到新版本，并查找每个主版本的升级指南，请参阅[升级 Biome](/installation/upgrade-biome)。

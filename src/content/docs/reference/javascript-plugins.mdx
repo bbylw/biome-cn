@@ -1,0 +1,653 @@
+---
+title: JavaScript 插件 API
+description: Biome 为编写插件提供的 JavaScript API。
+anchors: ["supported-languages","rules","definerule","query-apis","find-node-names","ast-query","grit-query","run-apis","ctxfilepath","ctxsourcetype","ctxmodel","semanticmodelbinding","semanticmodelasbinding","semanticmodelallbindings","semanticmodelallexportedbindings","semanticmodelhasexports","semanticmodelscopes","semanticmodelglobalscope","semanticmodelscope","semanticmodelscopehoistedto","semanticmodelallglobalreferences","semanticmodelallunresolvedreferences","semanticmodelisglobalreference","semanticmodelisunresolvedreference","semanticmodelisimported","semanticmodelisexported","bindingsyntax","bindingdeclarationkind","bindingexports","bindingexportranges","bindingscope","bindingallreferences","bindingallreads","bindingallwrites","bindingisimported","bindingisexported","referencesyntax","referencebinding","referencescope","referenceisread","referenceiswrite","scopesyntax","scopeisglobalscope","scopeparent","scopechildren","scopeancestors","scopebindings","scopegetbinding","globalreferencesyntax","globalreferenceisread","globalreferenceiswrite","unresolvedreferencesyntax","diagnostics-and-fixes","registerdiagnostic","codefix","createmutation","jsmutationreplacenode","jsmutationreplacetoken","jsmutationreplaceelement","jsmutationremovenode","jsmutationremovetoken","jsmutationremoveelement","factorytoken","kind-sets","nodekinds","tokenkinds","nodekindsethas","tokenkindsethas","nodekindsetunion","tokenkindsetunion","nodekindset-and-tokenkindset-types","traversal-apis","nodedescendants","nodewalk","trivia-apis","nodeleadingtrivia","nodetrailingtrivia","tokenleadingtrivia","tokentrailingtrivia","tokenleadingcomments","tokentrailingcomments","triviapiece","report-diagnostics-on-tokens-and-trivia"]
+toc: [{"level":2,"text":"支持的语言","id":"supported-languages"},{"level":2,"text":"规则","id":"rules"},{"level":3,"text":"defineRule","id":"definerule"},{"level":2,"text":"查询 API","id":"query-apis"},{"level":3,"text":"查找节点名称","id":"find-node-names"},{"level":3,"text":"ast 查询","id":"ast-query"},{"level":3,"text":"grit 查询","id":"grit-query"},{"level":2,"text":"运行 API","id":"run-apis"},{"level":3,"text":"ctx.filePath","id":"ctxfilepath"},{"level":3,"text":"ctx.sourceType","id":"ctxsourcetype"},{"level":3,"text":"ctx.model","id":"ctxmodel"},{"level":3,"text":"SemanticModel.binding","id":"semanticmodelbinding"},{"level":3,"text":"SemanticModel.asBinding","id":"semanticmodelasbinding"},{"level":3,"text":"SemanticModel.allBindings","id":"semanticmodelallbindings"},{"level":3,"text":"SemanticModel.allExportedBindings","id":"semanticmodelallexportedbindings"},{"level":3,"text":"SemanticModel.hasExports","id":"semanticmodelhasexports"},{"level":3,"text":"SemanticModel.scopes","id":"semanticmodelscopes"},{"level":3,"text":"SemanticModel.globalScope","id":"semanticmodelglobalscope"},{"level":3,"text":"SemanticModel.scope","id":"semanticmodelscope"},{"level":3,"text":"SemanticModel.scopeHoistedTo","id":"semanticmodelscopehoistedto"},{"level":3,"text":"SemanticModel.allGlobalReferences","id":"semanticmodelallglobalreferences"},{"level":3,"text":"SemanticModel.allUnresolvedReferences","id":"semanticmodelallunresolvedreferences"},{"level":3,"text":"SemanticModel.isGlobalReference","id":"semanticmodelisglobalreference"},{"level":3,"text":"SemanticModel.isUnresolvedReference","id":"semanticmodelisunresolvedreference"},{"level":3,"text":"SemanticModel.isImported","id":"semanticmodelisimported"},{"level":3,"text":"SemanticModel.isExported","id":"semanticmodelisexported"},{"level":3,"text":"Binding.syntax","id":"bindingsyntax"},{"level":3,"text":"Binding.declarationKind","id":"bindingdeclarationkind"},{"level":3,"text":"Binding.exports","id":"bindingexports"},{"level":3,"text":"Binding.exportRanges","id":"bindingexportranges"},{"level":3,"text":"Binding.scope","id":"bindingscope"},{"level":3,"text":"Binding.allReferences","id":"bindingallreferences"},{"level":3,"text":"Binding.allReads","id":"bindingallreads"},{"level":3,"text":"Binding.allWrites","id":"bindingallwrites"},{"level":3,"text":"Binding.isImported","id":"bindingisimported"},{"level":3,"text":"Binding.isExported","id":"bindingisexported"},{"level":3,"text":"Reference.syntax","id":"referencesyntax"},{"level":3,"text":"Reference.binding","id":"referencebinding"},{"level":3,"text":"Reference.scope","id":"referencescope"},{"level":3,"text":"Reference.isRead","id":"referenceisread"},{"level":3,"text":"Reference.isWrite","id":"referenceiswrite"},{"level":3,"text":"Scope.syntax","id":"scopesyntax"},{"level":3,"text":"Scope.isGlobalScope","id":"scopeisglobalscope"},{"level":3,"text":"Scope.parent","id":"scopeparent"},{"level":3,"text":"Scope.children","id":"scopechildren"},{"level":3,"text":"Scope.ancestors","id":"scopeancestors"},{"level":3,"text":"Scope.bindings","id":"scopebindings"},{"level":3,"text":"Scope.getBinding","id":"scopegetbinding"},{"level":3,"text":"GlobalReference.syntax","id":"globalreferencesyntax"},{"level":3,"text":"GlobalReference.isRead","id":"globalreferenceisread"},{"level":3,"text":"GlobalReference.isWrite","id":"globalreferenceiswrite"},{"level":3,"text":"UnresolvedReference.syntax","id":"unresolvedreferencesyntax"},{"level":2,"text":"诊断信息与修复","id":"diagnostics-and-fixes"},{"level":3,"text":"registerDiagnostic","id":"registerdiagnostic"},{"level":3,"text":"CodeFix","id":"codefix"},{"level":3,"text":"createMutation","id":"createmutation"},{"level":3,"text":"JsMutation.replaceNode","id":"jsmutationreplacenode"},{"level":3,"text":"JsMutation.replaceToken","id":"jsmutationreplacetoken"},{"level":3,"text":"JsMutation.replaceElement","id":"jsmutationreplaceelement"},{"level":3,"text":"JsMutation.removeNode","id":"jsmutationremovenode"},{"level":3,"text":"JsMutation.removeToken","id":"jsmutationremovetoken"},{"level":3,"text":"JsMutation.removeElement","id":"jsmutationremoveelement"},{"level":3,"text":"factory.token","id":"factorytoken"},{"level":2,"text":"种类集合","id":"kind-sets"},{"level":3,"text":"nodeKinds","id":"nodekinds"},{"level":3,"text":"tokenKinds","id":"tokenkinds"},{"level":3,"text":"NodeKindSet.has","id":"nodekindsethas"},{"level":3,"text":"TokenKindSet.has","id":"tokenkindsethas"},{"level":3,"text":"NodeKindSet.union","id":"nodekindsetunion"},{"level":3,"text":"TokenKindSet.union","id":"tokenkindsetunion"},{"level":3,"text":"NodeKindSet 与 TokenKindSet 类型","id":"nodekindset-and-tokenkindset-types"},{"level":2,"text":"遍历 API","id":"traversal-apis"},{"level":3,"text":"node.descendants","id":"nodedescendants"},{"level":3,"text":"node.walk","id":"nodewalk"},{"level":2,"text":"Trivia API","id":"trivia-apis"},{"level":3,"text":"node.leadingTrivia","id":"nodeleadingtrivia"},{"level":3,"text":"node.trailingTrivia","id":"nodetrailingtrivia"},{"level":3,"text":"token.leadingTrivia","id":"tokenleadingtrivia"},{"level":3,"text":"token.trailingTrivia","id":"tokentrailingtrivia"},{"level":3,"text":"token.leadingComments","id":"tokenleadingcomments"},{"level":3,"text":"token.trailingComments","id":"tokentrailingcomments"},{"level":3,"text":"TriviaPiece","id":"triviapiece"},{"level":3,"text":"在 token 和 trivia 上报告诊断信息","id":"report-diagnostics-on-tokens-and-trivia"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+
+JavaScript 插件是导出 Lint 规则的 JavaScript 或 TypeScript 模块。本页介绍 Biome 为它们提供的 API：规则、查询、诊断信息与修复，以及用于遍历语法树的辅助工具。要编写你的第一个 JavaScript 插件，请参阅[创建 JavaScript 插件](/guides/plugins#create-a-javascript-plugin)。
+
+<Aside type="caution" title="开发者预览">
+
+JavaScript 插件处于**开发者预览**阶段。补丁版本中可能发生破坏性变更，并且部分功能尚缺失。请在 [JavaScript 插件跟踪 issue](https://github.com/biomejs/biome/issues/11420) 中分享你的反馈。
+
+</Aside>
+
+## 支持的语言
+
+JavaScript 插件支持 JavaScript、TypeScript 及其变体，例如 JSX。要 Lint 其他语言，请使用 [GritQL 插件](/guides/plugins#lint-other-languages)。
+
+## 规则
+
+### `defineRule`
+
+**类型：** `(rule: { query: Query, run: (node, ctx) => void }) => Rule`
+
+根据 [`query`](#query-apis)（选择规则要检查的节点）和 [`run`](#run-apis) 函数（Biome 会为每个匹配该查询的节点调用它）定义一条 Lint 规则。对于 `grit` 查询，它也可以接收一个 token 调用。
+
+用 `export const` 导出返回的规则。导出的名称就是规则的名称，你也可以通过抑制注释用它来[抑制该规则](/guides/plugins#silence-a-plugin)：
+
+<Code lang="ts" title="plugin.ts" code={"import { ast, defineRule } from \"@biomejs/runtime/plugin\";\n\nexport const noDebugger = defineRule({\n  query: ast(\"JS_DEBUGGER_STATEMENT\"),\n  run(node) {\n    // 检查节点并报告诊断信息。\n  },\n});"} />
+
+## 查询 API
+
+你使用 `query` 告诉插件要检查哪些节点。你可以通过语法种类选择节点（使用 [`ast`](#ast-query)），也可以通过匹配 GritQL 模式选择节点（使用 [`grit`](#grit-query)）。
+
+### 查找节点名称
+
+要查找节点的语法种类，请使用命令 [`biome inspect file`](/reference/cli#biome-inspect-file) 或 Playground（在线试用）。每个节点都分配有一个由 Biome 语法定义的名称，通常全大写。例如，与 [`debugger` 语句](https://biomejs.dev/playground/?lintRules=all&view=syntax&ruleDomains.project=all#code=ZABlAGIAdQBnAGcAZQByAA%3D%3D)关联的名称是 `JS_DEBUGGER_STATEMENT`，因此你可以导入名为 `JsDebuggerStatement` 的接口并使用其 `kind` 字段：
+
+<Code lang="ts" title="plugin.ts" ins="JsDebuggerStatement, .kind" code={"import { defineRule, ast, JsDebuggerStatement } from \"@biomejs/runtime/plugin\"\n\nexport const noAssign = defineRule({\n    query: ast(JsDebuggerStatement.kind),\n})"} />
+
+### `ast` 查询
+
+**类型：** `string | ...string`，以及可选的 `{ semantic?: boolean }` 选项对象
+
+按一个或多个语法种类选择节点。将 `{ semantic: true }` 作为最后一个参数传入，可使当前文件的**语义模型**通过 [`ctx.model`](#ctxmodel) 可用。
+
+<Code lang="ts" title="plugin.ts" ins="ast" code={"import { defineRule, ast, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const noAssign = defineRule({\n    query: ast(\"JS_CALL_EXPRESSION\", \"JS_DEBUGGER\"),\n    run(node, ctx) {\n      registerDiagnostic(node, \"error\", \"Can't assign anything.\")\n    }\n})"} />
+
+<Code lang="ts" title="plugin.ts" ins="semantic: true, ctx.model" code={"import { defineRule, ast, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const noAssign = defineRule({\n    query: ast(\"JS_CALL_EXPRESSION\", \"JS_DEBUGGER\", { semantic: true }),\n    run(node, ctx) {\n      const model = ctx.model;\n      registerDiagnostic(node, \"error\", \"Can't assign anything.\")\n    }\n})"} />
+
+### `grit` 查询
+
+**类型：** `string`，以及可选的 `{ semantic?: boolean }` 选项对象
+
+选择 [GritQL 模式](/reference/gritql/)匹配的节点和 token，而不是按语法种类选择节点。当匹配一个片段需要检查多个 AST 节点的结构时，这很有用；否则在 `run` 中需要执行多次检查。
+
+<Code lang="ts" title="plugin.ts" ins="grit" code={"import { defineRule, grit, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const noConsole = defineRule({\n    query: grit(\"`console.log($args)`\"),\n    run(node) {\n      registerDiagnostic(node, \"error\", \"Unexpected console.log.\")\n    }\n})"} />
+
+该模式针对被分析的文件执行，每个匹配项都会调用一次 `run`。当模式匹配一串节点时（例如多个同级语句），会对该序列中的每个节点调用 `run`。序列必须精确匹配，因此 `` `foo(); bar()` `` 不会匹配还包含 `baz();` 的列表：
+
+<Code lang="ts" title="plugin.ts" ins="grit" code={"export const noFooThenBar = defineRule({\n    query: grit(\"`foo(); bar()`\"),\n    run(node) {\n      registerDiagnostic(node, \"error\", \"Don't call foo() immediately before bar().\")\n    }\n})"} />
+
+`grit` 查询不能包含重写（`=>`），因为查询只选择节点，而不编辑源代码。请改为在 `run` 中报告违规。如果模式无效或包含重写，插件会加载失败。模式必须以 JavaScript 为目标；声明其他目标语言的模式不受支持。
+
+默认情况下，`run` 不会收到语义模型。如果你的规则需要检查绑定或作用域，请像 [`ast`](#ast-query) 查询那样，将 `{ semantic: true }` 作为第二个参数传入，使 [`ctx.model`](#ctxmodel) 可用：
+
+<Code lang="ts" title="plugin.ts" ins="grit" code={"export const noConsole = defineRule({\n    query: grit(\"`console.log($args)`\", { semantic: true }),\n    run(node, { model }) {\n      // 如有需要，检查被记录参数的绑定。\n    }\n})"} />
+
+<Aside type="note" title="捕获的变量">
+
+Grit 模式捕获的变量，例如 `` `console.log($args)` `` 中的 `$args`，不会暴露给 `run`。
+
+</Aside>
+
+## 运行 API
+
+`run` 函数接收两个参数，本页中称为 `node` 和 `ctx`：
+
+- `node`：匹配查询的节点。
+- `ctx`：一个 `RuleContext`，包含被 Lint 文件的信息。
+
+### `ctx.filePath`
+
+**类型：** `string`
+
+被 Lint 文件的绝对路径。
+
+### `ctx.sourceType`
+
+**类型：** `JsFileSource`
+
+有关文件解析方式的信息，例如它是 JavaScript 还是 TypeScript、是模块还是脚本，以及代码是否嵌入在另一个文件中（如 Astro、Vue 或 Svelte 组件）。
+
+### `ctx.model`
+
+**类型：** `SemanticModel`
+
+原始被分析源代码中的绑定与引用。仅当查询传入 `{ semantic: true }` 时可用。
+
+### `SemanticModel.binding`
+
+**类型：** `(reference: AnyJsIdentifierReference) => Binding | undefined`
+
+将标识符使用解析为其引用的绑定，并正确考虑遮蔽。对于配置的全局变量和未解析的引用，返回 `undefined`。
+
+### `SemanticModel.asBinding`
+
+**类型：** `(node: AnyJsIdentifierBinding) => Binding | undefined`
+
+查找由声明的标识符节点引入的绑定。当模型不跟踪该声明时，返回 `undefined`。
+
+### `SemanticModel.allBindings`
+
+**类型：** `() => readonly Binding[]`
+
+返回源代码中所有被跟踪的绑定，包括嵌套作用域。同名声明可以引入不同的绑定。
+
+### `SemanticModel.allExportedBindings`
+
+**类型：** `() => readonly Binding[]`
+
+返回模型中标记为导出的绑定，即使一个绑定有多个导出位置也只出现一次。顺序未指定。不引入本地绑定的重新导出不包含在内。
+
+### `SemanticModel.hasExports`
+
+**类型：** `() => boolean`
+
+返回模型是否跟踪了至少一个导出的绑定。这不是对导出语法的检查：空导出、不引入本地绑定的重新导出或导出的字面量，都可能使该值为 `false`。
+
+### `SemanticModel.scopes`
+
+**类型：** `() => readonly Scope[]`
+
+返回此源代码中的所有作用域，包括全局作用域和嵌套作用域。
+
+### `SemanticModel.globalScope`
+
+**类型：** `() => Scope`
+
+返回此源代码的最外层作用域，空文件也一样。该作用域没有父级。它与 `allGlobalReferences()` 返回的全局引用无关。
+
+### `SemanticModel.scope`
+
+**类型：** `(node: AnyJsAstNode) => Scope | undefined`
+
+返回包含节点修剪后源代码范围的最具体作用域。对空节点返回 `undefined`。使用 `globalScope()` 获取空文件的作用域。
+
+### `SemanticModel.scopeHoistedTo`
+
+**类型：** `(node: AnyJsAstNode) => Scope | undefined`
+
+返回声明标识符被提升到的作用域（如果模型记录了的话）。这可能与包含其源文本的作用域不同。
+
+### `SemanticModel.allGlobalReferences`
+
+**类型：** `() => readonly GlobalReference[]`
+
+返回解析为所提供模型中配置的全局变量的引用。被局部遮蔽的名称会解析为本地绑定。
+
+### `SemanticModel.allUnresolvedReferences`
+
+**类型：** `() => readonly UnresolvedReference[]`
+
+返回既不解析为本地绑定、也不解析为所提供模型中配置的全局变量的引用。
+
+### `SemanticModel.isGlobalReference`
+
+**类型：** `(reference: AnyJsIdentifierReference) => boolean`
+
+返回标识符使用是否解析为配置的全局变量。对于本地绑定和未解析的引用，返回 `false`。
+
+### `SemanticModel.isUnresolvedReference`
+
+**类型：** `(reference: AnyJsIdentifierReference) => boolean`
+
+返回标识符使用是否既没有本地绑定，也不是配置的全局变量。对源代码中后面声明的引用仍可能解析成功。
+
+### `SemanticModel.isImported`
+
+**类型：** `(node: AnyJsIdentifierBinding | AnyJsIdentifierReference) => boolean`
+
+返回声明是否被导入，或引用是否解析为被导入的声明。当引用没有本地绑定，返回 `false`。
+
+### `SemanticModel.isExported`
+
+**类型：** `(node: AnyJsIdentifierBinding | AnyJsIdentifierReference) => boolean`
+
+返回声明是否被导出，或引用是否解析为被导出的声明。当引用没有本地绑定，返回 `false`。
+
+### `Binding.syntax`
+
+**类型：** `() => AnyJsIdentifierBinding`
+
+返回引入此绑定的标识符节点，而不是外层的声明语句。该节点可用于诊断信息和修复。
+
+### `Binding.declarationKind`
+
+**类型：** `() => "class" | "enum" | "function" | "generic" | "hoistedValue" | "import" | "importType" | "interface" | "module" | "namespace" | "type" | "unknown" | "using" | "value"`
+
+返回模型的声明分类，例如 `"function"`、`"importType"` 或 `"hoistedValue"`。这描述绑定的声明方式，而不是其标识符节点的语法种类。
+
+### `Binding.exports`
+
+**类型：** `() => readonly (AnyJsIdentifierBinding | AnyJsIdentifierReference)[]`
+
+返回此绑定被跟踪的导出位置处的标识符节点。直接导出的声明给出其标识符绑定；导出说明符给出本地标识符引用，而不是其导出别名。对于没有跟踪导出位置的绑定，返回空数组。
+
+### `Binding.exportRanges`
+
+**类型：** `() => readonly { readonly start: number; readonly end: number }[]`
+
+返回模型为此绑定导出位置记录的源代码范围。偏移量按 UTF-8 字节计数，包含起始位置、不包含结束位置；它们不是 JavaScript 字符串索引。当没有跟踪任何导出位置时，返回空数组。
+
+### `Binding.scope`
+
+**类型：** `() => Scope`
+
+返回源代码中包含声明标识符的作用域。对于提升的声明，请改用 `ctx.model.scopeHoistedTo(binding.syntax())` 检查目标作用域。
+
+### `Binding.allReferences`
+
+**类型：** `() => readonly Reference[]`
+
+返回解析为此绑定的所有引用，包括读取和写入。解析为同名但不同绑定的引用会被排除。
+
+### `Binding.allReads`
+
+**类型：** `() => readonly Reference[]`
+
+返回语义模型分类为读取的引用。
+
+### `Binding.allWrites`
+
+**类型：** `() => readonly Reference[]`
+
+返回语义模型分类为写入的引用。
+
+### `Binding.isImported`
+
+**类型：** `() => boolean`
+
+返回此绑定是否由导入声明。
+
+### `Binding.isExported`
+
+**类型：** `() => boolean`
+
+返回此绑定是否从源代码导出。
+
+### `Reference.syntax`
+
+**类型：** `() => AnyJsIdentifierReference`
+
+返回引用位置的标识符节点。该节点可用于诊断信息和修复。
+
+### `Reference.binding`
+
+**类型：** `() => Binding | undefined`
+
+返回此引用解析到的绑定。
+
+### `Reference.scope`
+
+**类型：** `() => Scope`
+
+返回包含此标识符使用的作用域，它可能与包含其声明的作用域不同。
+
+### `Reference.isRead`
+
+**类型：** `() => boolean`
+
+返回模型是否将此引用分类为读取。
+
+### `Reference.isWrite`
+
+**类型：** `() => boolean`
+
+返回模型是否将此引用分类为写入。
+
+### `Scope.syntax`
+
+**类型：** `() => AnyJsAstNode`
+
+返回与此作用域关联的语法节点，例如模块、函数或块。该节点可用于诊断信息和修复。
+
+### `Scope.isGlobalScope`
+
+**类型：** `() => boolean`
+
+返回这是否是源代码的最外层作用域。
+
+### `Scope.parent`
+
+**类型：** `() => Scope | undefined`
+
+返回直接外层作用域；全局作用域返回 `undefined`。
+
+### `Scope.children`
+
+**类型：** `() => readonly Scope[]`
+
+返回此作用域的直接子作用域，不包含其子孙。
+
+### `Scope.ancestors`
+
+**类型：** `() => readonly Scope[]`
+
+返回此作用域及其外层作用域，最后以全局作用域结尾。
+
+### `Scope.bindings`
+
+**类型：** `() => readonly Binding[]`
+
+返回在此作用域中声明或提升到此作用域的绑定。属于父作用域或子作用域的绑定会被排除。
+
+### `Scope.getBinding`
+
+**类型：** `(name: string) => Binding | undefined`
+
+仅在此作用域中查找绑定，不搜索父作用域。名称不存在时返回 `undefined`。Unicode 转义会被解码。当 TypeScript 名称同时具有类型绑定和值绑定时，优先使用值绑定；如果没有值绑定，则回退到类型绑定。
+
+### `GlobalReference.syntax`
+
+**类型：** `() => AnyJsIdentifierReference`
+
+返回使用配置的全局变量的标识符节点。
+
+### `GlobalReference.isRead`
+
+**类型：** `() => boolean`
+
+返回模型是否将此全局引用分类为读取。
+
+### `GlobalReference.isWrite`
+
+**类型：** `() => boolean`
+
+返回模型是否将此全局引用分类为写入。
+
+### `UnresolvedReference.syntax`
+
+**类型：** `() => AnyJsIdentifierReference`
+
+返回名称无法解析的标识符节点。
+
+## 诊断信息与修复
+
+### `registerDiagnostic`
+
+**类型：** `(element: JsAstNode | JsAstToken | TriviaPiece, severity: Severity, message: string, fix?: CodeFix) => void`
+
+报告一条诊断信息。Biome 会高亮 `element`，并以给定的严重性等级显示 `message`：`"hint"`、`"information"`、`"warning"`、`"error"` 或 `"fatal"`。节点和 token 高亮时不包含其前导和尾随 trivia。要建议更改，请传入一个 [`CodeFix`](#codefix) 作为 `fix`。
+
+<Code lang="ts" title="plugin.ts" code={"registerDiagnostic(declaration, \"warning\", \"Use let or const instead of var.\");"} />
+
+如果 `element` 是不属于被分析源代码的 token 或 trivia 片段（例如用 [`factory.token`](#factorytoken) 创建的 token），它会抛出 `TypeError`。另请参阅[在 token 和 trivia 上报告诊断信息](#report-diagnostics-on-tokens-and-trivia)。
+
+### `CodeFix`
+
+**类型：** `{ mutation: JsMutation, message: string, kind: "safe" | "unsafe" }`
+
+附加到诊断信息上的建议编辑：
+
+- `mutation`：保存编辑的[变更](#createmutation)。
+- `message`：描述该编辑的消息。
+- `kind`：`"safe"` 或 `"unsafe"`。Biome 通过 `--write` 应用安全修复，仅通过 `--write --unsafe` 应用不安全修复。
+
+### `createMutation`
+
+**类型：** `(node: AnyJsAstNode) => JsMutation`
+
+创建一个变更，用于收集针对 `node` 所属源代码的某次代码修复的编辑。添加编辑不会更改源代码或你已有的节点。要将编辑作为修复应用，请将变更加入 [`CodeFix`](#codefix) 并传给 [`registerDiagnostic`](#registerdiagnostic)。
+
+<Code lang="ts" title="plugin.ts" code={"const mutation = createMutation(statement);\nmutation.removeNode(statement);"} />
+
+构建修复时请记住以下几点：
+
+- 你需要负责确保生成的代码有效。例如，移除一个参数不会自动移除其逗号。
+- 替换会保留原节点或 token 的前导和尾随注释及空白。移除则会将它们连同节点或 token 一起删除。
+- 对同一节点的编辑，或对节点及其子节点的编辑，可能相互覆盖。将这类更改合并为单次替换，以获得可预测的结果。
+- 在注册修复之前完成所有编辑的添加。一旦注册，变更就无法更改或附加到另一条诊断信息。
+- 你可以在多次 `run()` 调用之间保留节点、token 和未完成的变更，但只能为创建该变更的源代码报告修复。
+
+### `JsMutation.replaceNode`
+
+**类型：** `(previous: AnyJsAstNode, next: AnyJsAstNode) => void`
+
+替换一个节点，同时保留其前导和尾随注释及空白。替换项可以是已有节点，也可以是由字段更新方法（例如 `withValueToken()`）创建的节点。
+
+### `JsMutation.replaceToken`
+
+**类型：** `(previous: JsAstToken, next: JsAstToken) => void`
+
+替换一个 token，同时保留其前导和尾随注释及空白。请传入 token 对象（例如 `node.token(field)` 返回的对象），而不是 token 字段返回的字符串。
+
+### `JsMutation.replaceElement`
+
+**类型：** `(previous: JsAstElement, next: JsAstElement) => void`
+
+用节点替换节点，或用 token 替换 token，同时保留原项的前导和尾随注释及空白。它与 `childrenWithTokens()` 返回的元素配合使用很有用。
+
+### `JsMutation.removeNode`
+
+**类型：** `(node: AnyJsAstNode) => void`
+
+移除一个节点及其前导和尾随注释及空白。相邻的逗号和其他分隔符不会被移除。
+
+### `JsMutation.removeToken`
+
+**类型：** `(token: JsAstToken) => void`
+
+移除一个 token 及其前导和尾随注释及空白。请使用 `node.token(field)` 获取 token 对象，而不是其文本。
+
+### `JsMutation.removeElement`
+
+**类型：** `(element: JsAstElement) => void`
+
+移除一个节点或 token 及其前导和尾随注释及空白。它与 `childrenWithTokens()` 返回的元素配合使用很有用。
+
+### `factory.token`
+
+**类型：** `(kind: JsTokenKind, text?: string) => JsAstToken`
+
+创建一个用于代码修复替换的 token。关键字和标点具有固定拼写，因此可以省略 `text`。对于标识符和字面量，请传入文本，包括字符串字面量的引号。Biome 按原样使用该文本，不添加空格或注释。
+
+<Code lang="ts" title="plugin.ts" code={"const keyword = factory.token(\"LET_KW\");\nconst name = factory.token(\"IDENT\", \"newName\");\nconst message = factory.token(\"JS_STRING_LITERAL\", '\"hello\"');"} />
+
+## 种类集合
+
+种类集合用于检查一个节点或 token 是否属于若干种类之一。按下例那样比较 kind 字符串时，每检查一个种类都需要进行一次字符串比较：
+
+```js
+if (node.kind === "JS_CALL_EXPRESSION" || node.kind === "JS_NEW_EXPRESSION") { ... }
+```
+
+种类集合可以在常数时间内检查任意数量的种类。在模块作用域中构建每个集合一次，然后在每次 `run()` 调用中复用它：
+
+<Code lang="ts" title="plugin.ts" ins="nodeKinds, tokenKinds, .has" code={"import { ast, defineRule, nodeKinds, registerDiagnostic, tokenKinds } from \"@biomejs/runtime/plugin\"\n\nconst CALLS = nodeKinds(\"JS_CALL_EXPRESSION\", \"JS_NEW_EXPRESSION\");\nconst LOOSE_EQUALITY = tokenKinds(\"EQ2\", \"NEQ\");\n\nexport const kindSets = defineRule({\n    query: ast(\"JS_EXPRESSION_STATEMENT\"),\n    run(statement, ctx) {\n      const expression = statement.expression;\n      if (!expression) return;\n      if (CALLS.has(expression)) {\n        registerDiagnostic(expression, \"information\", `${expression.kind} is in CALLS.`)\n      }\n      for (const element of expression.childrenWithTokens()) {\n        if (LOOSE_EQUALITY.has(element)) {\n          registerDiagnostic(expression, \"warning\", `${element.text} is in LOOSE_EQUALITY.`)\n        }\n      }\n    }\n})"} />
+
+### `nodeKinds`
+
+**类型：** `<K extends keyof JsNodeByKind>(...kinds: K[]) => NodeKindSet<K>`
+
+创建节点种类集合。它接受与 [`ast`](#ast-query) 相同的名称，例如 `"JS_CALL_EXPRESSION"`。每个种类都要作为单独的参数传入，而不是以数组形式传入。不传参数的 `nodeKinds()` 会返回一个空集合，不匹配任何内容。
+
+如果名称未知或传入的是 token 种类，它会抛出 `TypeError`。如果传入的是 token 种类，错误消息会指明应改用的函数：
+
+```text
+nodeKinds() received the token kind "IDENT", but it only accepts node kinds. Create a set of token kinds with tokenKinds("IDENT") instead.
+```
+
+### `tokenKinds`
+
+**类型：** `<K extends JsAstToken["kind"]>(...kinds: K[]) => TokenKindSet<K>`
+
+创建 token 种类集合。它接受 `token.kind` 可能返回的任何名称，例如 `"IDENT"` 或 `"LET_KW"`。其中包括 `"EOF"`、`"ERROR_TOKEN"`，以及 `"WHITESPACE"` 和 `"COMMENT"` 等 trivia 种类。
+
+与 `nodeKinds` 一样，如果名称未知或传入的是节点种类，它会抛出 `TypeError`。
+
+### `NodeKindSet.has`
+
+**类型：** `(element: JsAstElement | undefined) => boolean`
+
+返回 `element` 是否为种类在该集合中的节点。对于 token 和 `undefined` 返回 `false`，因此你可以直接传入可选字段以及 `childrenWithTokens()` 的结果。
+
+对于任何不是节点、token 或 `undefined` 的值，它会抛出 `TypeError`。这包括 kind 字符串和 `null`，因此 `CALLS.has("JS_CALL_EXPRESSION")` 会抛出错误。
+
+在 TypeScript 中，结果为 `true` 时会把 `element` 的类型收窄为集合中的节点类型。在 `CALLS.has(element)` 之后，`element` 的类型是 `JsCallExpression | JsNewExpression`。
+
+### `TokenKindSet.has`
+
+**类型：** `(element: JsAstElement | undefined) => boolean`
+
+返回 `element` 是否为种类在该集合中的 token。对于节点和 `undefined` 返回 `false`，对于其他任何值则抛出 `TypeError`。
+
+在 TypeScript 中，结果为 `true` 时会把 `element` 收窄为属于该集合中某种种类的 token。在 `LOOSE_EQUALITY.has(element)` 之后，`element.kind` 的类型是 `"EQ2" | "NEQ"`。
+
+### `NodeKindSet.union`
+
+**类型：** `(other: NodeKindSet) => NodeKindSet`
+
+返回一个包含两个集合中所有种类的新集合。两个集合本身都不会改变，因此你可以共享一个基础集合，并在多处扩展它：
+
+<Code lang="ts" title="plugin.ts" ins=".union" code={"import { nodeKinds } from \"@biomejs/runtime/plugin\"\n\nconst CALLS = nodeKinds(\"JS_CALL_EXPRESSION\", \"JS_NEW_EXPRESSION\");\nconst CALLS_AND_IMPORTS = CALLS.union(nodeKinds(\"JS_IMPORT_CALL_EXPRESSION\"));"} />
+
+`other` 必须是由 `nodeKinds()` 返回的集合。传入 token 种类集合会抛出 `TypeError`，错误消息会说明这一点：
+
+```text
+set.union() received a token kind set, but this is a node kind set. Pass a set returned by nodeKinds() instead.
+```
+
+对于种类名称、数组或任何不是节点种类集合的值，以及传入零个或多个参数时，它也会抛出错误。要添加单个种类，请先把它包装成集合，例如 `CALLS.union(nodeKinds("JS_IMPORT_CALL_EXPRESSION"))`。
+
+在 TypeScript 中，结果类型包含两个集合的所有种类，因此对它调用 `has()` 会把类型收窄为其中任意一种。在 `CALLS_AND_IMPORTS.has(element)` 之后，`element` 的类型是 `JsCallExpression | JsNewExpression | JsImportCallExpression`。
+
+### `TokenKindSet.union`
+
+**类型：** `(other: TokenKindSet) => TokenKindSet`
+
+返回一个包含两个集合中所有种类的新集合。两个集合本身都不会改变。
+
+<Code lang="ts" title="plugin.ts" ins=".union" code={"import { tokenKinds } from \"@biomejs/runtime/plugin\"\n\nconst EQUALITY = tokenKinds(\"EQ2\", \"EQ3\", \"NEQ\", \"NEQ2\");\nconst COMPARISON = EQUALITY.union(tokenKinds(\"L_ANGLE\", \"R_ANGLE\", \"LTEQ\", \"GTEQ\"));"} />
+
+`other` 必须是由 `tokenKinds()` 返回的集合。与 `NodeKindSet.union` 一样，对于节点种类集合、种类名称、数组或参数数量不正确的情况，它会抛出 `TypeError`。
+
+### `NodeKindSet` 与 `TokenKindSet` 类型
+
+这两种集合类型彼此独立。不能在需要 token 种类集合的地方传入节点种类集合，反之亦然。`union` 也是如此：TypeScript 会拒绝 `CALLS.union(LOOSE_EQUALITY)`，而且它在运行时也会抛出错误。
+
+每个集合的类型都会准确记录构建它时使用的种类。`nodeKinds("JS_CALL_EXPRESSION", "JS_NEW_EXPRESSION")` 的类型是 `NodeKindSet<"JS_CALL_EXPRESSION" | "JS_NEW_EXPRESSION">`，不能把它赋值给具有其他种类的 `NodeKindSet`，无论那些种类更少、更多，还是普通的 `NodeKindSet`。接受任意集合的辅助函数必须对种类使用泛型：
+
+<Code lang="ts" title="plugin.ts" code={"import type { AnyJsAstNode, JsNodeByKind, NodeKindSet } from \"@biomejs/runtime/plugin\"\n\nfunction countMembers<K extends keyof JsNodeByKind>(\n    set: NodeKindSet<K>,\n    nodes: readonly AnyJsAstNode[],\n): number {\n    return nodes.filter((node) => set.has(node)).length;\n}"} />
+
+对于 token 种类集合，请使用 `K extends JsAstToken["kind"]` 和 `TokenKindSet<K>`。
+
+## 遍历 API
+
+`node.descendants()` 和 `node.walk()` 会在节点内部的任意位置查找种类位于[节点种类集合](#kind-sets)中的节点。搜索在 Biome 内部运行，只有在找到匹配的节点时才会创建 JavaScript 对象并调用你的代码。这比用 `children()` 遍历语法树快得多，因为后者会把每个节点都转换成 JavaScript 对象。
+
+例如，下面的递归遍历会收集文件中的每一次调用：
+
+<Code lang="js" title="plugin.js" code={"import { ast, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nfunction findCalls(node, calls) {\n  for (const child of node.children()) {\n    if (child.kind === \"JS_CALL_EXPRESSION\") {\n      calls.push(child);\n    }\n    findCalls(child, calls);\n  }\n  return calls;\n}\n\nexport const calls = defineRule({\n    query: ast(\"JS_MODULE\"),\n    run(root) {\n      for (const call of findCalls(root, [])) {\n        registerDiagnostic(call, \"information\", \"Found a call.\")\n      }\n    }\n})"} />
+
+改用 `descendants()` 后，这个辅助函数就不再需要了：
+
+<Code lang="js" title="plugin.js" ins="nodeKinds, .descendants" code={"import { ast, defineRule, nodeKinds, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nconst CALLS = nodeKinds(\"JS_CALL_EXPRESSION\");\n\nexport const calls = defineRule({\n    query: ast(\"JS_MODULE\"),\n    run(root) {\n      for (const call of root.descendants(CALLS)) {\n        registerDiagnostic(call, \"information\", \"Found a call.\")\n      }\n    }\n})"} />
+
+这两个方法都不包含也不会访问调用它的节点本身，即使该节点的种类就在集合中。它们也没有用于 token 的变体。
+
+### `node.descendants`
+
+**类型：** `<K extends keyof JsNodeByKind>(kinds: NodeKindSet<K>) => readonly JsNodeByKind[K][]`
+
+返回一个新数组，其中包含 `node` 内部种类位于 `kinds` 中的节点，按源码顺序排列。每次调用都会创建新的节点对象，因此调用两次会为相同节点返回不同的对象。
+
+`kinds` 必须是由 `nodeKinds()` 返回的集合。传入种类字符串、数组或 `tokenKinds()` 返回的集合会抛出 `TypeError`：
+
+```text
+The kinds argument to node.descendants() is not a node kind set. Create one with nodeKinds(), such as nodeKinds("JS_CALL_EXPRESSION"), and pass it instead of a kind string or array.
+```
+
+在 TypeScript 中，结果包含集合中的节点类型。`root.descendants(nodeKinds("JS_CALL_EXPRESSION", "JS_NEW_EXPRESSION"))` 返回 `readonly (JsCallExpression | JsNewExpression)[]`。
+
+### `node.walk`
+
+**类型：** `<K extends keyof JsNodeByKind>(kinds: NodeKindSet<K>, enter: (node: JsNodeByKind[K]) => unknown, exit?: (node: JsNodeByKind[K]) => void) => void`
+
+按源码顺序访问 `node` 内部种类位于 `kinds` 中的节点。Biome 会在访问某个匹配项内部的节点之前调用 `enter(match)`，之后调用 `exit(match)`。`exit` 接收的对象与 `enter` 接收的相同，你也可以省略它。
+
+当你需要了解匹配项如何嵌套时，例如要维护外层函数或 JSX 元素的栈，请使用 `walk()` 而不是 `descendants()`。以下规则会报告每次调用及其所在函数：
+
+<Code lang="js" title="plugin.js" ins=".walk" code={"import { ast, defineRule, nodeKinds, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nconst FUNCTIONS_AND_CALLS = nodeKinds(\"JS_FUNCTION_DECLARATION\", \"JS_FUNCTION_EXPRESSION\", \"JS_ARROW_FUNCTION_EXPRESSION\", \"JS_CALL_EXPRESSION\");\n\nexport const enclosingFunctions = defineRule({\n    query: ast(\"JS_MODULE\"),\n    run(root) {\n      const functions = [];\n      root.walk(\n        FUNCTIONS_AND_CALLS,\n        (node) => {\n          if (node.kind === \"JS_CALL_EXPRESSION\") {\n            const enclosing = functions.at(-1) ?? \"the module\";\n            registerDiagnostic(node, \"information\", `${node.callee.text}() is called in ${enclosing}.`)\n          } else if (node.id?.text === \"skipped\") {\n            return false;\n          } else {\n            functions.push(node.id?.text ?? \"an anonymous function\");\n          }\n        },\n        (node) => {\n          if (node.kind !== \"JS_CALL_EXPRESSION\") {\n            functions.pop();\n          }\n        },\n      );\n    }\n})"} />
+
+如果 `enter` 返回的值恰好是 `false`，Biome 会跳过该匹配项内部的节点，并且不会为它调用 `exit`。在上面的示例中，名为 `skipped` 的函数内部的调用不会被报告。任何其他返回值，包括 `undefined`、`null` 和 `0`，都会继续遍历。
+
+如果 `enter` 或 `exit` 抛出异常，遍历会停止，异常会传播到你的代码。
+
+`kinds` 遵循与 `descendants()` 中相同的规则。如果 `enter` 不是函数，或者提供了 `exit` 但它不是函数，`walk()` 也会抛出 `TypeError`。
+
+在 TypeScript 中，`enter` 和 `exit` 接收的参数类型是集合中的节点类型。
+
+## Trivia API
+
+注释、空白和换行被称为 _trivia_：它们是不影响程序运行方式的文本。在 Biome 中，trivia 附加在单个 token 上：
+
+- token 的**前导 trivia** 是前一个 token 的尾部 trivia 与该 token 之间的所有内容。
+- token 的**尾部 trivia** 是该 token 之后直到下一个换行符（但不包括该换行符）的所有内容。块注释内部的换行不计入，因此，从该 token 所在行开始的块注释即使跨越多行，也仍属于尾部 trivia。
+
+这意味着，独占一行的注释是紧随其后的 token 的前导 trivia，而行尾的注释则是它前面的 token 的尾部 trivia：
+
+<Code lang="js" title="example.js" code={"// Adds two numbers.\nexport function add(a, b) {\n  return a + b; // fast path\n}"} />
+
+这里，`// Adds two numbers.` 是 `export` 关键字的前导 trivia，而 `// fast path` 是 `a + b` 之后 `;` 的尾部 trivia。
+
+`token.text` 从不包含 trivia。`node.text` 不包含节点第一个 token 之前和最后一个 token 之后的 trivia，但保留其各个 token 之间的 trivia。要读取节点或 token 周围的 trivia，请调用 `leadingTrivia()` 或 `trailingTrivia()`。如果只想读取 token 周围的注释，请调用 `leadingComments()` 或 `trailingComments()`。
+
+以下规则会报告每个前面没有 JSDoc 注释的 `export` 语句：
+
+<Code lang="js" title="plugin.js" ins=".leadingComments" code={"import { ast, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const requireJsdoc = defineRule({\n    query: ast(\"JS_EXPORT\"),\n    run(node) {\n      const exportToken = node.token(\"exportToken\");\n      const hasJsdoc = exportToken\n        .leadingComments()\n        .some((comment) => comment.text.startsWith(\"/**\"));\n      if (!hasJsdoc) {\n        registerDiagnostic(exportToken, \"warning\", \"Document this export with a JSDoc comment.\")\n      }\n    }\n})"} />
+
+每次调用都会返回一个新数组，并且每个片段都是新对象，因此对同一个方法调用两次，会为相同的 trivia 返回不同的对象。
+
+### `node.leadingTrivia`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `node` 第一个 token 的前导 trivia，按源码顺序排列。没有 token 的节点（例如空列表）会返回空数组。
+
+### `node.trailingTrivia`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `node` 最后一个 token 的尾部 trivia，按源码顺序排列。没有 token 的节点会返回空数组。
+
+### `token.leadingTrivia`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `token` 之前的 trivia，按源码顺序排列。请对 `node.token(field)` 或 `node.childrenWithTokens()` 返回的 token 使用它。通过 `factory.token()` 创建的 token 没有 trivia。
+
+### `token.trailingTrivia`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `token` 之后的 trivia，直到注释之外的下一处换行符（但不包括该换行符），按源码顺序排列。
+
+### `token.leadingComments`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `token` 前导 trivia 中的注释，按源码顺序排列。它返回的片段与 `leadingTrivia()` 相同，但不包含空白和换行。通过 `factory.token()` 创建的 token 会返回空数组。
+
+以下规则会报告紧挨着变量语句的 `var`、`let` 或 `const` 关键字之前的 `TODO` 注释：
+
+<Code lang="js" title="plugin.js" ins=".leadingComments" code={"import { ast, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const noTodo = defineRule({\n    query: ast(\"JS_VARIABLE_STATEMENT\"),\n    run(statement) {\n      const keyword = statement.declaration.token(\"kindToken\");\n      for (const comment of keyword.leadingComments()) {\n        if (comment.text.includes(\"TODO\")) {\n          registerDiagnostic(comment, \"warning\", \"Resolve this TODO.\")\n        }\n      }\n    }\n})"} />
+
+对于以下输入，该规则只报告 `// TODO: rename`：
+
+<Code lang="js" title="example.js" code={"function f() {\n  // TODO: rename\n  const x = 1; // TODO: not leading\n}"} />
+
+第二条注释是 `;` 的尾部 trivia，因此它不在 `const` 的前导注释中。
+
+节点没有 `leadingComments()` 或 `trailingComments()`。要查找节点之前或之后的注释，请在其某个 token 上调用这些方法，例如 `node.token(field)` 返回的 token。
+
+### `token.trailingComments`
+
+**类型：** `() => readonly TriviaPiece[]`
+
+返回一个新数组，其中包含 `token` 尾部 trivia 中的注释，按源码顺序排列。通过 `factory.token()` 创建的 token 会返回空数组。
+
+### `TriviaPiece`
+
+一个 trivia 片段有三个只读属性和一个方法：
+
+- `kind`：一个 `TriviaKind`，取值为 `"newline"`、`"whitespace"`、`"singleLineComment"` 或 `"multiLineComment"` 之一。
+- `text`：该片段的源码文本。注释会包含其分隔符，例如 `//`。
+- `token`：其前导或尾部 trivia 包含该片段的 `JsAstToken`。
+- `isComment()`：如果 `kind` 是 `"singleLineComment"` 或 `"multiLineComment"`，返回 `true`，否则返回 `false`。在 TypeScript 中，它会把 `kind` 收窄为这两种类型。
+
+注释依据是否包含换行来分类，而不是依据语法。`//` 注释和能放在一行内的块注释都属于 `"singleLineComment"`，只有跨越多行的块注释才是 `"multiLineComment"`。
+
+在存在语法错误的文件中，解析器跳过的文本不会包含在 trivia 中。
+
+### 在 token 和 trivia 上报告诊断信息
+
+`registerDiagnostic` 也接受用 token 或 trivia 片段代替节点。此时 Biome 只会高亮该 token 或片段，而不是整个节点。以下规则会高亮变量语句分号之后的 `TODO` 注释，而不是整个语句：
+
+<Code lang="js" title="plugin.js" ins="registerDiagnostic(comment" code={"import { ast, defineRule, registerDiagnostic } from \"@biomejs/runtime/plugin\"\n\nexport const noTrailingTodo = defineRule({\n    query: ast(\"JS_VARIABLE_STATEMENT\"),\n    run(statement) {\n      const semicolon = statement.token(\"semicolonToken\");\n      for (const comment of semicolon?.trailingComments() ?? []) {\n        if (comment.text.includes(\"TODO\")) {\n          registerDiagnostic(comment, \"warning\", \"Resolve this TODO.\")\n        }\n      }\n    }\n})"} />
+
+token 或片段必须来自正在分析的文件。传入通过 `factory.token()` 创建的 token，或者从 `withX()` 方法返回的节点中读取的 token 或片段，会抛出 `TypeError`。

@@ -1,0 +1,72 @@
+---
+title: 快速开始
+description: 安装 Biome，并在几分钟内运行你的第一次检查。
+anchors: ["next-steps"]
+toc: [{"level":2,"text":"下一步","id":"next-steps"}]
+---
+import Aside from "@/components/mdx/Aside.astro";
+import Code from "@/components/mdx/Code.astro";
+import PackageManagerBiomeCommand from "@/components/mdx/PackageManagerBiomeCommand.astro";
+import PackageManagerCommand from "@/components/mdx/PackageManagerCommand.astro";
+import Steps from "@/components/mdx/Steps.astro";
+
+只需三步，就能从没有 Biome 的项目运行你的第一次 `biome check`。你可以使用 npm、pnpm、Yarn、Bun 或 Deno 等包管理器安装 Biome，也可以使用不需要 Node.js 的独立安装程序。
+
+要查看所有安装方式，请前往[安装 Biome](/installation/install-biome)页面。
+
+<Steps>
+
+1. **安装 Biome**，使用包管理器或独立安装程序：
+
+   <PackageManagerCommand
+     npm={["i -D -E @biomejs/biome"]}
+     pnpm={["add -D -E @biomejs/biome"]}
+     yarn={["add -D -E @biomejs/biome"]}
+     bun={["add -D -E @biomejs/biome"]}
+     deno={["add -D npm:@biomejs/biome"]}
+     standalone={"curl -fsSL https://biomejs.dev/install | bash"}
+     standaloneWindows={"irm https://biomejs.dev/install.ps1 | iex"}
+   />
+
+   <Aside type="note" title="版本锁定">
+
+   使用包管理器时，`-E` 标志会在你的 `package.json` 中锁定确切的版本，让每位贡献者和你的 CI 都运行同一版本的 Biome。请参阅[为什么锁定版本很重要](/installation/upgrade-biome#why-pinning-the-version-is-important)。
+
+   </Aside>
+
+2. **创建配置文件**。没有配置文件 Biome 也能工作，但 `biome.json` 让你可以与团队和代码编辑器共享设置：
+
+   <PackageManagerBiomeCommand command="init" />
+
+   生成的配置文件会以推荐设置启用格式化器、Linter 和 Assist 辅助操作，并引用 JSON Schema，让你的编辑器可以为每个选项提供补全和文档：
+
+   
+   <Code lang="json" title="biome.json" code={"{\n\t\"$schema\": \"https://biomejs.dev/schemas/2.6.12/schema.json\",\n\t\"vcs\": {\n\t\t\"enabled\": false,\n\t\t\"clientKind\": \"git\",\n\t\t\"useIgnoreFile\": false\n\t},\n\t\"files\": { \"ignoreUnknown\": false },\n\t\"formatter\": { \"enabled\": true, \"indentStyle\": \"tab\" },\n\t\"linter\": {\n\t\t\"enabled\": true,\n\t\t\"rules\": { \"preset\": \"recommended\" }\n\t},\n\t\"javascript\": { \"formatter\": { \"quoteStyle\": \"double\" } },\n\t\"assist\": {\n\t\t\"enabled\": true,\n\t\t\"actions\": { \"source\": { \"organizeImports\": \"on\" } }\n\t}\n}\n"} />
+   
+
+3. **检查你的项目**。一次运行格式化器、Linter 和 Assist 辅助操作：
+
+   <PackageManagerBiomeCommand command="check" />
+
+   Biome 会列出每个未格式化的文件以及它发现的每条诊断信息。要应用格式化、安全 Lint 修复和 Assist 辅助操作，请在命令中添加 `--write`：
+
+   <PackageManagerBiomeCommand command="check --write" />
+
+   剩余的任何诊断信息要么没有可行的修复，要么修复不安全、无法自动应用，因此需要你手动处理。
+
+</Steps>
+
+成功！你现在可以使用 Biome 了。🥳
+
+<Aside type="tip">
+
+通过 [README 中的徽章](/recipes/badges)向他人展示你的项目使用了 Biome。
+
+</Aside>
+
+## 下一步
+
+- [设置编辑器](/configuration/editors)，在键入时查看诊断信息并在保存时格式化。
+- [配置你的项目](/configuration/configure-biome)，更改格式化器选项、启用或禁用规则，并选择 Biome 处理的文件。
+- [集成 VCS](/configuration/integrate-with-vcs)，复用你的 `.gitignore`、只检查已更改的文件，并在每次提交前运行 Biome。
+- [添加到 CI 流水线](/configuration/continuous-integration)，在合并前检查每次更改。

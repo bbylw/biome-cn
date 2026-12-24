@@ -377,6 +377,16 @@ html:not([data-theme='dark']) .i-moon { display: block; }
 .prose tbody td:first-child { padding-left: 0; }
 .prose table code { white-space: normal; }
 
+/* 语言支持状态（LanguageSupportStatus / LanguageSupportLegend） */
+.ls-status { display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-size: 1.05rem; vertical-align: middle; }
+.ls-status--ok { color: var(--tip); }
+.ls-status--warn { color: var(--caution); }
+.ls-status--wip { color: var(--note); }
+.ls-status--off { color: var(--muted); }
+.ls-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 14px 0 22px; font-size: .82rem; color: var(--ink-2); }
+.ls-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.ls-legend .ls-status { font-size: .95rem; }
+
 /* 代码块 */
 .prose pre, .codeblock pre {
   font-family: var(--font-mono); font-size: .84rem; line-height: 1.62;
